@@ -1,0 +1,25 @@
+﻿# Run from repository root:
+#   mamba create -f environment.yml
+# Existing environment:
+#   mamba env update -n geass -f environment.yml
+# Then activate:
+#   mamba activate geass
+name: geass
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python >=3.10
+  - pip
+  - jupyterlab
+  - ipykernel
+  - numpy
+  - pandas
+  - networkx
+  - rdkit
+  - pyyaml
+  - map4
+  - tqdm
+  - pip:
+      - ipycytoscape
+      - -e .

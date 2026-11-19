@@ -1,19 +1,54 @@
 
-from rdkit import Chem
-from urllib import parse
-from copy import deepcopy
 import re
-
-def flatten(list):
-    flat_list = [item for sublist in list for item in sublist]
-    return(flat_list)
-
+from urllib import parse
 
 from rdkit import Chem
+from rdkit.Chem import AllChem
+from rdkit.Chem.Draw import rdMolDraw2D
 from rdkit.Chem.MolStandardize import rdMolStandardize
-normalizer = rdMolStandardize.Normalizer()
-reionizer = rdMolStandardize.Reionizer()
-uncharger = rdMolStandardize.Uncharger()
+
+
+def reset_view(mol):
+    """Reset coordinates for display."""
+    Chem.Kekulize(mol)
+    Chem.rdDepictor.SetPreferCoordGen(True)
+    Chem.rdDepictor.Compute2DCoords(mol)
+    Chem.rdDepictor.StraightenDepiction(mol)
+    return mol
+
+
+def mol2svg(mol):
+    try:
+        if mol.HasProp('Annotation_status') and mol.GetProp('Annotation_status') == 'Special':
+            atoms = list(mol.GetAtoms())
+            if mol.GetProp('MUID') == 'C00019':
+                atom_C = next(a for a in atoms if a.GetAtomicNum() == 6)
+                atom_C.SetProp("atomLabel", "RCH<sub>3</sub>")
+            else:
+                atom_R = next(a for a in atoms if a.GetAtomicNum() == 0)
+                atom_R.SetProp('atomLabel', 'R')
+
+        reset_view(mol)
+        AllChem.Compute2DCoords(mol)
+
+        drawer = rdMolDraw2D.MolDraw2DSVG(150, 150)
+        opts = drawer.drawOptions()
+        opts.bondLineWidth = 1.0
+        opts.clearBackground = False
+        opts.includeRadicals = False
+        rdMolDraw2D.PrepareAndDrawMolecule(drawer, mol)
+        drawer.FinishDrawing()
+
+        svg_string = drawer.GetDrawingText()
+        svg_string = re.sub(R"<\?xml[^>]*\?>\s*", "", svg_string, count=1)
+        svg_string = re.sub(R">\s+<", "><", svg_string)
+        svg_string = re.sub(R"\s+", " ", svg_string).strip()
+        return 'data:image/svg+xml;charset=utf-8,' + parse.quote(svg_string, safe="")
+    except Exception as exc:
+        print(exc)
+        return ''
+
+
 
 def _neutralize_atoms(mol):
     """ Based on: https://baoilleach.blogspot.com/2019/12/no-charge-simple-approach-to.html"""
@@ -91,71 +126,3 @@ def get_all_NA_neighbours_names(geass_obj, node_id):
             # Add the name to the name list
             names.append(current_neighbour['BU_ID'][0] if type(current_neighbour['BU_ID']) == tuple else current_neighbour['BU_ID'])
     return '+'.join(names)
-
-def show_connection_graph(graph):
-    from ipycytoscape import CytoscapeWidget
-    cyto = CytoscapeWidget()
-    cyto.layout.height = '500px'
-    cyto.layout.width = '1400px'
-    cyto.graph.add_graph_from_networkx(graph)
-    
-    cyto.set_layout(name='cose')
-
-    cyto.set_style([
-
-        # Base node style: hide all text completely
-        {
-            'selector': 'node',
-            'css': {
-                # 'label': 'data(MU_ID)',                     # prevent fallback labels
-                # 'content': 'data(MU_ID)',                   # no text by default
-                # 'text-opacity': 1,               # ensure invisible
-                # 'font-family': 'helvetica',
-                # 'font-size': '10px',
-                'width': 70,
-                'height': 70,
-                'border-width': 1.5,
-                'background-color': '#FFFFFF',
-                'background-width': '90%',
-                'background-height': '90%',
-                # 'background-image': 'data(img)',
-            }
-        },
-
-    #     # Edge style
-    #     {
-    #         'selector': 'edge',
-    #         'css': {
-    #             'curve-style': 'bezier',
-    #             'width': 1.5,
-    #             'label': 'data(reaction)',
-    #             'font-family': 'helvetica',
-    #             'font-size': '10px',
-    #             'line-color': '#009b73',
-    #             'padding': '50px'
-    #         }
-    #     },
-    #     {
-    #         'selector': "edge[reaction='']",
-    #         'css': {'line-color': '#d10808'}
-    #     },
-    #     {
-    #         'selector': "edge[intersection='No']",
-    #         'css': {
-    #             'line-style': 'dashed',
-    #             'line-dash-pattern': [3, 2],
-    #             'width': 0.5
-    #         }
-    #     },
-    #     {
-    #         'selector': "edge[origin_graph=1]",
-    #         'css': {'line-color': '#1976d2'}
-    #     },
-    #     {
-    #         'selector': "edge[origin_graph=2]",
-    #         'css': {'line-color': '#ef6c00'} 
-    #     }
-    ])
-
-
-    return cyto

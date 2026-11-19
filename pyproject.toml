@@ -14,10 +14,16 @@ dependencies = [
     "rdkit",
     "PyYAML",
     "map4",
+    "tqdm",
 ]
 
 [project.optional-dependencies]
-visualisation = ["ipycytoscape", "matplotlib", "plotly"]
+visualisation = ["ipycytoscape"]
 
 [tool.setuptools.package-data]
-geass = ["resources/*.yml"]
+geass = ["resources/*.yml", "resources/*.xz", "resources/*.npz"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["geass*"]
+namespaces = false

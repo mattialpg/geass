@@ -19,7 +19,7 @@ All 158 originally tracked files have been retained either here or in the stream
 
 ## Outstanding before Zenodo publication
 
-1. The generated annotation files `MUDB.pkl`, `MUDB_map4.npz` and `MUDB_atompair.npz` were excluded by the original `.gitignore` and **were not present in the tracked source tree**. Recover or regenerate them before claiming end-to-end reproducibility.
+1. The generated annotation files `MRS.pkl`, `MRS_map4.npz` and `MRS_atompair.npz` were excluded by the original `.gitignore` and **were not present in the tracked source tree**. Recover or regenerate them before claiming end-to-end reproducibility.
 2. Historical notebooks and experiment scripts may refer to their original paths or local machine directories. The archive has been restructured but is not yet fully path-normalised.
 3. Confirm redistribution permissions for source datasets and the third-party Metabolic Disassembler code before releasing this directory publicly through Zenodo.
 4. Freeze a tested dependency environment and verify each figure against final paper numbers before deposit.

@@ -7,8 +7,7 @@ from rdkit.Chem import AllChem
 #* Molecules in the resulting Mol object are then separated by Chem.GetMolFrags.
 #* In the reaction smarts, the breaking bond must always be between atom 0 and 1.
 
-
-class FragmentationEngine:
+class FragmentationEngine: 
     _reactions = None
 
     def __init__(self, workdir, verbose=False):
@@ -113,13 +112,13 @@ class FragmentationEngine:
             if not bond_broken:
                 skipped_bonds.append(bond)
         
-        # Remove skipped bonds to avoid confusion in the connection graph
+        # Remove skipped bonds to avoid confusion in the molecular graph
         if skipped_bonds:
             for b in skipped_bonds:
                 if b in self.bonds_to_break:
                     del self.bonds_to_break[b]
 
-        # Keep only fragments that can be serialized safely.
+        # Keep only fragments that can be serialized safely
         valid_frags = []
         for frag_mol in final_prods:
             if frag_mol is None:
@@ -131,7 +130,7 @@ class FragmentationEngine:
                 if self.verbose:
                     print("Skipping malformed fragment during serialization.")
 
-        # Rebuild atom->fragment mapping against the filtered list.
+        # Rebuild atom -> fragment mapping against the filtered list
         self.atom_frag = {}
         for i, frag in enumerate(valid_frags):
             for atom in frag.GetAtoms():

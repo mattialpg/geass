@@ -9,12 +9,13 @@ venv/
 # Local workspace and generated resources
 backups/
 database_unification_data/
-geass/data/MUDB.pkl
-geass/data/MUDB_map4.npz
-geass/data/MUDB_atompair.npz
-data/MUDB.pkl
-data/MUDB_map4.npz
-data/MUDB_atompair.npz
+geass/data/MRS.pkl
+geass/data/MRS_map4.npz
+geass/data/MRS_atompair.npz
+geass/resources/MRS_map4.npz
+data/MRS.pkl
+data/MRS_map4.npz
+data/MRS_atompair.npz
 
 # Large intermediate experimental matrices not included in the staged archive
 zenodo/analysis/NPA_analysis/NPA_sim_matrix_*.pkl

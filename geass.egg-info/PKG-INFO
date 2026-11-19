@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: geass
+Version: 0.1.0
+Summary: Biosynthetically informed natural product fragmentation and graph representation
+Requires-Python: >=3.10
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: networkx
+Requires-Dist: rdkit
+Requires-Dist: PyYAML
+Requires-Dist: map4
+Provides-Extra: visualisation
+Requires-Dist: ipycytoscape; extra == "visualisation"

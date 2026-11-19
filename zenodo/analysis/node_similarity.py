@@ -87,15 +87,15 @@ def pack_csr(muid, rows, cols, vals, canonical_map):
 # ── Main ──────────────────────────────────────────────────────────────────────
 # Recover MU smiles for assigned nodes 
 df_fragments = pd.read_pickle(f"/home/mattia/geass/NPA_fragmentation/NPA_fragments_{METHOD}.pkl")
-MUDB = pd.read_pickle("/home/mattia/geass/data/MUDB.pkl")
+MRS = pd.read_pickle("/home/mattia/geass/data/MRS.pkl")
 df_nodes = df_fragments[["Frag_ISOSMILES", "Frag_IDs"]].explode(["Frag_ISOSMILES", "Frag_IDs"])
-df_nodes = df_nodes.merge(MUDB[["ID", "ISOSMILES"]].rename(columns={"ID": "Frag_IDs"}),
+df_nodes = df_nodes.merge(MRS[["ID", "ISOSMILES"]].rename(columns={"ID": "Frag_IDs"}),
     on="Frag_IDs", how="left", suffixes=("", "_MU"))
 df_nodes["Frag_ISOSMILES"] = df_nodes["ISOSMILES"].fillna(df_nodes["Frag_ISOSMILES"])
 df_nodes.loc[df_nodes["Frag_IDs"] == "C00019", "Frag_ISOSMILES"] = "C"
 df_nodes = df_nodes.drop_duplicates("Frag_IDs").drop(columns=["ISOSMILES"]).reset_index(drop=True)
 del df_fragments
-del MUDB
+del MRS
 
 PandasTools.AddMoleculeColumnToFrame(df_nodes, 'Frag_ISOSMILES')
 muid      = df_nodes["Frag_IDs"].tolist()

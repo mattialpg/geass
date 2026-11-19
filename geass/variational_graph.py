@@ -1,7 +1,7 @@
 import networkx as nx
 from rdkit import Chem
 
-from .pipeline import mol2svg
+from .utils import mol2svg
 
 
 def _node_key(data):
@@ -20,7 +20,7 @@ def _update_representative_muid(V, v, graphs):
         V.nodes[v]["MUID"] = max(muid_counts.items(), key=lambda kv: kv[1])[0]
 
 
-def build_variational_graph(graphs, threshold=0.20):
+def build_variational_graph(graphs):
     V = nx.Graph()
     original_to_v = {}
     key_to_vids = {}

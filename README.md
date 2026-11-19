@@ -19,7 +19,7 @@ fragments = engine.get_fragments(Chem.MolFromSmiles("CC(=O)NCC"), as_smiles=True
 print(fragments)
 ```
 
-For reference-based annotation, the engine additionally requires the generated `MUDB.pkl` and `MUDB_map4.npz` (or `MUDB_atompair.npz`) files. Set `GEASS_DATA_DIR` to their directory. These generated resources are not currently tracked and are **not included** in the staged archive. Database preparation is documented within `zenodo/`.
+The compressed `MRS.pkl.xz` Metabolic Reference Space (MRS) ships with the package. The first annotated run creates `MRS_map4.npz` beside it. Later runs reuse that fingerprint cache. Set `GEASS_DATA_DIR` to change the cache directory. Database preparation is documented within `zenodo/`.
 
 ## Repository layout
 
@@ -29,5 +29,3 @@ For reference-based annotation, the engine additionally requires the generated `
 * `zenodo/`: publication data, historical research notebooks, benchmarks and figure materials, staged for a future Zenodo deposit.
 
 The `zenodo/` directory is presently a work-in-progress archive within Git, **not** a published Zenodo record. See [archive notes](zenodo/README.md).
-
-The legacy `from new_geass import Geass` import remains supported by a compatibility module during this transition.
