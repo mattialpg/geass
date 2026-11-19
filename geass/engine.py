@@ -1,13 +1,17 @@
-import os, sys
-workdir = os.path.dirname(os.path.abspath(__file__))
-sys.path.append(workdir)
+"""Biosynthetically informed molecular fragmentation."""
+
+from hashlib import sha256
+from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
 
 from rdkit import Chem
-from . import utils
 
+from . import utils
 from .fragmenter import FragmentationEngine
 from .annotator import AnnotationEngine
 from . import molecular_graph
+from .results import Connection, Fragment, FragmentationResult
+
 
 class NoBreakableBondError(ValueError):
     pass
@@ -29,105 +33,152 @@ class Geass:
         self.sim_threshold = sim_threshold
         self.verbose = verbose
         self.as_dict = as_dict
-
         self.mol = None
+        self.standardized_smiles = None
         self.bonds_to_break = {}
         self.frag_mols = []
         self.atom_frag = {}
 
-        # Initialise engines
         if self.annotate:
             self.initialize_resources()
         self.annotator = AnnotationEngine()
-        self.fragmenter = FragmentationEngine(workdir)
-
+        self.fragmenter = FragmentationEngine(Path(__file__).resolve().parent,
+                                              verbose=verbose)
 
     def get_fragments(self, query_mol, as_smiles=False):
-        """
-        Fragment a molecule into potential metabolic units (MUs).
-        Cleans, fragments, deduplicates, and classifies fragments.
-        """
-        # Reset transient state for a new molecule
+        """Return RDKit fragments (or legacy SMILES/dictionary output)."""
+        if query_mol is None:
+            raise ValueError("Input molecule is None")
         self.mol = None
+        self.standardized_smiles = None
         self.bonds_to_break.clear()
         self.frag_mols.clear()
         self.atom_frag.clear()
 
-        try:
-            # Prepare molecule
-            self.mol = utils.standardize_mol(Chem.Mol(query_mol))
+        self.mol = utils.standardize_mol(Chem.Mol(query_mol))
+        self.standardized_smiles = Chem.MolToSmiles(
+            self.mol, canonical=True, isomericSmiles=True
+        )
+        self.bonds_to_break = self.fragmenter.get_bonds_to_break(self.mol)
+        note = None
+        if self.bonds_to_break:
+            self.frag_mols, self.atom_frag = self.fragmenter.fragment_molecule(self.mol)
+        else:
+            self.frag_mols = [self.mol]
+            note = "No breakable bonds found"
 
-            # Determine which reaction applies
-            self.bonds_to_break = self.fragmenter.get_bonds_to_break(self.mol)
-            
-            # Run fragmentation
-            note = None
-            if self.bonds_to_break:
-                self.frag_mols, self.atom_frag = self.fragmenter.fragment_molecule(self.mol)
-            else:
-                self.frag_mols = [self.mol]
-                note = "No breakable bonds found"
-
-            # Annotate
-            frag_dicts = []
-            for frag_mol in self.frag_mols:
-                if self.annotate:
-                    frag_props = self.annotator.annotate_fragment(frag_mol, self.sim_threshold)
-                else:
-                    frag_props = {
-                        "ISOSMILES": Chem.MolToSmiles(frag_mol, canonical=True, isomericSmiles=True),
-                        "InChIKey": Chem.MolToInchiKey(frag_mol),
-                        "MUID": Chem.MolToInchiKey(frag_mol),
-                        "isNP": "",
-                        "Annotation": "",
-                        "Similarity": "0.0",
-                    }
-                frag_props['Note'] = note
-
-                if self.as_dict:
-                    frag_dicts.append(frag_props)
-                    continue
-                
-                for key, value in frag_props.items():
-                    frag_mol.SetProp(key, str(value))
-
-            if self.as_dict:
-                return frag_dicts
-            if as_smiles:
-                return [Chem.MolToSmiles(m, canonical=True, isomericSmiles=True) for m in self.frag_mols]
-            return self.frag_mols
-
-        except Exception as e:
-            self.bonds_to_break.clear()
-            self.atom_frag.clear()
-            if self.mol is None:
-                return []
-
-            frag_mol = Chem.Mol(self.mol)
-            frag_dict = None
+        frag_dicts = []
+        for frag_mol in self.frag_mols:
             if self.annotate:
-                frag_dict = self.annotator.annotate_fragment(frag_mol, self.sim_threshold)
+                properties = self.annotator.annotate_fragment(
+                    frag_mol, self.sim_threshold
+                )
             else:
-                frag_dict = {
-                    "ISOSMILES": Chem.MolToSmiles(frag_mol, canonical=True, isomericSmiles=True),
-                    "InChIKey": Chem.MolToInchiKey(frag_mol),
-                    "MUID": Chem.MolToInchiKey(frag_mol),
+                smiles = Chem.MolToSmiles(frag_mol, canonical=True,
+                                          isomericSmiles=True)
+                inchikey = Chem.MolToInchiKey(frag_mol) if "*" not in smiles else ""
+                properties = {
+                    "ISOSMILES": smiles,
+                    "InChIKey": inchikey,
+                    "MUID": inchikey,
                     "isNP": "",
-                    "Annotation": "",
-                    "Similarity": "0.0",
+                    "Annotation_status": "not_run",
+                    "Similarity": "",
                 }
+            properties["Note"] = note
+            for key, value in properties.items():
+                if value is not None:
+                    frag_mol.SetProp(key, str(value))
+            frag_dicts.append(properties)
 
-            if self.as_dict:
-                return [frag_dict]
+        if self.as_dict:
+            return frag_dicts
+        if as_smiles:
+            return [Chem.MolToSmiles(mol, canonical=True, isomericSmiles=True)
+                    for mol in self.frag_mols]
+        return self.frag_mols
 
-            for key, value in frag_dict.items():
-                frag_mol.SetProp(key, str(value))
-            self.frag_mols = [frag_mol]
+    def fragment(self, molecule, molecule_id=None):
+        """Fragment a molecule and return a serialisable, graph-ready result."""
+        if isinstance(molecule, str):
+            input_smiles = molecule.strip()
+            mol = Chem.MolFromSmiles(input_smiles) if input_smiles else None
+            if mol is None:
+                raise ValueError(f"Invalid input SMILES: {input_smiles!r}")
+        elif isinstance(molecule, Chem.Mol):
+            mol = molecule
+            input_smiles = Chem.MolToSmiles(mol, canonical=True,
+                                            isomericSmiles=True)
+        else:
+            raise TypeError("molecule must be a SMILES string or RDKit Mol")
 
-            if as_smiles:
-                return [Chem.MolToSmiles(frag_mol, canonical=True, isomericSmiles=True)]
-            return self.frag_mols
+        self.get_fragments(mol)
 
+        fragments = []
+        for idx, mol in enumerate(self.frag_mols):
+            smiles = mol.GetProp("ISOSMILES")
+            annotation_status = (mol.GetProp("Annotation_status")
+                                 if self.annotate else "not_run")
+            reference_id = (mol.GetProp("MUID")
+                            if annotation_status in ("Direct", "Similarity", "Special")
+                            else None)
+            similarity = (float(mol.GetProp("Similarity"))
+                          if self.annotate and mol.HasProp("Similarity") else None)
+            inchikey = mol.GetProp("InChIKey") if mol.HasProp("InChIKey") else ""
+            source_atoms = sorted(atom for atom, fragment_id in self.atom_frag.items()
+                                  if fragment_id == idx)
+            if len(self.frag_mols) == 1 and not self.atom_frag:
+                source_atoms = list(range(self.mol.GetNumAtoms()))
+
+            fragments.append(Fragment(
+                id=idx, smiles=smiles, inchikey=inchikey or None,
+                annotation_status=annotation_status,
+                reference_id=reference_id or None,
+                similarity=similarity, source_atoms=source_atoms,
+            ))
+
+        connections = []
+        seen_bonds = set()
+        for bond, reaction in self.bonds_to_break.items():
+            if len(bond) < 2 or bond[0] not in self.atom_frag or bond[1] not in self.atom_frag:
+                continue
+            source, target = self.atom_frag[bond[0]], self.atom_frag[bond[1]]
+            if source == target:
+                continue
+            atom_pair = tuple(sorted(bond[:2]))
+            if atom_pair in seen_bonds:
+                continue
+            seen_bonds.add(atom_pair)
+            connections.append(Connection(
+                source=source, target=target,
+                reaction=reaction, bond_atoms=list(bond[:2]),
+            ))
+
+        try:
+            geass_version = version("geass")
+        except PackageNotFoundError:
+            geass_version = "unknown"
+        reaction_path = Path(__file__).resolve().parent / "resources/reactions.yml"
+        metadata = {
+            "geass_version": geass_version,
+            "annotated": self.annotate,
+            "fingerprint": "map4" if self.annotate else None,
+            "similarity_threshold": self.sim_threshold if self.annotate else None,
+            "reaction_rules_sha256": sha256(reaction_path.read_bytes()).hexdigest(),
+        }
+        return FragmentationResult(
+            molecule_id=str(molecule_id) if molecule_id is not None else None,
+            input_smiles=input_smiles,
+            standardized_smiles=self.standardized_smiles,
+            status="fragmented" if len(fragments) > 1 or connections else "intact",
+            fragments=fragments, connections=connections, metadata=metadata,
+        )
+
+    def fragment_csv(self, csv_path, output, smiles_column="smiles",
+                     id_column="molecule_id"):
+        """Stream a CSV to JSONL and a one-row-per-molecule summary CSV."""
+        from .batch import fragment_csv
+        return fragment_csv(self, csv_path, output, smiles_column, id_column)
 
     def create_molecular_graph(self, img=True):
         return molecular_graph.create_molecular_graph(self, img)
