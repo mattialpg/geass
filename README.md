@@ -25,7 +25,7 @@ For reference-based annotation, the engine additionally requires the generated `
 
 * `geass/`: core fragmentation, annotation and graph code, including `resources/reactions.yml`.
 * `tests/`: core regression tests.
-* `examples/`: minimal usage examples.
+* `examples/`: [interactive Geass tutorial](examples/basic_usage.ipynb) covering fragmentation and molecular graph visualisation.
 * `zenodo/`: publication data, historical research notebooks, benchmarks and figure materials, staged for a future Zenodo deposit.
 
 The `zenodo/` directory is presently a work-in-progress archive within Git, **not** a published Zenodo record. See [archive notes](zenodo/README.md).
