@@ -1,6 +1,6 @@
 # Migrated fragmentation benchmark results
 
-These files were converted from the existing [`zenodo/benchmarks/fragmentation/source_data/fragmentation_benchmark.csv`](../fragmentation_benchmark.csv) into the output layout of [`fragmentation_benchmark.py`](../fragmentation_benchmark.py).
+These files were converted from the [source fragmentation benchmark CSV](../source_data/fragmentation_benchmark.csv) into the output layout of [`fragmentation_benchmark.py`](../fragmentation_benchmark.py).
 
 **No fragmentation or molecular annotation was rerun.** The available CSV holds 900 evaluations (300 NP Atlas compounds × three methods). The notebook's configured five repetitions are not present in this source file, so the migrated `replicate=1` denotes the single recorded result for each compound/method.
 
