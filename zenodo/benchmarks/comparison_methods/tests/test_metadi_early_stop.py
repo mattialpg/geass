@@ -6,8 +6,8 @@ from unittest.mock import Mock, patch
 
 from rdkit import Chem
 
-from article.siderophore_fragmentation import decompose
-from metadisassembler import MetaDisassembler
+from zenodo.benchmarks.comparison_methods.siderophore_fragmentation import decompose
+from zenodo.benchmarks.comparison_methods.metadisassembler import MetaDisassembler
 
 
 class MetaDiEarlyStopTests(unittest.TestCase):
@@ -83,7 +83,7 @@ class MetaDiEarlyStopTests(unittest.TestCase):
 
         module = SimpleNamespace(MetaDisassembler=FakeMetaDisassembler)
 
-        with patch.dict(sys.modules, {"metadisassembler": module}):
+        with patch.dict(sys.modules, {"zenodo.benchmarks.comparison_methods.metadisassembler": module}):
             fragments, _ = decompose("MetaDi", Chem.MolFromSmiles("CC"), "CC")
 
         md = FakeMetaDisassembler.instance

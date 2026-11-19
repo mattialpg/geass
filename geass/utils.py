@@ -57,7 +57,6 @@ def standardize_mol(mol):
         return mol
 
 
-from ipycytoscape import CytoscapeWidget
 def create_compound_edges(result_graphs):
     compound_edges = {}
     for shared_name, rg in result_graphs.items():
@@ -94,6 +93,7 @@ def get_all_NA_neighbours_names(geass_obj, node_id):
     return '+'.join(names)
 
 def show_connection_graph(graph):
+    from ipycytoscape import CytoscapeWidget
     cyto = CytoscapeWidget()
     cyto.layout.height = '500px'
     cyto.layout.width = '1400px'

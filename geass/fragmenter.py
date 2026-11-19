@@ -21,7 +21,7 @@ class FragmentationEngine:
         self.frag_mols = []
 
     def _load_reactions(self):
-        path = self.workdir / "reactions/reactions.yml"
+        path = self.workdir / "resources/reactions.yml"
         if not path.exists():
             raise FileNotFoundError(f"Reaction file not found: {path}")
         with open(path, "r") as f:

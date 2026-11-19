@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geass"
+version = "0.1.0"
+description = "Biosynthetically informed natural product fragmentation and graph representation"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "networkx",
+    "rdkit",
+    "PyYAML",
+    "map4",
+]
+
+[project.optional-dependencies]
+visualisation = ["ipycytoscape", "matplotlib", "plotly"]
+
+[tool.setuptools.package-data]
+geass = ["resources/*.yml"]

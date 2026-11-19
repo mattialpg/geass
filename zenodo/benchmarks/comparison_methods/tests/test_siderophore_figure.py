@@ -2,7 +2,7 @@ import unittest
 
 from rdkit import Chem
 
-from article.siderophore_fragmentation import (
+from zenodo.benchmarks.comparison_methods.siderophore_fragmentation import (
     DEFAULT_TILE_SIZE,
     _grid_images,
     _multiplicity_legends,

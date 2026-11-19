@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -48,9 +49,9 @@ class AnnotationEngine:
         if cls.df_MUDB is not None and getattr(cls, "_loaded_method", None) == cls.method:
             return
 
-        base = Path(__file__).resolve().parent
-        cls.df_MUDB = pd.read_pickle(base / 'data/MUDB.pkl')
-        cls.MUDB_fps = np.load(base / f"data/MUDB_{cls.method}.npz")["fp"]
+        data_dir = Path(os.environ.get("GEASS_DATA_DIR", Path(__file__).resolve().parent / "data"))
+        cls.df_MUDB = pd.read_pickle(data_dir / 'MUDB.pkl')
+        cls.MUDB_fps = np.load(data_dir / f"MUDB_{cls.method}.npz")["fp"]
         cls.df_MUDB["FP"] = list(cls.MUDB_fps)
 
         assert len(cls.df_MUDB) == cls.MUDB_fps.shape[0]

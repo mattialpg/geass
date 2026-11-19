@@ -1,7 +1,7 @@
 import networkx as nx
 from rdkit import Chem
 
-from new_geass import mol2svg
+from .pipeline import mol2svg
 
 
 def _node_key(data):

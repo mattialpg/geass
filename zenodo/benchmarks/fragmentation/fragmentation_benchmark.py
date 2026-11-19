@@ -47,7 +47,7 @@ from plotly.subplots import make_subplots
 from rdkit import Chem
 from rdkit.Chem import BRICS, Descriptors
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 ARTICLE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO_ROOT))
 
@@ -94,12 +94,12 @@ def _run_once(method: str, mol: Chem.Mol, smi: str, *, annotate: bool, metadi_li
     setup_start = time.perf_counter()
     try:
         if method == "GEASS":
-            from new_geass import Geass
+            from geass import Geass
             worker = Geass(annotate=annotate)
         elif method == "BRICS":
             worker = None
         elif method == "MetaDi":
-            from metadisassembler import MetaDisassembler
+            from zenodo.benchmarks.comparison_methods.metadisassembler import MetaDisassembler
             worker = MetaDisassembler()
             worker.time_limit = metadi_limit
         else:
@@ -394,7 +394,7 @@ def _figures(runs: pd.DataFrame, valid: pd.DataFrame, output: Path, formats: tup
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--input", type=Path, default=REPO_ROOT / "data/NPAtlas_download_2024_09.tsv")
+    parser.add_argument("--input", type=Path, default=REPO_ROOT / "zenodo/data/input/NPAtlas_download_2024_09.tsv")
     parser.add_argument("--output-dir", type=Path, default=ARTICLE_DIR / "fragmentation_benchmark")
     parser.add_argument("--sample-size", type=int, default=300)
     parser.add_argument("--repeats", type=int, default=5)

@@ -1,6 +1,6 @@
 # Migrated fragmentation benchmark results
 
-These files were converted from the existing [`article/fragmentation_benchmark.csv`](../fragmentation_benchmark.csv) into the output layout of [`article/fragmentation_benchmark.py`](../fragmentation_benchmark.py).
+These files were converted from the existing [`zenodo/benchmarks/fragmentation/source_data/fragmentation_benchmark.csv`](../fragmentation_benchmark.csv) into the output layout of [`fragmentation_benchmark.py`](../fragmentation_benchmark.py).
 
 **No fragmentation or molecular annotation was rerun.** The available CSV holds 900 evaluations (300 NP Atlas compounds × three methods). The notebook's configured five repetitions are not present in this source file, so the migrated `replicate=1` denotes the single recorded result for each compound/method.
 
@@ -19,9 +19,9 @@ The source CSV does not contain individual fragment SMILES, so **`fragments.json
 From the repository root:
 
 ```bash
-python article/fragmentation_benchmark.py \
-  --from-csv article/fragmentation_benchmark/runs.csv \
-  --output-dir article/fragmentation_benchmark
+python zenodo/benchmarks/fragmentation/fragmentation_benchmark.py \
+  --from-csv zenodo/benchmarks/fragmentation/fragmentation_benchmark/runs.csv \
+  --output-dir zenodo/benchmarks/fragmentation/fragmentation_benchmark
 ```
 
 This command uses existing results only, refreshes the summary CSVs and writes `fig3a.svg/png`, `fig3b.svg/png` and `fig3.svg/png`. Image rendering requires the compatible Plotly/Kaleido dependencies described by the script. The figure files are not included in this migration until rendered.

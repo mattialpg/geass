@@ -1,25 +1,33 @@
-# Tool Installation and Usage Guide
+# Geass
 
-## Requirements
-
-This tool only works on Linux. Please ensure you are using a Linux-based operating system. In case you are using Windows, we recommend installing [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) to use this tool.
-
-## Prerequisites
-
-You need to have Anaconda installed on your system. If you don't have Anaconda installed, you can download and install it from [here](https://www.anaconda.com/products/distribution#download-section).
+Geass applies biosynthetically informed cleavage rules to natural product structures and represents the resulting units as annotated molecular graphs.
 
 ## Installation
 
-1. Clone the repository to your local machine:
-    ```bash
-    git clone https://github.com/idener/geass-and-metabolic-disassembler.git
-    ```
+```bash
+python -m pip install -e .
+```
 
-2. Create the conda environment using the `new_geass.yml` file:
-    ```bash
-    conda env create -f new_geass.yml
-    ```
+The core fragmentation workflow can run without annotation databases:
 
-## Usage
+```python
+from rdkit import Chem
+from geass import Geass
 
-Once the environment is set up, you can open the `All Protocols.ipynb` to see the usage of each protocol.
+engine = Geass(annotate=False)
+fragments = engine.get_fragments(Chem.MolFromSmiles("CC(=O)NCC"), as_smiles=True)
+print(fragments)
+```
+
+For reference-based annotation, the engine additionally requires the generated `MUDB.pkl` and `MUDB_map4.npz` (or `MUDB_atompair.npz`) files. Set `GEASS_DATA_DIR` to their directory. These generated resources are not currently tracked and are **not included** in the staged archive. Database preparation is documented within `zenodo/`.
+
+## Repository layout
+
+* `geass/`: core fragmentation, annotation and graph code, including `resources/reactions.yml`.
+* `tests/`: core regression tests.
+* `examples/`: minimal usage examples.
+* `zenodo/`: publication data, historical research notebooks, benchmarks and figure materials, staged for a future Zenodo deposit.
+
+The `zenodo/` directory is presently a work-in-progress archive within Git, **not** a published Zenodo record. See [archive notes](zenodo/README.md).
+
+The legacy `from new_geass import Geass` import remains supported by a compatibility module during this transition.

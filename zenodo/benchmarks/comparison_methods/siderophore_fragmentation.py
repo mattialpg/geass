@@ -33,7 +33,7 @@ from PIL import Image, ImageDraw, ImageFont
 from rdkit import Chem
 from rdkit.Chem import BRICS, Draw, rdDepictor
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 ARTICLE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO_ROOT))
 
@@ -57,7 +57,7 @@ DISPLAY_NAMES = {
 def decompose(method: str, mol: Chem.Mol, smiles: str):
     """Return (molecules, metadata) using the existing benchmark APIs."""
     if method == "Geass":
-        from new_geass import Geass
+        from geass import Geass
 
         fragments = Geass(annotate=False).get_fragments(Chem.Mol(mol))
         metadata = {"annotation_enabled": False}
@@ -65,7 +65,7 @@ def decompose(method: str, mol: Chem.Mol, smiles: str):
         fragments = list(BRICS.BRICSDecompose(Chem.Mol(mol), returnMols=True))
         metadata = {"distinct_fragment_types": True}
     elif method == "MetaDi":
-        from metadisassembler import MetaDisassembler
+        from zenodo.benchmarks.comparison_methods.metadisassembler import MetaDisassembler
 
         class FixedLimitMetaDisassembler(MetaDisassembler):
             def _initialize(self):

@@ -3,8 +3,8 @@ from unittest.mock import patch
 
 from rdkit import Chem
 
-from annotator import AnnotationEngine
-from new_geass import Geass, mol2svg
+from geass.annotator import AnnotationEngine
+from geass import Geass, mol2svg
 
 
 class AnnotationPropertyTests(unittest.TestCase):

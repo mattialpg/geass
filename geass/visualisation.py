@@ -6,7 +6,7 @@ import numpy as np
 import networkx as nx
 import plotly.graph_objects as go
 
-from utils import *
+from .utils import *
 
 
 def reset_view(mol):
