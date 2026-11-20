@@ -437,7 +437,7 @@ def _figures(runs: pd.DataFrame, valid: pd.DataFrame, output: Path, formats: tup
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--input", type=Path, default=REPO_ROOT / "zenodo/data/input/NPAtlas_filtered.csv")
+    parser.add_argument("--input", type=Path, default=REPO_ROOT / "zenodo/NPA_analysis/data/input/NPAtlas_filtered.csv")
     parser.add_argument("--output-dir", type=Path, default=ARTICLE_DIR / "results_10000")
     parser.add_argument("--sample-size", type=int, default=10000)
     parser.add_argument("--repeats", type=int, default=1)

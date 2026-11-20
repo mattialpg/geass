@@ -1,50 +1,72 @@
-# Geass reproducibility archive (staging)
+# Geass publication reproducibility archive
 
-This is a **curated staging archive**, not an existing Zenodo DOI. It
-contains inputs, previously generated results and reproduction code for
-three manuscript analyses. The Geass implementation, reaction SMARTS
-and compressed Metabolic Reference Space are provided by the software
-repository and are not duplicated here.
+This directory contains inputs, analysis programmes and archived results
+for the Geass manuscript. It is a **staging archive**, not a published Zenodo
+record. The Geass package, reaction rules and bundled MRS remain in the
+repository root.
 
-## Layout
+The material is organised by manuscript analysis:
 
-- `data/`: filtered NP Atlas, archived fragment/annotation/graph results
-  and NPClassifier pathway-class assignments.
-- `analysis/npatlas_analysis.ipynb`: fragmentation coverage, annotation
-  completeness, class enrichment, threshold diagnostics and figures.
-- `analysis/benchmark_analysis.ipynb`: runtime and fragmentation-granularity
-  statistics from **completed** benchmark measurements.
-- `benchmarks/fragmentation/fragmentation_benchmark.py`: a repeatable
-  10,000-compound Geass/BRICS/MetaDi run, saving the sampled molecules,
-  measurements and experiment metadata.
-- `benchmarks/comparison_methods/metadisassembler/`: comparison method
-  needed to run the benchmark.
-- `case_study/reproduce_siderophores.py`: four structural inputs, their
-  molecular and variational graphs, MCS and manually associated enzymes.
+- `NPA_analysis/`: filtered NP Atlas molecules, archived fragments, annotations
+  and graphs, NPClassifier assignments and an analysis notebook.
+- `case_study/`: siderophore structures, molecular and variational graph
+  construction, MCS and manually curated module associations.
+- `benchmarks/`: Geass, BRICS and MetaDi comparison implementation, the
+  10,000-molecule benchmark runner and an analysis notebook.
 
-The `analysis/` notebooks discover the repository root from the working
-directory and do not use historical absolute paths.
+## NP Atlas analysis
 
-## Reproducibility status
+Open `NPA_analysis/npatlas_analysis.ipynb` in JupyterLab. It reads
+`NPA_analysis/data/`, calculates fragmentation coverage, graph annotation
+completeness, pathway enrichment and threshold sensitivity, and writes
+derived statistics and plots to `NPA_analysis/outputs/`.
 
-**Not yet ready for final Zenodo deposition.**
+Additional Python dependencies: `matplotlib`, `scipy` and `statsmodels`.
 
-1. The archived NP Atlas fragmentation CSV contains **22,160** fragmented
-   structures of 36,387, whereas the current manuscript reports **24,872**.
-   The analysis notebook reports this mismatch. The original threshold
-   selection data for Supplementary Fig. S1 are also not fully available.
-2. The **10,000-compound comparative benchmark has not been run or verified**
-   in this archive. The benchmark notebook requires all 30,000 per-method
-   observations. The deleted 300-compound pilot is not valid evidence for
-   the reported 10,000-molecule statistics.
-3. Full execution and figure-by-figure verification of the two new
-   notebooks remain outstanding. The siderophore script regenerates graph
-   structures but not manual publication styling.
-4. Confirm redistribution rights for NP Atlas, the bundled MRS and the
-   comparison-method implementation. Record the final tagged Geass
-   release, analysis dependencies and hardware with the deposit.
+**Known source mismatch:** archived NP Atlas records yield 22,160
+fragmented compounds, while the manuscript reports 24,872 of 36,387.
+The notebook identifies the discrepancy instead of substituting values.
+The original Supplementary Fig. S1 threshold-selection dataset is missing.
 
-For notebook inputs, dependencies and output paths, see
-`analysis/README.md`. For the benchmark protocol, see
-`benchmarks/README.md`. This archive's `manifest.json` lists all
-tracked files and Git blob identifiers; it is not a Zenodo DOI.
+## Siderophore case study
+
+Run from the repository root:
+
+```bash
+python zenodo/case_study/reproduce_siderophores.py
+```
+
+The script contains the four input structures and produces Geass results,
+GraphML molecular and variational graphs, an MCS and manually assigned
+enzyme/module associations under `case_study/results/`. Manuscript figure
+styling was applied separately and is not reconstructed.
+
+## Comparative benchmark
+
+Install the required plotting dependencies and execute:
+
+```bash
+python -m pip install plotly kaleido Pillow CairoSVG matplotlib
+python zenodo/benchmarks/fragmentation/fragmentation_benchmark.py
+```
+
+The runner samples 10,000 molecules from
+`NPA_analysis/data/input/NPAtlas_filtered.csv` (seed 42), with Geass
+MRS annotation enabled at MAP4 cutoff 0.32 and unlimited MetaDi search.
+It saves sampled structures, individual measurements and configuration
+in `benchmarks/fragmentation/results_10000/`.
+
+After completing the run, open `benchmarks/benchmark_analysis.ipynb`
+to calculate runtime, robustness and granularity summaries. Its outputs
+go to `benchmarks/outputs/`. The notebook rejects incomplete runs.
+
+**No completed 10,000-molecule benchmark is included.** The earlier
+300-molecule pilot was removed because it does not support the manuscript
+claims. New benchmark timings cannot be presented as historical measurements.
+
+## Before deposition
+
+Reconcile manuscript figures and counts with the archived data and newly
+executed analyses. Confirm the software release and redistribution rights
+for NP Atlas, MRS and the bundled MetaDi implementation. The root
+`manifest.json` records the archive's Git blobs and sizes.
