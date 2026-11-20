@@ -1,22 +1,20 @@
-# NP Atlas data underlying manuscript statistics
+# Data used for manuscript reproduction
 
-Input: `input/NPAtlas_filtered.csv`, a previously filtered and standardised
-NP Atlas dataset. The manuscript identifies NP Atlas v2024_09 and a final
-analysis population of 36,387 structures. Confirm this number against
-the supplied file before final deposit. Upstream NP Atlas raw downloads
-are not duplicated here.
+The retained filtered NP Atlas input is `input/NPAtlas_filtered.csv`
+(36,387 molecules). Fragmentation and annotation summaries are derived
+from the archived `processed/NPA_fragmentation/` files:
 
-Archived derived results are in `processed/NPA_fragmentation/`:
+- `NPA_fragments_map4.csv`: per-molecule fragment identities, MAP4
+  similarity scores and annotation status. Main input to the NP Atlas
+  notebook.
+- `NPA_fragments.parquet`: earlier tabular fragmentation output.
+- `NPA_nodes.csv`: unit-level annotation and fingerprint results.
+- `NPA_graphs_map4.jsonl`: graphs in the **historical**, not current,
+  Geass result-JSONL schema.
+- `processed/NPA_npclassifier.csv`: stored pathway-class assignments
+  (originally generated using NPClassifier).
 
-- `NPA_fragments.parquet`: fragmentation results in table form.
-- `NPA_fragments_map4.csv`: annotation/similarity results.
-- `NPA_nodes.csv`: unit-level node information used for coverage statistics.
-- `NPA_graphs_map4.jsonl`: archived graph data in the **legacy** analysis
-  format; this is not the new Geass JSONL result schema.
-
-`../analysis/NPA_visualisation/NPA_npclassifier.csv` supplies the stored
-NPClassifier pathway-level analysis data.
-
-Derived records are retained independently of the current package version
-because a fresh run with modified reaction rules or annotation resources
-may not reproduce the historical numbers exactly.
+The preserved `NPA_fragments_map4.csv` implies 22,160 fragmented molecules,
+which differs from the final manuscript's count of 24,872. Do not describe
+these data as fully matching the article until the underlying analysis is
+reconciled. The archive deliberately retains original outputs unchanged.
