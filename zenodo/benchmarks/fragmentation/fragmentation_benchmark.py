@@ -1,35 +1,30 @@
 #!/usr/bin/env python3
-"""Reproduce the Geass/BRICS/MetaDi benchmark and its publication figures.
+"""Run the manuscript-scale Geass, BRICS and MetaDi benchmark.
 
-The method calls, input filtering, sampling and palette follow
-article/benchmark.ipynb. Unlike that notebook, this script keeps the
-run data, numerical summaries and figures in a single output directory.
+The paper describes 10,000 molecules sampled from the FILTERED NP Atlas
+collection, Geass annotation enabled at MAP4 threshold 0.32, and serial
+measurements of all three fragmentation methods. This script implements
+those settings, but no completed 10,000-molecule run is bundled here.
 
-From the repository root::
+From the repository root:
 
-    python article/fragmentation_benchmark.py
-    python article/fragmentation_benchmark.py --sample-size 10000 --repeats 1
-    python article/fragmentation_benchmark.py --from-csv article/fragmentation_benchmark.csv
+    python zenodo/benchmarks/fragmentation/fragmentation_benchmark.py
 
-Default settings reproduce the *configured notebook experiment* (300 sampled
-molecules, seed 42, five repeats), not an independently verified 10,000-
-compound benchmark. In the notebook, Geass is run with annotation disabled;
-this remains the default and can be overridden with --geass-annotate.
+Requires the Geass package and the additional packages documented in
+zenodo/benchmarks/README.md. The exact sampled IDs and SMILES are saved as
+sample.csv beside the raw run measurements. Existing partial runs can be
+resumed with identical settings; they are never labelled complete.
 
-Outputs under article/fragmentation_benchmark/ (unless overridden):
-    runs.csv                      Per-execution outcomes, including failures
-    fragments.jsonl               Per-execution fragment SMILES (optional)
-    granularity.csv               One row per compound/method, first replicate
-    runtime_summary.csv           Timings from all executions
-    granularity_summary.csv       Fragment metrics from successful first runs
-    metadata.json                 Sampling and method configuration
-    fig3a.{svg,png}, fig3b.{svg,png}, fig3.{svg,png}
-
-When using --from-csv, only summaries/figures are produced. The supplied CSV
-must contain the columns emitted by the notebook or this script.
+Outputs: sample.csv, runs.csv, fragments.jsonl, metadata.json, numerical
+summaries, and Fig. 5 panels only after all requested runs complete.
 """
 
 from __future__ import annotations
+
+from hashlib import sha256
+import platform
+
+import rdkit
 
 import argparse
 import csv
@@ -66,23 +61,33 @@ RUN_COLUMNS = (
 
 def _load_dataset(path: Path, n: int, seed: int) -> pd.DataFrame:
     if not path.is_file():
-        raise FileNotFoundError(f"NP Atlas input not found: {path}")
-    df = pd.read_csv(path, sep="\t", usecols=["npaid", "compound_smiles"])
-    df = df.dropna(subset=["npaid", "compound_smiles"])
-    # The notebook excludes multi-component SMILES before sampling.
-    df = df[~df["compound_smiles"].str.contains(r"\.", regex=True)].reset_index(drop=True)
-    df = df.rename(columns={"npaid": "ID", "compound_smiles": "ISOSMILES"})
+        raise FileNotFoundError(f"Filtered NP Atlas input not found: {path}")
+    # The published analysis uses the already filtered and standardised set.
+    header = pd.read_csv(path, nrows=0).columns
+    smiles_column = "ISOSMILES" if "ISOSMILES" in header else "compound_smiles"
+    if "npaid" not in header or smiles_column not in header:
+        raise ValueError("Filtered NP Atlas CSV requires npaid and a SMILES column")
+    df = pd.read_csv(path, usecols=["npaid", smiles_column])
+    if df[["npaid", smiles_column]].isna().any().any():
+        raise ValueError("Filtered NP Atlas contains missing IDs or SMILES")
+    df = df.rename(columns={"npaid": "ID", smiles_column: "ISOSMILES"})
+    if df["ID"].duplicated().any() or df["ISOSMILES"].duplicated().any():
+        raise ValueError("Filtered NP Atlas contains duplicate IDs or structures")
+    if len(df) != 36387:
+        raise ValueError(
+            f"Filtered NP Atlas has {len(df)} structures; manuscript expects 36,387"
+        )
     if n > len(df):
-        raise ValueError(f"Requested {n} compounds; only {len(df)} remain after filtering")
-    sample = df.sample(n, random_state=seed).reset_index(drop=True)
-    if sample["ID"].duplicated().any():
-        raise ValueError("Duplicate NPA IDs in the sampled set; cannot safely resume")
+        raise ValueError(f"Requested {n} compounds; filtered NP Atlas contains {len(df)}")
+    sample = df.sample(n=n, random_state=seed).reset_index(drop=True)
     mols = [Chem.MolFromSmiles(smi) for smi in sample["ISOSMILES"]]
-    invalid = [sample.loc[i, "ID"] for i, mol in enumerate(mols) if mol is None]
+    invalid = [sample.at[i, "ID"] for i, mol in enumerate(mols) if mol is None]
     if invalid:
-        raise ValueError(f"Sample includes invalid SMILES for NPA IDs: {invalid[:10]}")
+        raise ValueError(f"Sample contains invalid SMILES for IDs: {invalid[:10]}")
     sample["ROMol"] = mols
+    sample.attrs["population_size"] = len(df)
     return sample
+
 
 
 def _run_once(method: str, mol: Chem.Mol, smi: str, *, annotate: bool, metadi_limit: float):
@@ -95,7 +100,7 @@ def _run_once(method: str, mol: Chem.Mol, smi: str, *, annotate: bool, metadi_li
     try:
         if method == "GEASS":
             from geass import Geass
-            worker = Geass(annotate=annotate)
+            worker = Geass(annotate=annotate, sim_threshold=0.32)
         elif method == "BRICS":
             worker = None
         elif method == "MetaDi":
@@ -133,16 +138,32 @@ def _run_once(method: str, mol: Chem.Mol, smi: str, *, annotate: bool, metadi_li
 def _run_benchmark(args: argparse.Namespace, output: Path) -> pd.DataFrame:
     sample = _load_dataset(args.input, args.sample_size, args.seed)
     output.mkdir(parents=True, exist_ok=True)
+    sample_path = output / "sample.csv"
     run_path = output / "runs.csv"
     fragments_path = output / "fragments.jsonl"
     metadata_path = output / "metadata.json"
     expected = {
-        "input": str(args.input.resolve()),
+        "input_file": args.input.name,
+        "input_sha256": sha256(args.input.read_bytes()).hexdigest(),
+        "population_size": sample.attrs["population_size"],
         "sample_size": args.sample_size,
         "seed": args.seed,
         "repeats": args.repeats,
         "methods": list(args.methods),
         "geass_annotate": args.geass_annotate,
+        "geass_similarity_threshold": 0.32 if args.geass_annotate else None,
+        "python_version": platform.python_version(),
+        "platform": platform.platform(),
+        "processor": platform.processor(),
+        "rdkit_version": rdkit.__version__,
+        "pandas_version": pd.__version__,
+        "numpy_version": np.__version__,
+        "reaction_rules_sha256": sha256(
+            (REPO_ROOT / "geass/resources/reactions.yml").read_bytes()
+        ).hexdigest(),
+        "mrs_sha256": sha256(
+            (REPO_ROOT / "geass/resources/MRS.pkl.xz").read_bytes()
+        ).hexdigest(),
         "metadi_time_limit_s": None if args.metadi_time_limit == 0 else args.metadi_time_limit,
         "save_fragments": not args.no_save_fragments,
         "runtime_definition": "method processing; object setup excluded",
@@ -150,26 +171,33 @@ def _run_benchmark(args: argparse.Namespace, output: Path) -> pd.DataFrame:
         "granularity_definition": "first replicate for each compound/method, valid outputs only",
     }
     if args.overwrite:
-        for file in (run_path, fragments_path, metadata_path):
+        for file in (sample_path, run_path, fragments_path, metadata_path):
             file.unlink(missing_ok=True)
     if metadata_path.exists():
         existing = json.loads(metadata_path.read_text(encoding="utf-8"))
         if any(existing.get(k) != v for k, v in expected.items()):
             raise ValueError("Existing run metadata differ. Choose another --output-dir or use --overwrite.")
-    elif run_path.exists():
-        raise ValueError("runs.csv exists without metadata.json. Choose another --output-dir or use --overwrite.")
+    elif run_path.exists() or sample_path.exists():
+        raise ValueError("Existing run data without metadata.json. Choose another output directory.")
     else:
         metadata_path.write_text(
             json.dumps({**expected, "created_utc": datetime.now(timezone.utc).isoformat()}, indent=2) + "\n",
             encoding="utf-8",
         )
+    sample_csv = sample[["ID", "ISOSMILES"]].to_csv(index=False)
+    if sample_path.exists():
+        if sample_path.read_text(encoding="utf-8") != sample_csv:
+            raise ValueError("Saved benchmark sample differs from the current input")
+    else:
+        sample_path.write_text(sample_csv, encoding="utf-8")
     if run_path.exists():
         old = pd.read_csv(run_path)
         completed = {(int(row.replicate), str(row.ID), str(row.method)) for row in old.itertuples()}
     else:
         completed = set()
     required = args.sample_size * args.repeats * len(args.methods)
-    print(f"Sample: {args.sample_size} compounds; methods: {', '.join(args.methods)}; "
+    print(f"Filtered NP Atlas population: {sample.attrs['population_size']}; "
+          f"sample: {args.sample_size} compounds; methods: {', '.join(args.methods)}; "
           f"repeats: {args.repeats}; completed: {len(completed)}/{required}", flush=True)
 
     with run_path.open("a", newline="", encoding="utf-8") as out_csv:
@@ -281,6 +309,21 @@ def _summary(runs: pd.DataFrame, output: Path):
     return first, valid, runtime, granularity
 
 
+def _require_complete(runs: pd.DataFrame, sample_size: int,
+                      repeats: int, methods: list[str]):
+    expected = sample_size * repeats * len(methods)
+    if len(runs) != expected:
+        raise ValueError(f"Incomplete benchmark: {len(runs)}/{expected} executions")
+    if runs["ID"].nunique() != sample_size:
+        raise ValueError("Benchmark does not contain the required unique molecules")
+    for method in methods:
+        part = runs.loc[runs["method"].eq(method)]
+        if len(part) != sample_size * repeats or part["ID"].nunique() != sample_size:
+            raise ValueError(f"Incomplete benchmark measurements for {method}")
+    if set(runs["method"]) != set(methods):
+        raise ValueError("Benchmark contains unexpected or missing methods")
+
+
 def _style(fig: go.Figure, *, width: int, height: int):
     fig.update_layout(
         width=width, height=height, template="plotly_white",
@@ -387,22 +430,22 @@ def _figures(runs: pd.DataFrame, valid: pd.DataFrame, output: Path, formats: tup
                        showarrow=False, font=dict(size=20), xanchor="left")
     fig.update_layout(legend=dict(x=0.45, y=0.02, xanchor="right", yanchor="bottom"))
 
-    _save_figure(fig_a, output / "fig3a", formats)
-    _save_figure(fig_b, output / "fig3b", formats)
-    _save_figure(fig, output / "fig3", formats)
+    _save_figure(fig_a, output / "fig5a", formats)
+    _save_figure(fig_b, output / "fig5b", formats)
+    _save_figure(fig, output / "fig5", formats)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--input", type=Path, default=REPO_ROOT / "zenodo/data/input/NPAtlas_download_2024_09.tsv")
-    parser.add_argument("--output-dir", type=Path, default=ARTICLE_DIR / "fragmentation_benchmark")
-    parser.add_argument("--sample-size", type=int, default=300)
-    parser.add_argument("--repeats", type=int, default=5)
+    parser.add_argument("--input", type=Path, default=REPO_ROOT / "zenodo/data/input/NPAtlas_filtered.csv")
+    parser.add_argument("--output-dir", type=Path, default=ARTICLE_DIR / "results_10000")
+    parser.add_argument("--sample-size", type=int, default=10000)
+    parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--methods", choices=METHODS, nargs="+", default=list(METHODS))
-    parser.add_argument("--geass-annotate", action="store_true",
-                        help="Enable MRS annotation; notebook defaults to disabled")
-    parser.add_argument("--metadi-time-limit", type=float, default=20,
+    parser.add_argument("--geass-annotate", action=argparse.BooleanOptionalAction,
+                        default=True, help="Enable MRS annotation (default: enabled)")
+    parser.add_argument("--metadi-time-limit", type=float, default=0,
                         help="MetaDi internal limit in seconds; use 0 for unlimited")
     parser.add_argument("--no-save-fragments", action="store_true",
                         help="Skip the optional fragments.jsonl export")
@@ -423,11 +466,26 @@ def main(argv: list[str] | None = None) -> int:
     output = args.output_dir.expanduser().resolve()
     output.mkdir(parents=True, exist_ok=True)
     if args.from_csv:
+        source_metadata = args.from_csv.parent / "metadata.json"
+        if not source_metadata.is_file():
+            raise ValueError("Existing benchmark runs require adjacent metadata.json")
+        config = json.loads(source_metadata.read_text(encoding="utf-8"))
+        for key, value in {
+            "sample_size": args.sample_size,
+            "repeats": args.repeats,
+            "geass_annotate": args.geass_annotate,
+            "geass_similarity_threshold": 0.32 if args.geass_annotate else None,
+            "metadi_time_limit_s": None if args.metadi_time_limit == 0 else args.metadi_time_limit,
+            "methods": list(args.methods),
+        }.items():
+            if config.get(key) != value:
+                raise ValueError(f"Benchmark provenance mismatch for {key}")
         print(f"Loading existing benchmark data from {args.from_csv}")
         runs = pd.read_csv(args.from_csv)
     else:
         runs = _run_benchmark(args, output)
     runs = _clean_runs(runs)
+    _require_complete(runs, args.sample_size, args.repeats, list(args.methods))
     first, valid, runtime, granularity = _summary(runs, output)
     print("\nRuntime summary (all executions):\n", runtime.round(4).to_string())
     print("\nGranularity summary (valid first attempts only):\n", granularity.round(3).to_string())

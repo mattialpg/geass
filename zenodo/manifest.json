@@ -1,957 +1,127 @@
 {
-  "description": "Relocation manifest for the staged Geass publication archive",
-  "source_repository": "https://github.com/mattialpg/geass",
-  "source_commit": "1a4df3b9c53b5fe5109521fdd44f8a229f938e11",
-  "source_tree": "e77bd4176d18873e43e93b55524142f37f795019",
-  "file_count": 158,
+  "archive": "Geass manuscript reproducibility",
+  "status": "staging_not_deposited",
+  "software_repository": "https://github.com/mattialpg/geass",
+  "archive_basis_commit": "9bdc48c77cf04949f6f4cc358c9cc2b82e9a35c1",
+  "source_data": "NP Atlas v2024_09, filtered dataset; see README",
+  "manuscript_expectations": {
+    "filtered_molecules": 36387,
+    "fragmented_molecules": 24872,
+    "map4_similarity_threshold": 0.32,
+    "benchmark_molecules": 10000,
+    "benchmark_methods": [
+      "GEASS",
+      "BRICS",
+      "MetaDi"
+    ]
+  },
+  "verified_10000_molecule_results_present": false,
+  "old_300_molecule_pilot_removed": true,
+  "notebooks_reexecuted": false,
+  "figures_regenerated": false,
+  "note": "The file list excludes this self-referential manifest. Hashes are Git blob SHAs, not SHA-256. Review permissions and run provenance before Zenodo deposit.",
+  "listed_file_count": 20,
+  "listed_bytes": 91639148,
   "files": [
     {
-      "original": ".gitignore",
-      "target": ".gitignore",
-      "sha": "fdf286016967d24ddca3021af81ec22b5464fed7",
-      "size": 509
+      "path": "zenodo/README.md",
+      "git_blob_sha": "a956a0c00312cfc1c46678ecf8a6be7fe27fcce3",
+      "bytes": 3349
     },
     {
-      "original": "NPA_analysis/NPA_clustering.ipynb",
-      "target": "zenodo/analysis/NPA_analysis/NPA_clustering.ipynb",
-      "sha": "fade0496b9a9eff081f775076f1e71b2acaca30a",
-      "size": 16162
+      "path": "zenodo/analysis/NPA_visualisation/NPA_npclassifier.csv",
+      "git_blob_sha": "faf6522ec1495ee89cb6129447dc4467d09c7c52",
+      "bytes": 5102784
     },
     {
-      "original": "NPA_analysis/NPA_clusters.ipynb",
-      "target": "zenodo/analysis/NPA_analysis/NPA_clusters.ipynb",
-      "sha": "09609dc82799876e2a5482cf7b5b7479b274d33a",
-      "size": 13184
+      "path": "zenodo/analysis/NPA_visualisation/NPA_visualisation.ipynb",
+      "git_blob_sha": "e5484881cec43a0a19ded680392d4edae5833a22",
+      "bytes": 846484
     },
     {
-      "original": "NPA_analysis/NPA_clusters_map4.csv",
-      "target": "zenodo/analysis/NPA_analysis/NPA_clusters_map4.csv",
-      "sha": "fbf167bd8f8db98b7c8878c341d66c79fea5dc08",
-      "size": 3152637
+      "path": "zenodo/analysis/README.md",
+      "git_blob_sha": "6061b95a3947f305160889be9e2da19903db7a96",
+      "bytes": 635
     },
     {
-      "original": "NPA_analysis/NPA_clusters_sgo.csv",
-      "target": "zenodo/analysis/NPA_analysis/NPA_clusters_sgo.csv",
-      "sha": "60740745d9842dac3033109bdde6f580585ce2d3",
-      "size": 4858768
+      "path": "zenodo/analysis/article/analysis.ipynb",
+      "git_blob_sha": "6526d8ad66841323411e61cccd35a42e55c5387a",
+      "bytes": 5904874
     },
     {
-      "original": "NPA_analysis/NPA_space.html",
-      "target": "zenodo/analysis/NPA_analysis/NPA_space.html",
-      "sha": "8cffb871df55c01cb81cb9292a86d7886a23a06c",
-      "size": 6118454
+      "path": "zenodo/benchmarks/README.md",
+      "git_blob_sha": "cf106fec4f5fdc09094b96e681a4cffe2c813b17",
+      "bytes": 2057
     },
     {
-      "original": "NPA_analysis/NPA_tmap_edges.npz",
-      "target": "zenodo/analysis/NPA_analysis/NPA_tmap_edges.npz",
-      "sha": "62cf12f5be3f8d0a6da991028d7a8607ec1209c9",
-      "size": 291554
+      "path": "zenodo/benchmarks/comparison_methods/metadisassembler/Compound.py",
+      "git_blob_sha": "c27ee0818d861dd4207a6cb3efceefd99e5cc9b7",
+      "bytes": 16673
     },
     {
-      "original": "NPA_analysis/NPA_tmap_nodes.parquet",
-      "target": "zenodo/analysis/NPA_analysis/NPA_tmap_nodes.parquet",
-      "sha": "c27e8f2529b882177863b7a59fd583a61eadd00d",
-      "size": 2292018
+      "path": "zenodo/benchmarks/comparison_methods/metadisassembler/Library.py",
+      "git_blob_sha": "e73d048c1323741f9f1f5941dadad495239e5dfd",
+      "bytes": 6087
     },
     {
-      "original": "NPA_analysis/mibig.tar.gz",
-      "target": "zenodo/analysis/NPA_analysis/mibig.tar.gz",
-      "sha": "9e1b951c350b6afe7e75a9e138bc304ebd0a42c8",
-      "size": 1087261
+      "path": "zenodo/benchmarks/comparison_methods/metadisassembler/MetaDisassembler.py",
+      "git_blob_sha": "707a4f9d589a6c17b5af42e06df1336357b29f90",
+      "bytes": 35099
     },
     {
-      "original": "NPA_fragmentation/Fingerprint_analysis.ipynb",
-      "target": "zenodo/data/processed/NPA_fragmentation/Fingerprint_analysis.ipynb",
-      "sha": "c01f2bd4ee0f7504c28f5d03defb63ac74064de4",
-      "size": 5383
+      "path": "zenodo/benchmarks/comparison_methods/metadisassembler/__init__.py",
+      "git_blob_sha": "2f8f0bcf536f277873d36198eea6380d8bfe4940",
+      "bytes": 235
     },
     {
-      "original": "NPA_fragmentation/NPA_fragmentation.ipynb",
-      "target": "zenodo/data/processed/NPA_fragmentation/NPA_fragmentation.ipynb",
-      "sha": "99b9a0a0a259f578edfc2e000ab5a4974b15897d",
-      "size": 5658
+      "path": "zenodo/benchmarks/comparison_methods/metadisassembler/data/bul.pickle",
+      "git_blob_sha": "569304cb0fed0a4aadb04d7d4e807f1fd111d1f9",
+      "bytes": 3737249
     },
     {
-      "original": "NPA_fragmentation/NPA_fragments.parquet",
-      "target": "zenodo/data/processed/NPA_fragmentation/NPA_fragments.parquet",
-      "sha": "05298877dd8da12848d725aaff5200737b96666b",
-      "size": 3486765
+      "path": "zenodo/benchmarks/fragmentation/fragmentation_benchmark.py",
+      "git_blob_sha": "5549f70f14c63cd2499110f638f7af0f09c40f06",
+      "bytes": 23420
     },
     {
-      "original": "NPA_fragmentation/NPA_fragments_map4.csv",
-      "target": "zenodo/data/processed/NPA_fragmentation/NPA_fragments_map4.csv",
-      "sha": "e4f63a3e2460990dcf486b6d19421fa3ccf6164e",
-      "size": 9461950
+      "path": "zenodo/case_study/README.md",
+      "git_blob_sha": "86ec017426ff63bff66bc26014373563eedfcb4c",
+      "bytes": 810
     },
     {
-      "original": "NPA_fragmentation/NPA_fragments_map4.pkl",
-      "target": "zenodo/data/processed/NPA_fragmentation/NPA_fragments_map4.pkl",
-      "sha": "c253f69cbc02c7d2ebce3a14446d51257bb800ec",
-      "size": 10728352
+      "path": "zenodo/case_study/reproduce_siderophores.py",
+      "git_blob_sha": "bce1b218fa3e9972d74343233c99d84caa2d6f4d",
+      "bytes": 3503
     },
     {
-      "original": "NPA_fragmentation/NPA_graphs_map4.jsonl",
-      "target": "zenodo/data/processed/NPA_fragmentation/NPA_graphs_map4.jsonl",
-      "sha": "92a3470dd0746a53421a109fcd137f8a348c7d74",
-      "size": 17406198
+      "path": "zenodo/data/README.md",
+      "git_blob_sha": "81a95be6799ef0f992ac0327c2f75ecfc1820bf7",
+      "bytes": 1078
     },
     {
-      "original": "NPA_fragmentation/NPA_graphs_map4.pkl",
-      "target": "zenodo/data/processed/NPA_fragmentation/NPA_graphs_map4.pkl",
-      "sha": "a063e9fa7eacc78eed255070b18cb689cd24ff66",
-      "size": 12699144
+      "path": "zenodo/data/input/NPAtlas_filtered.csv",
+      "git_blob_sha": "864b5f991c5aae5ddf680905b42bc5c2a247b763",
+      "bytes": 36824793
     },
     {
-      "original": "NPA_fragmentation/NPA_nodes.csv",
-      "target": "zenodo/data/processed/NPA_fragmentation/NPA_nodes.csv",
-      "sha": "ef51581d696a3d45766aa08793beb10e4d247f80",
-      "size": 8775105
+      "path": "zenodo/data/processed/NPA_fragmentation/NPA_fragments.parquet",
+      "git_blob_sha": "05298877dd8da12848d725aaff5200737b96666b",
+      "bytes": 3486765
     },
     {
-      "original": "NPA_subgraphs/NPA_subgraphs.ipynb",
-      "target": "zenodo/analysis/NPA_subgraphs/NPA_subgraphs.ipynb",
-      "sha": "1f3dea27ef2b6ca61930bb29d2fbe13a266e7aee",
-      "size": 5731
+      "path": "zenodo/data/processed/NPA_fragmentation/NPA_fragments_map4.csv",
+      "git_blob_sha": "e4f63a3e2460990dcf486b6d19421fa3ccf6164e",
+      "bytes": 9461950
     },
     {
-      "original": "NPA_subgraphs/V.graphml",
-      "target": "zenodo/analysis/NPA_subgraphs/V.graphml",
-      "sha": "7d24f8186321729085f617939f3c5bab51d5a5f0",
-      "size": 132337
+      "path": "zenodo/data/processed/NPA_fragmentation/NPA_graphs_map4.jsonl",
+      "git_blob_sha": "92a3470dd0746a53421a109fcd137f8a348c7d74",
+      "bytes": 17406198
     },
     {
-      "original": "NPA_subgraphs/maximum_common_graph.py",
-      "target": "zenodo/analysis/NPA_subgraphs/maximum_common_graph.py",
-      "sha": "fc3468eccb3222a1b6a5f510ac7640a91a9b4bd2",
-      "size": 27055
-    },
-    {
-      "original": "NPA_subgraphs/prep_files/NPA_node_similarity_atomp.pkl",
-      "target": "zenodo/analysis/NPA_subgraphs/prep_files/NPA_node_similarity_atomp.pkl",
-      "sha": "560935970464c8cf61400290d33aeb506e45d69c",
-      "size": 10050840
-    },
-    {
-      "original": "NPA_subgraphs/prep_files/NPA_node_similarity_map4.pkl",
-      "target": "zenodo/analysis/NPA_subgraphs/prep_files/NPA_node_similarity_map4.pkl",
-      "sha": "70b8092c4a59995e976509139ded6070f0db945e",
-      "size": 1372962
-    },
-    {
-      "original": "NPA_subgraphs/prep_files/NPA_node_weights.pkl",
-      "target": "zenodo/analysis/NPA_subgraphs/prep_files/NPA_node_weights.pkl",
-      "sha": "5be7bd5ef236dfedce494f576d5b4c7c4836dd34",
-      "size": 917972
-    },
-    {
-      "original": "NPA_visualisation/NPA_dendrogram_2d.html",
-      "target": "zenodo/analysis/NPA_visualisation/NPA_dendrogram_2d.html",
-      "sha": "cc2590c51d0c50741e15ca2e13eed8fb49ad9cb8",
-      "size": 5015520
-    },
-    {
-      "original": "NPA_visualisation/NPA_dendrogram_3d.html",
-      "target": "zenodo/analysis/NPA_visualisation/NPA_dendrogram_3d.html",
-      "sha": "b4928c1b3a10c0b3d309db5d7bdc1fd4b5cad6c7",
-      "size": 5466085
-    },
-    {
-      "original": "NPA_visualisation/NPA_npclassifier.csv",
-      "target": "zenodo/analysis/NPA_visualisation/NPA_npclassifier.csv",
-      "sha": "faf6522ec1495ee89cb6129447dc4467d09c7c52",
-      "size": 5102784
-    },
-    {
-      "original": "NPA_visualisation/NPA_visualisation.ipynb",
-      "target": "zenodo/analysis/NPA_visualisation/NPA_visualisation.ipynb",
-      "sha": "87256b4f8d44224edf4b3ff09e9671d501d3dc74",
-      "size": 846494
-    },
-    {
-      "original": "NPA_visualisation/dendrogram_2d.dot",
-      "target": "zenodo/analysis/NPA_visualisation/dendrogram_2d.dot",
-      "sha": "d6c88c6828fc46ec3bbdbac6d5944958fae143af",
-      "size": 635147
-    },
-    {
-      "original": "NPA_visualisation/dendrogram_3d.dot",
-      "target": "zenodo/analysis/NPA_visualisation/dendrogram_3d.dot",
-      "sha": "fb51910caa5a655cf8539651a72f3d5254045d1a",
-      "size": 635167
-    },
-    {
-      "original": "NPA_visualisation/layout_2d.dot",
-      "target": "zenodo/analysis/NPA_visualisation/layout_2d.dot",
-      "sha": "75cadc68c6d40d167fd276b63d1b6ef0f9bfaa66",
-      "size": 5292732
-    },
-    {
-      "original": "NPA_visualisation/layout_3d.dot",
-      "target": "zenodo/analysis/NPA_visualisation/layout_3d.dot",
-      "sha": "b00c350ad2ba50f1645081ee7a2d9007553f1214",
-      "size": 5544977
-    },
-    {
-      "original": "NPA_visualisation/npa_colours.pkl",
-      "target": "zenodo/analysis/NPA_visualisation/npa_colours.pkl",
-      "sha": "9de1f274c83c34a26c4562e7ef25c23b1095d300",
-      "size": 284378
-    },
-    {
-      "original": "NPA_visualisation/npclassifier_batches.tar.gz",
-      "target": "zenodo/analysis/NPA_visualisation/npclassifier_batches.tar.gz",
-      "sha": "0c2ca8710ec22b5f7098554940f6620d9cdc8ce9",
-      "size": 878624
-    },
-    {
-      "original": "README.md",
-      "target": "README.md",
-      "sha": "cd5d0b54630d25d2917b7872d8f425c18c16b56a",
-      "size": 900
-    },
-    {
-      "original": "Tutorial_Chimeras.ipynb",
-      "target": "zenodo/analysis/notebooks/Tutorial_Chimeras.ipynb",
-      "sha": "0f288a684289d916949cff8c961ac9ab3307e72b",
-      "size": 656915
-    },
-    {
-      "original": "Tutorial_Geass.ipynb",
-      "target": "zenodo/analysis/notebooks/Tutorial_Geass.ipynb",
-      "sha": "ddd7459b69e539be77749e6410ca44b9c39edc17",
-      "size": 242700
-    },
-    {
-      "original": "annotator.py",
-      "target": "geass/annotator.py",
-      "sha": "b376a45718a7c2494cdd1be4dc60b6e7ea9fc28d",
-      "size": 5378
-    },
-    {
-      "original": "article/V.graphml",
-      "target": "zenodo/results/article/V.graphml",
-      "sha": "39160fb14cdf9882d7f6421b8c3efbaeb8a3dbe2",
-      "size": 132363
-    },
-    {
-      "original": "article/analysis.ipynb",
-      "target": "zenodo/analysis/article/analysis.ipynb",
-      "sha": "98339b82be59f0deb35521a10e7d3ebad1e266ec",
-      "size": 5904880
-    },
-    {
-      "original": "article/benchmark.ipynb",
-      "target": "zenodo/benchmarks/fragmentation/benchmark.ipynb",
-      "sha": "f865ce0a8ab7f9adef110283533b5b79788dd207",
-      "size": 233220
-    },
-    {
-      "original": "article/benchmark_geass_brics.csv",
-      "target": "zenodo/benchmarks/fragmentation/source_data/benchmark_geass_brics.csv",
-      "sha": "87ca9b41224e3e3cd72a48da29e60163da98369c",
-      "size": 339
-    },
-    {
-      "original": "article/figures/fig1_cyclic_trichrysobactin.svg",
-      "target": "zenodo/figures/fig1_cyclic_trichrysobactin.svg",
-      "sha": "84fcdd7663c65655e8d13ad09ad007e5f5525710",
-      "size": 43038
-    },
-    {
-      "original": "article/figures/fig1_enterobactin.svg",
-      "target": "zenodo/figures/fig1_enterobactin.svg",
-      "sha": "0cd8935171d8d308691bf4e14cebfacd59536281",
-      "size": 28843
-    },
-    {
-      "original": "article/figures/fig1_mirubactin.svg",
-      "target": "zenodo/figures/fig1_mirubactin.svg",
-      "sha": "9f3a80f0cb762855e90951b7be4507bf8df0bda0",
-      "size": 25457
-    },
-    {
-      "original": "article/figures/fig1_salmochelin_s4.svg",
-      "target": "zenodo/figures/fig1_salmochelin_s4.svg",
-      "sha": "7b0ee085cf959e93d1f80706e418a4e17e86ece6",
-      "size": 44215
-    },
-    {
-      "original": "article/figures/fig1a-graph.svg",
-      "target": "zenodo/figures/fig1a-graph.svg",
-      "sha": "10dd04555f33475bef28a15d297a941ac2a5a8ef",
-      "size": 44962
-    },
-    {
-      "original": "article/figures/fig1b-graph.svg",
-      "target": "zenodo/figures/fig1b-graph.svg",
-      "sha": "e4f426b2533f5489c44112ef8fdcb8b9d7fc9676",
-      "size": 73655
-    },
-    {
-      "original": "article/figures/fig1c-graph.svg",
-      "target": "zenodo/figures/fig1c-graph.svg",
-      "sha": "dfdddccf99f001c1802c1572e7fe4a93e30471b7",
-      "size": 74740
-    },
-    {
-      "original": "article/figures/fig1d-graph.svg",
-      "target": "zenodo/figures/fig1d-graph.svg",
-      "sha": "0a78f5a2068e27e9790fed5c5ff7cfbf42c1da35",
-      "size": 39931
-    },
-    {
-      "original": "article/figures/fig2.png",
-      "target": "zenodo/figures/fig2.png",
-      "sha": "7377a9fb8c2d6998e7875d2781aa48e177cf8984",
-      "size": 421028
-    },
-    {
-      "original": "article/figures/fig3.png",
-      "target": "zenodo/figures/fig3.png",
-      "sha": "8deea9d5f248eb5ea81dbb58be3aeca6822ef717",
-      "size": 394451
-    },
-    {
-      "original": "article/figures/fig3a.png",
-      "target": "zenodo/figures/fig3a.png",
-      "sha": "a83d0694ce03f903dbbe9e7b82cb1f725e9a602b",
-      "size": 396024
-    },
-    {
-      "original": "article/figures/fig3b.png",
-      "target": "zenodo/figures/fig3b.png",
-      "sha": "9c2640f27398b9ecbf5e3599d9520bc8b38822e2",
-      "size": 338030
-    },
-    {
-      "original": "article/figures/fig4.svg",
-      "target": "zenodo/figures/fig4.svg",
-      "sha": "790e2f34361a7f760d3e8a597e7853d8601209ec",
-      "size": 9379
-    },
-    {
-      "original": "article/figures/fig5.svg",
-      "target": "zenodo/figures/fig5.svg",
-      "sha": "7eed3448d9f01d8686fea1e07ad2bf114057caaf",
-      "size": 13395
-    },
-    {
-      "original": "article/figures/fig6.pdf",
-      "target": "zenodo/figures/fig6.pdf",
-      "sha": "beabcec2316ee60f77b7167e5a33cbd3c814e9f6",
-      "size": 36096
-    },
-    {
-      "original": "article/figures/figS1a.svg",
-      "target": "zenodo/figures/figS1a.svg",
-      "sha": "af0ef09fa922eb575311999790f50e562feadbb7",
-      "size": 14930
-    },
-    {
-      "original": "article/figures/figS1b.svg",
-      "target": "zenodo/figures/figS1b.svg",
-      "sha": "2fcc75b38742a284115aefdb5454b49dcf713a89",
-      "size": 16552
-    },
-    {
-      "original": "article/figures/figS2.svg",
-      "target": "zenodo/figures/figS2.svg",
-      "sha": "eff566b37e01eb968352a58121b15769c610dd30",
-      "size": 10515
-    },
-    {
-      "original": "article/figures/frag_C00065.svg",
-      "target": "zenodo/figures/frag_C00065.svg",
-      "sha": "0e951ccc240883fc1f0a1710571dbc1cf7e57f2a",
-      "size": 4934
-    },
-    {
-      "original": "article/figures/frag_C00196.svg",
-      "target": "zenodo/figures/frag_C00196.svg",
-      "sha": "1641bbd5612c30f9df586280effd93acb49e34c9",
-      "size": 6351
-    },
-    {
-      "original": "article/figures/frag_C00221.svg",
-      "target": "zenodo/figures/frag_C00221.svg",
-      "sha": "b88aee27ff1ca9241488323cea975438c33502cb",
-      "size": 8399
-    },
-    {
-      "original": "article/figures/frag_C00739.svg",
-      "target": "zenodo/figures/frag_C00739.svg",
-      "sha": "887adc1eca30e7ef66e8504952dc317bf4b4d480",
-      "size": 6536
-    },
-    {
-      "original": "article/figures/frag_C00792.svg",
-      "target": "zenodo/figures/frag_C00792.svg",
-      "sha": "9202e3a37ecfa896049b2a891a97b1967045f527",
-      "size": 8029
-    },
-    {
-      "original": "article/figures/frag_C20850.svg",
-      "target": "zenodo/figures/frag_C20850.svg",
-      "sha": "f46f1288385c77a3142fa01696ea31f8e744fb8c",
-      "size": 7574
-    },
-    {
-      "original": "article/figures/mcs.svg",
-      "target": "zenodo/figures/mcs.svg",
-      "sha": "9e41b0946825acb175a4298091b9b26b6b6da786",
-      "size": 16386
-    },
-    {
-      "original": "article/figures/npclassifier_pathway_enrichment.svg",
-      "target": "zenodo/figures/npclassifier_pathway_enrichment.svg",
-      "sha": "ae398fb9341eccdcaa25f229399fb96f5b0fd4c6",
-      "size": 10358
-    },
-    {
-      "original": "article/fragmentation_benchmark.csv",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark.csv",
-      "sha": "e5247ae4ebe24034ef84c08a8ff1edd1082b4cc6",
-      "size": 47178
-    },
-    {
-      "original": "article/fragmentation_benchmark.py",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark.py",
-      "sha": "c8f4bffbe9d68edf5894cbc293723f9c2223ba0d",
-      "size": 20635
-    },
-    {
-      "original": "article/fragmentation_benchmark/README.md",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark/README.md",
-      "sha": "763fe87bc5e1059332e0f2332358f237334f61d5",
-      "size": 2218
-    },
-    {
-      "original": "article/fragmentation_benchmark/fig3.png",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark/fig3.png",
-      "sha": "a225c1298f73eea55ef119f424e4a1f721c432bf",
-      "size": 115970
-    },
-    {
-      "original": "article/fragmentation_benchmark/fig3.svg",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark/fig3.svg",
-      "sha": "d2c1c69e5b4d638dd5ef7e99d76e71ffdb4114f6",
-      "size": 71760
-    },
-    {
-      "original": "article/fragmentation_benchmark/fig3a.png",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark/fig3a.png",
-      "sha": "2fb641f30e858af16a3cb128dd980817e1fa6571",
-      "size": 47332
-    },
-    {
-      "original": "article/fragmentation_benchmark/fig3a.svg",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark/fig3a.svg",
-      "sha": "991223473b591823e4d5384707b0d1ddfae30a12",
-      "size": 15847
-    },
-    {
-      "original": "article/fragmentation_benchmark/fig3b.png",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark/fig3b.png",
-      "sha": "5287189b74e9fafa0d19ba78a616b5bec77a9da6",
-      "size": 50302
-    },
-    {
-      "original": "article/fragmentation_benchmark/fig3b.svg",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark/fig3b.svg",
-      "sha": "86b37dd4d729d3b13cd7fad3bdbbbb8829424d85",
-      "size": 54794
-    },
-    {
-      "original": "article/fragmentation_benchmark/granularity.csv",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark/granularity.csv",
-      "sha": "beb99d642b8fd2a5c433a7c43b186a23087a7c7a",
-      "size": 51456
-    },
-    {
-      "original": "article/fragmentation_benchmark/granularity_summary.csv",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark/granularity_summary.csv",
-      "sha": "0b1161f42fbc9e2930031209596cf1ae167b34f5",
-      "size": 288
-    },
-    {
-      "original": "article/fragmentation_benchmark/metadata.json",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark/metadata.json",
-      "sha": "162834143ef327a93dddf5ddf10f092e073659ad",
-      "size": 1133
-    },
-    {
-      "original": "article/fragmentation_benchmark/runs.csv",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark/runs.csv",
-      "sha": "e67214516cd25ba3689457c0d93f7f811722d8eb",
-      "size": 52623
-    },
-    {
-      "original": "article/fragmentation_benchmark/runtime_summary.csv",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark/runtime_summary.csv",
-      "sha": "53783393c1dbed3119ba6e83633326f08afd7322",
-      "size": 507
-    },
-    {
-      "original": "article/fragmentation_benchmark_runs.csv",
-      "target": "zenodo/benchmarks/fragmentation/fragmentation_benchmark_runs.csv",
-      "sha": "d9a94cebd4316c34175600a38e022bae7c6c373f",
-      "size": 46011
-    },
-    {
-      "original": "article/geass_fragments_1000.pkl",
-      "target": "zenodo/benchmarks/fragmentation/source_data/geass_fragments_1000.pkl",
-      "sha": "154825c8245c15368a35812e68d113029da2f136",
-      "size": 1530842
-    },
-    {
-      "original": "article/geass_walltime_runs.csv",
-      "target": "zenodo/benchmarks/fragmentation/source_data/geass_walltime_runs.csv",
-      "sha": "3c7d7c041ab3b93abbbacb0ae14b1d62e5d03ba2",
-      "size": 1600
-    },
-    {
-      "original": "article/metadi_fragments_100.pkl",
-      "target": "zenodo/benchmarks/fragmentation/source_data/metadi_fragments_100.pkl",
-      "sha": "b7f46821e3286a43443c6c7521fa34819c960697",
-      "size": 71540
-    },
-    {
-      "original": "article/newplot.png",
-      "target": "zenodo/figures/newplot.png",
-      "sha": "e0c16191f1d7a347ad6bb362ee2320b1669625d9",
-      "size": 50254
-    },
-    {
-      "original": "article/paper_style.py",
-      "target": "zenodo/figures/paper_style.py",
-      "sha": "066c4281b4ae5f3e4201052fe603a6eac72e6989",
-      "size": 7067
-    },
-    {
-      "original": "article/siderophore_fragmentation.py",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation.py",
-      "sha": "cebd12b7247a996e5670924fa267c08e488412c2",
-      "size": 14079
-    },
-    {
-      "original": "article/siderophore_fragmentation/comparison.png",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation/comparison.png",
-      "sha": "554bbd843129776a3299ada70092e15413b0c5ef",
-      "size": 164751
-    },
-    {
-      "original": "article/siderophore_fragmentation/comparison.svg",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation/comparison.svg",
-      "sha": "d97fbf818f99e11941c13999decdd5febf4e448b",
-      "size": 310686
-    },
-    {
-      "original": "article/siderophore_fragmentation/fragments.csv",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation/fragments.csv",
-      "sha": "1be4e0a460dbdb19316f4764725088a373e9c6fd",
-      "size": 5868
-    },
-    {
-      "original": "article/siderophore_fragmentation/fragments.json",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation/fragments.json",
-      "sha": "4293e2ccec77a5f800148d297da4f9a9c90baacd",
-      "size": 17129
-    },
-    {
-      "original": "article/siderophore_fragmentation/sdf/cyclic_trichrysobactin_brics.sdf",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation/sdf/cyclic_trichrysobactin_brics.sdf",
-      "sha": "8013d9a1fdf1b884acec6162fdfe932f62c5da58",
-      "size": 4773
-    },
-    {
-      "original": "article/siderophore_fragmentation/sdf/cyclic_trichrysobactin_geass.sdf",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation/sdf/cyclic_trichrysobactin_geass.sdf",
-      "sha": "9a96ca6bd009bc0c1b1e5731859df043cebd906a",
-      "size": 10785
-    },
-    {
-      "original": "article/siderophore_fragmentation/sdf/enterobactin_brics.sdf",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation/sdf/enterobactin_brics.sdf",
-      "sha": "9fe92ca900740425cfd855fe5c868115f14e91fe",
-      "size": 3644
-    },
-    {
-      "original": "article/siderophore_fragmentation/sdf/enterobactin_geass.sdf",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation/sdf/enterobactin_geass.sdf",
-      "sha": "13d85c8606f56d78a6a95a3acaf0aebc3dfc1446",
-      "size": 6912
-    },
-    {
-      "original": "article/siderophore_fragmentation/sdf/enterobactin_metadi.sdf",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation/sdf/enterobactin_metadi.sdf",
-      "sha": "0dee396d896d46d4ba9b46590d899cf3a08acd0b",
-      "size": 6135
-    },
-    {
-      "original": "article/siderophore_fragmentation/sdf/mirubactin_brics.sdf",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation/sdf/mirubactin_brics.sdf",
-      "sha": "4465dc47fdc9662ce8d9e75a9083ed2f68f00fbf",
-      "size": 4383
-    },
-    {
-      "original": "article/siderophore_fragmentation/sdf/mirubactin_geass.sdf",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation/sdf/mirubactin_geass.sdf",
-      "sha": "de2c26f84396da65882022b6332bf173ca651df4",
-      "size": 5437
-    },
-    {
-      "original": "article/siderophore_fragmentation/sdf/salmochelin_s4_brics.sdf",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation/sdf/salmochelin_s4_brics.sdf",
-      "sha": "57eacb80fa9c965a2e6a9507c05803a115b0f14b",
-      "size": 6279
-    },
-    {
-      "original": "article/siderophore_fragmentation/sdf/salmochelin_s4_geass.sdf",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation/sdf/salmochelin_s4_geass.sdf",
-      "sha": "173167c81b52265b0da87220d338f1e178da52ca",
-      "size": 9810
-    },
-    {
-      "original": "article/siderophore_fragmentation/sdf/salmochelin_s4_metadi.sdf",
-      "target": "zenodo/benchmarks/comparison_methods/siderophore_fragmentation/sdf/salmochelin_s4_metadi.sdf",
-      "sha": "ef5cc9cd19d4ddc8b960b6b2fa7209680f5212c8",
-      "size": 8401
-    },
-    {
-      "original": "article/siderophors.ipynb",
-      "target": "zenodo/analysis/article/siderophors.ipynb",
-      "sha": "bf9c926e04a30f4cfef470544b0982bdce07391c",
-      "size": 4896
-    },
-    {
-      "original": "classifier/Fingerprint_selection.ipynb",
-      "target": "zenodo/analysis/classifier/Fingerprint_selection.ipynb",
-      "sha": "9bd953383422e788920483aa4bf7d0cdb360365a",
-      "size": 208298
-    },
-    {
-      "original": "classifier/feature_utils.py",
-      "target": "zenodo/analysis/classifier/feature_utils.py",
-      "sha": "76c57db164974e56b65bbf97a514da358ae6cf23",
-      "size": 1200
-    },
-    {
-      "original": "classifier/train_model.py",
-      "target": "zenodo/analysis/classifier/train_model.py",
-      "sha": "dc8164fc4ceef3e256f894e1208cb0e0e89773a8",
-      "size": 4288
-    },
-    {
-      "original": "classifier/xgb_classification.pkl",
-      "target": "zenodo/analysis/classifier/xgb_classification.pkl",
-      "sha": "0f244cab7dc836207a438d9a209af57a98c81412",
-      "size": 827887
-    },
-    {
-      "original": "classifier/xgb_classifier.joblib",
-      "target": "zenodo/analysis/classifier/xgb_classifier.joblib",
-      "sha": "12eda41d3cc8b7c4881e260db85c1573977e1ca8",
-      "size": 1300342
-    },
-    {
-      "original": "clustering.py",
-      "target": "zenodo/analysis/clustering.py",
-      "sha": "38cb1d70ede7810864a537b9cb09e0b7f2413698",
-      "size": 5081
-    },
-    {
-      "original": "data/Database3.csv",
-      "target": "zenodo/data/reference/Database3.csv",
-      "sha": "9f66f950d45954a43042c7b5870c2595694304b7",
-      "size": 2466944
-    },
-    {
-      "original": "data/Database_KEGG_cpd.gzip",
-      "target": "zenodo/data/input/Database_KEGG_cpd.gzip",
-      "sha": "b541bd97f274fb214ecb2581a4bc1b87d83c67a6",
-      "size": 2687941
-    },
-    {
-      "original": "data/Database_LOTUS.csv",
-      "target": "zenodo/data/input/Database_LOTUS.csv",
-      "sha": "175f4355a94fbc5b2d78b4061b698fcef20ed573",
-      "size": 25339032
-    },
-    {
-      "original": "data/Database_lipidmaps.pkl",
-      "target": "zenodo/data/input/Database_lipidmaps.pkl",
-      "sha": "7834c86e354d23494b2ccf6a6d60bbb49a22a439",
-      "size": 41106864
-    },
-    {
-      "original": "data/MRS.csv",
-      "target": "zenodo/data/reference/MRS.csv",
-      "sha": "53c78cd51b8a7b201979f34e1cab973f1d6ecd04",
-      "size": 15786709
-    },
-    {
-      "original": "data/NPAtlas_download_2024_09.tsv",
-      "target": "zenodo/data/input/NPAtlas_download_2024_09.tsv",
-      "sha": "47eec2f57f86171429fa500e90ec7aa4fa188524",
-      "size": 33671731
-    },
-    {
-      "original": "data/NPAtlas_filtered.csv",
-      "target": "zenodo/data/input/NPAtlas_filtered.csv",
-      "sha": "864b5f991c5aae5ddf680905b42bc5c2a247b763",
-      "size": 36824793
-    },
-    {
-      "original": "data/UUDB.csv",
-      "target": "zenodo/data/reference/UUDB.csv",
-      "sha": "4f2c51c28f673403457c9af9474a0a5626a88acc",
-      "size": 4798481
-    },
-    {
-      "original": "data/UUDB.pkl",
-      "target": "zenodo/data/reference/UUDB.pkl",
-      "sha": "fd8f2ffb1809f7d82f3fb71b361c3203c5ae1e3b",
-      "size": 4287190
-    },
-    {
-      "original": "data/xgb_classification.pkl",
-      "target": "zenodo/data/reference/xgb_classification.pkl",
-      "sha": "0f244cab7dc836207a438d9a209af57a98c81412",
-      "size": 827887
-    },
-    {
-      "original": "fragmenter.py",
-      "target": "geass/fragmenter.py",
-      "sha": "b7a796fc4c8081ede4f1dfadc9c70751da97bf39",
-      "size": 5508
-    },
-    {
-      "original": "map4_similarity.py",
-      "target": "zenodo/analysis/map4_similarity.py",
-      "sha": "33f82bcf5af4c66263b7b2a466168800b87f3b7c",
-      "size": 4947
-    },
-    {
-      "original": "metadisassembler/Compound.py",
-      "target": "zenodo/benchmarks/comparison_methods/metadisassembler/Compound.py",
-      "sha": "c27ee0818d861dd4207a6cb3efceefd99e5cc9b7",
-      "size": 16673
-    },
-    {
-      "original": "metadisassembler/Library.py",
-      "target": "zenodo/benchmarks/comparison_methods/metadisassembler/Library.py",
-      "sha": "e73d048c1323741f9f1f5941dadad495239e5dfd",
-      "size": 6087
-    },
-    {
-      "original": "metadisassembler/MetaDisassembler.py",
-      "target": "zenodo/benchmarks/comparison_methods/metadisassembler/MetaDisassembler.py",
-      "sha": "707a4f9d589a6c17b5af42e06df1336357b29f90",
-      "size": 35099
-    },
-    {
-      "original": "metadisassembler/__init__.py",
-      "target": "zenodo/benchmarks/comparison_methods/metadisassembler/__init__.py",
-      "sha": "2f8f0bcf536f277873d36198eea6380d8bfe4940",
-      "size": 235
-    },
-    {
-      "original": "metadisassembler/data/bul.pickle",
-      "target": "zenodo/benchmarks/comparison_methods/metadisassembler/data/bul.pickle",
-      "sha": "569304cb0fed0a4aadb04d7d4e807f1fd111d1f9",
-      "size": 3737249
-    },
-    {
-      "original": "new_geass.py",
-      "target": "geass/engine.py",
-      "sha": "64121296662b9681c1cec9d18ca6ea6bb076b10a",
-      "size": 29901
-    },
-    {
-      "original": "node_similarity.py",
-      "target": "zenodo/analysis/node_similarity.py",
-      "sha": "702a35e00cf7c98403cdf3b8fe56b16c0a52db83",
-      "size": 7369
-    },
-    {
-      "original": "notebooks/All Protocols.ipynb",
-      "target": "zenodo/analysis/notebooks/All Protocols.ipynb",
-      "sha": "835c4276cf26227714fd5d1abc29532c2feefa18",
-      "size": 472613
-    },
-    {
-      "original": "notebooks/Chemical_space_mapping.ipynb",
-      "target": "zenodo/analysis/notebooks/Chemical_space_mapping.ipynb",
-      "sha": "541d34fc9f81389fef0f2500aa33bba7f1366125",
-      "size": 662406
-    },
-    {
-      "original": "notebooks/Compile_databases.ipynb",
-      "target": "zenodo/analysis/notebooks/Compile_databases.ipynb",
-      "sha": "150dadd7065218a7c6d74fc834dee3591f3c7730",
-      "size": 4313
-    },
-    {
-      "original": "notebooks/Create_MRS.ipynb",
-      "target": "zenodo/analysis/notebooks/Create_MRS.ipynb",
-      "sha": "0627ca977d7a4e9f3f9d4c484d8f534a67c79a8a",
-      "size": 5562
-    },
-    {
-      "original": "notebooks/Create_UUL.ipynb",
-      "target": "zenodo/analysis/notebooks/Create_UUL.ipynb",
-      "sha": "0f6397446756c6ba8f31c402b3ccd8bdb3ff7d05",
-      "size": 142026
-    },
-    {
-      "original": "old/NPA_analysis.ipynb",
-      "target": "zenodo/legacy/old/NPA_analysis.ipynb",
-      "sha": "f0757d1bbf71ececb569f2331e8c95a0e34a8d7e",
-      "size": 42887
-    },
-    {
-      "original": "old/NPA_analysis_old.ipynb",
-      "target": "zenodo/legacy/old/NPA_analysis_old.ipynb",
-      "sha": "9e3f70606539c1869eaabe0ef1afd32a80f951b5",
-      "size": 2184122
-    },
-    {
-      "original": "old/bokeh_graph.py",
-      "target": "zenodo/legacy/old/bokeh_graph.py",
-      "sha": "a5f776fea22bfdbbbc5e103c0a87058fc6701a6a",
-      "size": 4572
-    },
-    {
-      "original": "old/export_js.py",
-      "target": "zenodo/legacy/old/export_js.py",
-      "sha": "e7f808ae850436a87bec985f282f9d3ad9fbd43b",
-      "size": 1660
-    },
-    {
-      "original": "old/ged_similarity.py",
-      "target": "zenodo/legacy/old/ged_similarity.py",
-      "sha": "1c104f1a62590c642d1f37cfbc120afda7dd4c3a",
-      "size": 7373
-    },
-    {
-      "original": "old/greedy_similarity.py",
-      "target": "zenodo/legacy/old/greedy_similarity.py",
-      "sha": "0bd2a2341d88bee19914357b9824f4669ae01d41",
-      "size": 7783
-    },
-    {
-      "original": "old/old_functions.py",
-      "target": "zenodo/legacy/old/old_functions.py",
-      "sha": "e844b4201e37b8f4214a916250ba5033fb3a914f",
-      "size": 5999
-    },
-    {
-      "original": "old/sgo_fingerprint.py",
-      "target": "zenodo/legacy/old/sgo_fingerprint.py",
-      "sha": "0c4c2296979d56c0783fb0cc3518703c3dee3b16",
-      "size": 21508
-    },
-    {
-      "original": "old/sgo_similarity.py",
-      "target": "zenodo/legacy/old/sgo_similarity.py",
-      "sha": "066204e2c6a1b0bd0e6460eee1e4a3c7de714638",
-      "size": 9702
-    },
-    {
-      "original": "old/weighted_jaccard_distance_all.py",
-      "target": "zenodo/legacy/old/weighted_jaccard_distance_all.py",
-      "sha": "3f12e3808060f98296c8d8a1f3cc92754f5aac1a",
-      "size": 7410
-    },
-    {
-      "original": "reactions/Biosynfoni_biosynthetic_chains.tsv",
-      "target": "zenodo/data/provenance/reactions/Biosynfoni_biosynthetic_chains.tsv",
-      "sha": "60d51a70ac1f6853c32717455ba2129b8c23fe4a",
-      "size": 334043
-    },
-    {
-      "original": "reactions/KEGG_cpd.gzip",
-      "target": "zenodo/data/provenance/reactions/KEGG_cpd.gzip",
-      "sha": "b541bd97f274fb214ecb2581a4bc1b87d83c67a6",
-      "size": 2687941
-    },
-    {
-      "original": "reactions/KEGG_rn.gzip",
-      "target": "zenodo/data/provenance/reactions/KEGG_rn.gzip",
-      "sha": "e12a69a2a15cdd7896042d887dde1a882759cad7",
-      "size": 847161
-    },
-    {
-      "original": "reactions/RetroMol_default_reaction_rules.yml",
-      "target": "zenodo/data/provenance/reactions/RetroMol_default_reaction_rules.yml",
-      "sha": "c5d1b2a5de1eb08ff164e86f4820294de7566d25",
-      "size": 18351
-    },
-    {
-      "original": "reactions/Rhea_reactions.tsv",
-      "target": "zenodo/data/provenance/reactions/Rhea_reactions.tsv",
-      "sha": "69e40f8527f16e367af1a9b7d1f5bfa7e99c655a",
-      "size": 10647552
-    },
-    {
-      "original": "reactions/create_reaction_pairs.py",
-      "target": "zenodo/data/provenance/reactions/create_reaction_pairs.py",
-      "sha": "9efe0c88e8b3c164a6b8639fc3c40ac90e53bc09",
-      "size": 5216
-    },
-    {
-      "original": "reactions/reaction_pairs.pkl",
-      "target": "zenodo/data/provenance/reactions/reaction_pairs.pkl",
-      "sha": "cbc833f96bdc79e0dcafce7f7bc04ae03c1ce8c3",
-      "size": 5350468
-    },
-    {
-      "original": "reactions/reactions.yml",
-      "target": "geass/resources/reactions.yml",
-      "sha": "60955619dd7b65c35be1cde80af24c33ebe3c0e8",
-      "size": 1548
-    },
-    {
-      "original": "sgo_similarity.py",
-      "target": "zenodo/analysis/sgo_similarity.py",
-      "sha": "63ae191396d19b4c56eca5098810556fafd5adbc",
-      "size": 26591
-    },
-    {
-      "original": "tests/test_annotator.py",
-      "target": "tests/test_annotator.py",
-      "sha": "a2484b6d5f8995184256049c8c635d27d41aa906",
-      "size": 2032
-    },
-    {
-      "original": "tests/test_metadi_early_stop.py",
-      "target": "zenodo/benchmarks/comparison_methods/tests/test_metadi_early_stop.py",
-      "sha": "b74be256df98ddbcc8f8533321beac0359fb38a3",
-      "size": 3264
-    },
-    {
-      "original": "tests/test_siderophore_figure.py",
-      "target": "zenodo/benchmarks/comparison_methods/tests/test_siderophore_figure.py",
-      "sha": "3a15a0a0bb4b9291d92f8286a50c6ac83bfe0828",
-      "size": 1184
-    },
-    {
-      "original": "utils.py",
-      "target": "geass/utils.py",
-      "sha": "465e337359866e9c91c3db291756e37798ed42f9",
-      "size": 5663
-    },
-    {
-      "original": "variational_graph.py",
-      "target": "geass/variational_graph.py",
-      "sha": "582e8727594ac5c2418e65420a8c3cf7d23d8497",
-      "size": 8251
-    },
-    {
-      "original": "visualisation.py",
-      "target": "geass/visualisation.py",
-      "sha": "820f8059d489fd4dfe2693e3676998cafff66de6",
-      "size": 11548
+      "path": "zenodo/data/processed/NPA_fragmentation/NPA_nodes.csv",
+      "git_blob_sha": "ef51581d696a3d45766aa08793beb10e4d247f80",
+      "bytes": 8775105
     }
   ]
 }
