@@ -174,9 +174,7 @@ class Geass:
             fragments=fragments, connections=connections, metadata=metadata,
         )
 
-    def fragment_csv(self, csv_path, output, smiles_column="smiles",
-                     id_column="molecule_id"):
-        """Stream a CSV to JSONL and a one-row-per-molecule summary CSV."""
+    def fragment_csv(self, csv_path, output, smiles_column="smiles", id_column="molecule_id"):
         from .batch import fragment_csv
         return fragment_csv(self, csv_path, output, smiles_column, id_column)
 

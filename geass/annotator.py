@@ -12,13 +12,30 @@ RDLogger.DisableLog('rdApp.*')
 
 _cache_fp = {}
 def calculate_fp(mol):
-    key = ("map4", 1024)
+    key = ("map4_minhash", 1024)
     if key not in _cache_fp:
-        _cache_fp[key] = MAP4(dimensions=1024)
-    smiles0 = Chem.MolToSmiles(mol, isomericSmiles=False)
-    mol0 = Chem.MolFromSmiles(smiles0)
-    fp = _cache_fp[key].calculate(mol0)
-    return np.asarray(fp)
+        calculator = MAP4(dimensions=1024)
+        calculator.encoder.permutations_a = (
+            calculator.encoder.permutations_a.astype(np.uint64)
+        )
+        calculator.encoder.permutations_b = (
+            calculator.encoder.permutations_b.astype(np.uint64)
+        )
+        _cache_fp[key] = calculator
+    calculator = _cache_fp[key]
+    smiles = Chem.MolToSmiles(mol, canonical=True, isomericSmiles=False)
+    mol0 = Chem.MolFromSmiles(smiles)
+    if mol0 is None:
+        parser = Chem.SmilesParserParams()
+        parser.sanitize = False
+        mol0 = Chem.MolFromSmiles(smiles, parser)
+    if mol0 is None:
+        raise ValueError(f"Could not canonicalize MAP4 input: {smiles}")
+    Chem.RemoveStereochemistry(mol0)
+    shingles = calculator._calculate(mol0)
+    # calculate() returns folded binary bits, not raw MinHash values.
+    signature = calculator.encoder.from_molecular_shingling(shingles)
+    return np.asarray(signature, dtype=np.uint32)
 
 
 class AnnotationEngine:
@@ -34,15 +51,15 @@ class AnnotationEngine:
         package_data_dir = Path(__file__).resolve().parent / "resources"
         data_dir = Path(os.environ.get("GEASS_DATA_DIR", package_data_dir))
         df_mrs = pd.read_pickle(package_data_dir / "MRS.pkl.xz")
-        fp_path = data_dir / "MRS_map4.npz"
+        fp_path = data_dir / "MRS_map4_minhash.npz"
         if not fp_path.exists():
-            print("Building the Metabolic Reference Space MAP4 matrix once.", flush=True)
+            print("Building the MRS MAP4 MinHash matrix once.", flush=True)
             fp_vectors = []
             smiles_values = df_mrs["ISOSMILES"]
             for row, smiles in enumerate(tqdm(
                 smiles_values,
                 total=len(smiles_values),
-                desc="Building MAP4 matrix",
+                desc="Building MAP4 MinHash matrix",
             )):
                 mol = Chem.MolFromSmiles(smiles)
                 if mol is None:
@@ -63,8 +80,11 @@ class AnnotationEngine:
             with np.load(fp_path) as data:
                 mrs_fps = data["fp"]
 
-        if len(df_mrs) != mrs_fps.shape[0]:
-            raise ValueError("MRS rows do not match MRS_map4.npz fingerprints")
+        if mrs_fps.shape != (len(df_mrs), 1024):
+            raise ValueError(
+                "MRS rows or MAP4 dimensions do not match "
+                "MRS_map4_minhash.npz signatures"
+            )
 
         df_mrs["FP"] = list(mrs_fps)
         cls.df_MRS = df_mrs
@@ -84,8 +104,8 @@ class AnnotationEngine:
     def find_similar(cls, q_mol):
         if cls._fp_mat is None:
             raise FileNotFoundError(
-                "MAP4 reference fingerprints are missing. Set GEASS_DATA_DIR "
-                "to a directory containing MRS_map4.npz."
+                "MAP4 MinHash signatures are missing. Set GEASS_DATA_DIR "
+                "to a directory containing MRS_map4_minhash.npz."
             )
 
         q_atoms = q_mol.GetNumHeavyAtoms()
@@ -96,6 +116,7 @@ class AnnotationEngine:
         fp_q = calculate_fp(q_mol)
 
         cand = cls._fp_mat[mask]
+        # Raw MinHash signatures estimate Jaccard by positional equality.
         sims = (cand == fp_q).mean(axis=1)
 
         best_idx_in_cand = int(np.argmax(sims))

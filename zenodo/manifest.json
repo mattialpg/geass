@@ -119,5 +119,5 @@
   ],
   "fragmentation_rerun_available": true,
   "fragmentation_rerun_executed": false,
-  "fragmentation_rerun_output": "zenodo/NPA_analysis/outputs/npatlas_fragmentation.jsonl"
+  "fragmentation_rerun_output": "zenodo/NPA_analysis/results/npatlas_fragmentation.jsonl"
 }

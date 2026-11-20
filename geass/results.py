@@ -7,7 +7,7 @@ from pathlib import Path
 import networkx as nx
 
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 
 
 @dataclass
@@ -42,22 +42,26 @@ class FragmentationResult:
     schema_version: str = SCHEMA_VERSION
 
     def to_dict(self):
-        return asdict(self)
+        data = asdict(self)
+        data.pop("standardized_smiles")
+        for fragment in data["fragments"]:
+            fragment.pop("source_atoms")
+        return data
 
     @classmethod
     def from_dict(cls, data):
-        if data.get("schema_version") != SCHEMA_VERSION:
+        if data.get("schema_version") not in ("1.0", SCHEMA_VERSION):
             raise ValueError(f"Unsupported Geass result schema: {data.get('schema_version')}")
         return cls(
             molecule_id=data["molecule_id"],
             input_smiles=data["input_smiles"],
-            standardized_smiles=data["standardized_smiles"],
+            standardized_smiles=data.get("standardized_smiles"),
             status=data["status"],
             fragments=[Fragment(**row) for row in data["fragments"]],
             connections=[Connection(**row) for row in data["connections"]],
             metadata=data["metadata"],
             error=data.get("error"),
-            schema_version=data["schema_version"],
+            schema_version=SCHEMA_VERSION,
         )
 
     def to_json(self, path):
@@ -130,7 +134,3 @@ class ResultCollection:
             if result.molecule_id == molecule_id:
                 return result
         raise KeyError(molecule_id)
-
-
-def load_results(path):
-    return ResultCollection(path)

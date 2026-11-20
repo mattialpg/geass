@@ -57,41 +57,41 @@ NP003,CCOC(=O)CC
 ```
 
 ```python
-from geass import Geass, load_results
+from geass import Geass, ResultCollection
 
 engine = Geass(annotate=False)
 engine.fragment_csv("molecules.csv", output="results/fragmentation.jsonl")
 
-results = load_results("results/fragmentation.jsonl")
+results = ResultCollection("results/fragmentation.jsonl")
 result = results["NP001"]
 graph = result.to_networkx()
 ```
 
 This produces `results/fragmentation.jsonl`, one complete JSON object per input
-row, and `results/fragmentation_summary.csv`, one summary row per input. Invalid
-SMILES and per-molecule execution failures receive `status="error"` records, while
-valid molecules without recognised cleavage sites receive `status="intact"`.
+row. Invalid SMILES and per-molecule execution failures receive `status="error"`
+records, while valid molecules without recognised cleavage sites receive
+`status="intact"`.
 
 If the CSV has no `molecule_id`, identifiers are generated as `row_000001`,
-`row_000002` and so on. Duplicate identifiers raise an error. `load_results()`
-iterates lazily or scans the JSONL file for a requested molecule ID, without
+`row_000002` and so on. Duplicate identifiers raise an error. `ResultCollection`
+iterates lazily or scans JSONL for a requested molecule ID, without
 loading all graphs into memory.
 
 ## Result contract
 
-The versioned schema (`schema_version="1.0"`) contains:
+The versioned schema (`schema_version="1.1"`) contains:
 
-- `molecule_id`, `input_smiles`, `standardized_smiles` and `status`.
+- `molecule_id`, `input_smiles` and `status`.
 - `fragments` with local integer IDs, SMILES, InChIKey, annotation status,
-  reference ID, similarity score and `source_atoms` indices in the standardised parent.
+  reference ID and similarity score.
 - `connections` with source/target fragment IDs, cleavage reaction names and
   original `bond_atoms` indices.
 - `metadata` with Geass version, annotation settings and a SHA-256 digest of
   the reaction rule file.
 - `error` for failed records.
 
-Statuses are `fragmented`, `intact` or `error`. Annotation statuses are
-`Direct`, `Similarity`, `Special`, `None` or `not_run`.
+Older `1.0` results remain readable. Statuses are `fragmented`, `intact` or `error`.
+Annotation statuses include `Direct`, `Similarity`, `Special`, `None` or `not_run`.
 
 JSON is the canonical single-molecule export and JSONL is its batch equivalent.
 GraphML is a derived export. Existing `get_fragments()`,

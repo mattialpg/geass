@@ -26,8 +26,7 @@ Open `NPA_analysis/npatlas_analysis.ipynb` in JupyterLab. It first
 runs Geass fragmentation and MRS annotation on the full filtered dataset
 (`NPA_analysis/data/npatlas_filtered.csv`) with MAP4 threshold 0.32, unless
 matching output files already exist. Newly computed results are written to
-`NPA_analysis/outputs/npatlas_fragmentation.jsonl` and
-`npatlas_fragmentation_summary.csv`. Subsequent cells read this JSONL and
+`NPA_analysis/results/npatlas_fragmentation.jsonl`. Subsequent cells read this JSONL and
 the archived `npatlas_pathway_classes.csv` to regenerate manuscript statistics
 and figures. The original datasets in `data/` are never overwritten. An
 existing complete run is reused only if its input checksum and settings match;

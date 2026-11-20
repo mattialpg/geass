@@ -53,16 +53,19 @@ def mol2svg(mol):
 def _neutralize_atoms(mol):
     """ Based on: https://baoilleach.blogspot.com/2019/12/no-charge-simple-approach-to.html"""
 
-    # Neutralise common +1 centres 
-    if any(a.GetFormalCharge() != 0 for a in mol.GetAtoms()):
-        pattern = Chem.MolFromSmarts("[+1!H0!$([-1,-2,-3,-4]),-1!$([+1,+2,+3,+4])]")
-        matches = [x[0] for x in mol.GetSubstructMatches(pattern)]
-        for match in matches:
-            atom = mol.GetAtomWithIdx(match)
-            fc = atom.GetFormalCharge()
-            atom.SetNumExplicitHs(atom.GetTotalNumHs() - fc)
-            atom.SetFormalCharge(0)
-            atom.UpdatePropertyCache()
+    # Neutralise isolated charges; preserve bonded charge pairs.
+    for atom in mol.GetAtoms():
+        charge = atom.GetFormalCharge()
+        if charge not in (-1, 1):
+            continue
+        if charge == 1 and atom.GetTotalNumHs() == 0:
+            continue
+        if any(charge * neighbor.GetFormalCharge() < 0
+               for neighbor in atom.GetNeighbors()):
+            continue
+        atom.SetNumExplicitHs(atom.GetTotalNumHs() - charge)
+        atom.SetFormalCharge(0)
+        atom.UpdatePropertyCache()
 
     # # Quench radicals
     # smiles = Chem.MolToSmiles(mol)

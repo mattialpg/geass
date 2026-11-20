@@ -2,50 +2,65 @@
 
 import csv
 import json
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from itertools import islice
 from pathlib import Path
+
+from tqdm.auto import tqdm
 
 from .results import FragmentationResult
 
 
-SUMMARY_COLUMNS = [
-    "molecule_id", "status", "n_fragments", "n_connections",
-    "n_direct", "n_similarity", "n_special", "n_unannotated", "error",
-]
-
+MAX_WORKERS = 8
+BATCH_SIZE = 256
 
 def fragment_csv(engine, csv_path, output, smiles_column="smiles", id_column="molecule_id"):
-    """Process a CSV row by row without loading all molecular graphs into memory."""
+    """Process CSV rows concurrently without loading all molecules into memory."""
     csv_path = Path(csv_path)
     output = Path(output)
     if output.suffix.lower() != ".jsonl":
         raise ValueError("Batch output must be a .jsonl file")
-    summary = output.with_name(f"{output.stem}_summary.csv")
-    if output.exists() or summary.exists():
-        raise FileExistsError("Output JSONL or summary CSV already exists")
 
     with csv_path.open("r", encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source)
         if not reader.fieldnames or smiles_column not in reader.fieldnames:
             raise ValueError(f"CSV requires a '{smiles_column}' column")
         has_ids = id_column in reader.fieldnames
+        total = sum(1 for _ in reader)
+        source.seek(0)
+        reader = csv.DictReader(source)
         output.parent.mkdir(parents=True, exist_ok=True)
-        with output.open("x", encoding="utf-8") as results_stream, summary.open(
-            "x", encoding="utf-8", newline=""
-        ) as summary_stream:
-            writer = csv.DictWriter(summary_stream, fieldnames=SUMMARY_COLUMNS)
-            writer.writeheader()
+        with output.open("w", encoding="utf-8") as results_stream:
             seen_ids = set()
-            for row_number, row in enumerate(reader, start=1):
-                molecule_id = (row[id_column] or "").strip() if has_ids else ""
-                molecule_id = molecule_id or f"row_{row_number:06d}"
-                if molecule_id in seen_ids:
-                    raise ValueError(f"Duplicate molecule_id: {molecule_id}")
-                seen_ids.add(molecule_id)
-                smiles = (row.get(smiles_column) or "").strip()
+
+            def records():
+                for row_number, row in enumerate(reader, start=1):
+                    molecule_id = (row[id_column] or "").strip() if has_ids else ""
+                    molecule_id = molecule_id or f"row_{row_number:06d}"
+                    if molecule_id in seen_ids:
+                        raise ValueError(f"Duplicate molecule_id: {molecule_id}")
+                    seen_ids.add(molecule_id)
+                    yield molecule_id, (row.get(smiles_column) or "").strip()
+
+            record_iterator = records()
+            worker_state = threading.local()
+
+            def process_record(record):
+                molecule_id, smiles = record
                 try:
-                    result = engine.fragment(smiles, molecule_id=molecule_id)
+                    worker_engine = getattr(worker_state, "engine", None)
+                    if worker_engine is None:
+                        worker_engine = type(engine)(
+                            annotate=engine.annotate,
+                            sim_threshold=engine.sim_threshold,
+                            verbose=engine.verbose,
+                            as_dict=engine.as_dict,
+                        )
+                        worker_state.engine = worker_engine
+                    return worker_engine.fragment(smiles, molecule_id=molecule_id)
                 except Exception as exc:
-                    result = FragmentationResult(
+                    return FragmentationResult(
                         molecule_id=molecule_id,
                         input_smiles=smiles,
                         standardized_smiles=None,
@@ -53,19 +68,18 @@ def fragment_csv(engine, csv_path, output, smiles_column="smiles", id_column="mo
                         error=f"{type(exc).__name__}: {exc}",
                     )
 
-                results_stream.write(
-                    json.dumps(result.to_dict(), ensure_ascii=False) + "\n"
-                )
-                statuses = [fragment.annotation_status for fragment in result.fragments]
-                writer.writerow({
-                    "molecule_id": molecule_id,
-                    "status": result.status,
-                    "n_fragments": len(result.fragments) if result.status != "error" else "",
-                    "n_connections": len(result.connections) if result.status != "error" else "",
-                    "n_direct": statuses.count("Direct") if result.status != "error" else "",
-                    "n_similarity": statuses.count("Similarity") if result.status != "error" else "",
-                    "n_special": statuses.count("Special") if result.status != "error" else "",
-                    "n_unannotated": (statuses.count("None") + statuses.count("not_run")) if result.status != "error" else "",
-                    "error": result.error or "",
-                })
-    return output, summary
+            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+                progress = tqdm(total=total, unit="molecule", desc="Fragmenting CSV")
+                try:
+                    while True:
+                        batch = list(islice(record_iterator, BATCH_SIZE))
+                        if not batch:
+                            break
+                        for result in executor.map(process_record, batch):
+                            results_stream.write(
+                                json.dumps(result.to_dict(), ensure_ascii=False) + "\n"
+                            )
+                            progress.update(1)
+                finally:
+                    progress.close()
+    return output
