@@ -61,16 +61,16 @@ Do not treat manual enzyme/module associations as predictions by Geass.
 From the repository root:
 
 ```bash
-python -m pip install plotly kaleido Pillow CairoSVG matplotlib
+python -m pip install Pillow CairoSVG matplotlib
 python zenodo/benchmarks/fragmentation_benchmark.py
 ```
 
 The runner samples 10,000 molecules from
 `NPA_analysis/data/npatlas_filtered.csv`, using seed 42, Geass MRS annotation
-with MAP4 threshold 0.32 and no MetaDi time limit by default. It records the
-sample, measurements and provenance in `benchmarks/results_10000/`. The
-`benchmarks/benchmark_analysis.ipynb` notebook checks for complete
-measurements and generates the associated statistics in `benchmarks/outputs/`.
+with MAP4 threshold 0.32 and no MetaDi time limit. It writes one JSONL file
+per method in `benchmarks/results_10000/`. Each record contains the molecule
+ID, fragment SMILES, runtime and success status. The
+`benchmarks/benchmark_analysis.ipynb` notebook derives summaries and figures.
 
 **No complete 10,000-molecule benchmark results are included.** The 300-
 molecule pilot cannot substantiate the manuscript numbers, and a new run

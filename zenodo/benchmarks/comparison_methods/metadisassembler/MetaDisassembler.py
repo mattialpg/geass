@@ -13,7 +13,7 @@ import rdkit
 from rdkit import Chem
 from rdkit.Chem import AllChem, rdFMCS, rdDepictor
 from rdkit.Chem.Draw import rdMolDraw2D
-from cairosvg import svg2png
+# from cairosvg import svg2png
 from PIL import Image
 import networkx as nx
 
