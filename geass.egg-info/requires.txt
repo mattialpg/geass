@@ -1,9 +1,0 @@
-numpy
-pandas
-networkx
-rdkit
-PyYAML
-map4
-
-[visualisation]
-ipycytoscape
