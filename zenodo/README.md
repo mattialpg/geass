@@ -1,72 +1,79 @@
 # Geass publication reproducibility archive
 
-This directory contains inputs, analysis programmes and archived results
-for the Geass manuscript. It is a **staging archive**, not a published Zenodo
-record. The Geass package, reaction rules and bundled MRS remain in the
-repository root.
+This directory contains the inputs, archived results and reproduction
+programmes associated with the Geass manuscript. It is a **staging archive**,
+not a published Zenodo deposit. The Geass source code, reaction templates and
+compressed MRS are maintained in the parent repository.
 
-The material is organised by manuscript analysis:
+Each of the three analysis folders contains its own source data or reference
+implementation, analysis code and (once verified) reported outputs:
 
-- `NPA_analysis/`: filtered NP Atlas molecules, archived fragments, annotations
-  and graphs, NPClassifier assignments and an analysis notebook.
-- `case_study/`: siderophore structures, molecular and variational graph
-  construction, MCS and manually curated module associations.
-- `benchmarks/`: Geass, BRICS and MetaDi comparison implementation, the
-  10,000-molecule benchmark runner and an analysis notebook.
+- `NPA_analysis/`: `npatlas_analysis.ipynb` and `data/`, containing the
+  filtered NP Atlas, fragment and annotation tables, molecular graphs,
+  node-level observations and NPClassifier pathway labels.
+- `case_study/`: `reproduce_siderophores.py`, containing the four
+  siderophore SMILES, graph and MCS generation code and manually curated
+  enzyme/module associations.
+- `benchmarks/`: `fragmentation_benchmark.py`,
+  `benchmark_analysis.ipynb` and `comparison_methods/metadisassembler/`.
 
-## NP Atlas analysis
+The folder layout is deliberately shallow. There are no additional README
+files inside the three analysis folders.
+
+## Reproduce NP Atlas statistics
 
 Open `NPA_analysis/npatlas_analysis.ipynb` in JupyterLab. It reads
-`NPA_analysis/data/`, calculates fragmentation coverage, graph annotation
-completeness, pathway enrichment and threshold sensitivity, and writes
-derived statistics and plots to `NPA_analysis/outputs/`.
+`NPA_analysis/data/npatlas_filtered.csv`,
+`npatlas_fragment_annotations.csv` and
+`npatlas_pathway_classes.csv`, and exports recomputed tables and figures to
+`NPA_analysis/outputs/`.
 
-Additional Python dependencies: `matplotlib`, `scipy` and `statsmodels`.
+Install `matplotlib`, `scipy` and `statsmodels` in addition to the
+main Geass dependencies.
 
-**Known source mismatch:** archived NP Atlas records yield 22,160
-fragmented compounds, while the manuscript reports 24,872 of 36,387.
-The notebook identifies the discrepancy instead of substituting values.
-The original Supplementary Fig. S1 threshold-selection dataset is missing.
+**Data discrepancy:** the archived fragmentation records give 22,160
+fragmented compounds versus 24,872 in the current manuscript. The notebook
+reports this explicitly rather than replacing calculated results with
+manuscript values. The original best-hit distribution underlying
+Supplementary Fig. S1 has not been fully recovered.
 
-## Siderophore case study
+## Reproduce the siderophore case study
 
-Run from the repository root:
+From the repository root:
 
 ```bash
 python zenodo/case_study/reproduce_siderophores.py
 ```
 
-The script contains the four input structures and produces Geass results,
-GraphML molecular and variational graphs, an MCS and manually assigned
-enzyme/module associations under `case_study/results/`. Manuscript figure
-styling was applied separately and is not reconstructed.
+Outputs are written to `case_study/results/`: individual structured
+fragmentation results, molecular and variational graphs, an MCS and manual
+enzyme/module associations. These outputs have **not yet been executed and
+verified against the manuscript**, so they are not included in this archive.
+Do not treat manual enzyme/module associations as predictions by Geass.
 
-## Comparative benchmark
+## Reproduce the comparative benchmark
 
-Install the required plotting dependencies and execute:
+From the repository root:
 
 ```bash
 python -m pip install plotly kaleido Pillow CairoSVG matplotlib
-python zenodo/benchmarks/fragmentation/fragmentation_benchmark.py
+python zenodo/benchmarks/fragmentation_benchmark.py
 ```
 
 The runner samples 10,000 molecules from
-`NPA_analysis/data/input/NPAtlas_filtered.csv` (seed 42), with Geass
-MRS annotation enabled at MAP4 cutoff 0.32 and unlimited MetaDi search.
-It saves sampled structures, individual measurements and configuration
-in `benchmarks/fragmentation/results_10000/`.
+`NPA_analysis/data/npatlas_filtered.csv`, using seed 42, Geass MRS annotation
+with MAP4 threshold 0.32 and no MetaDi time limit by default. It records the
+sample, measurements and provenance in `benchmarks/results_10000/`. The
+`benchmarks/benchmark_analysis.ipynb` notebook checks for complete
+measurements and generates the associated statistics in `benchmarks/outputs/`.
 
-After completing the run, open `benchmarks/benchmark_analysis.ipynb`
-to calculate runtime, robustness and granularity summaries. Its outputs
-go to `benchmarks/outputs/`. The notebook rejects incomplete runs.
+**No complete 10,000-molecule benchmark results are included.** The 300-
+molecule pilot cannot substantiate the manuscript numbers, and a new run
+must not be presented as the historical experiment.
 
-**No completed 10,000-molecule benchmark is included.** The earlier
-300-molecule pilot was removed because it does not support the manuscript
-claims. New benchmark timings cannot be presented as historical measurements.
+## Before publication
 
-## Before deposition
-
-Reconcile manuscript figures and counts with the archived data and newly
-executed analyses. Confirm the software release and redistribution rights
-for NP Atlas, MRS and the bundled MetaDi implementation. The root
-`manifest.json` records the archive's Git blobs and sizes.
+Validate the case-study graph outputs, reconcile NP Atlas and benchmark
+results with the manuscript, verify redistribution permissions for NP Atlas,
+MRS and MetaDi and identify the final tagged Geass release. The root-level
+`manifest.json` enumerates this archive's Git blob identifiers.

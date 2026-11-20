@@ -8,10 +8,10 @@ those settings, but no completed 10,000-molecule run is bundled here.
 
 From the repository root:
 
-    python zenodo/benchmarks/fragmentation/fragmentation_benchmark.py
+    python zenodo/benchmarks/fragmentation_benchmark.py
 
 Requires the Geass package and the additional packages documented in
-zenodo/benchmarks/README.md. The exact sampled IDs and SMILES are saved as
+zenodo/README.md. The exact sampled IDs and SMILES are saved as
 sample.csv beside the raw run measurements. Existing partial runs can be
 resumed with identical settings; they are never labelled complete.
 
@@ -42,7 +42,7 @@ from plotly.subplots import make_subplots
 from rdkit import Chem
 from rdkit.Chem import BRICS, Descriptors
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 ARTICLE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO_ROOT))
 
@@ -437,7 +437,7 @@ def _figures(runs: pd.DataFrame, valid: pd.DataFrame, output: Path, formats: tup
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--input", type=Path, default=REPO_ROOT / "zenodo/NPA_analysis/data/input/NPAtlas_filtered.csv")
+    parser.add_argument("--input", type=Path, default=REPO_ROOT / "zenodo/NPA_analysis/data/npatlas_filtered.csv")
     parser.add_argument("--output-dir", type=Path, default=ARTICLE_DIR / "results_10000")
     parser.add_argument("--sample-size", type=int, default=10000)
     parser.add_argument("--repeats", type=int, default=1)
