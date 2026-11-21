@@ -3,10 +3,10 @@
 
 Run from the repository root:
 
-    python zenodo/benchmarks/fragmentation_benchmark.py
+    python paper_data/benchmarks/fragmentation_benchmark.py
 
-Uses 10,000 filtered NP Atlas molecules, seed 42, Geass annotation
-at MAP4 threshold 0.32, and unlimited MetDis search. Writes one JSONL
+Uses 10,000 filtered NP Atlas molecules, seed 2026, Geass annotation
+at MAP4 threshold 0.32, and a 5-second MetDis time limit. Writes one JSONL
 file per method. Each run starts fresh and refuses existing result files.
 """
 
@@ -24,15 +24,14 @@ from rdkit.Chem import BRICS
 from tqdm.auto import tqdm
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-INPUT_PATH = REPO_ROOT / "zenodo/NPA_analysis/data/npatlas_filtered.csv"
+INPUT_PATH = REPO_ROOT / "paper_data/NPA_analysis/data/npatlas_filtered.csv"
 OUTPUT_DIR = Path(__file__).resolve().parent / "results"
-MAP4_CACHE_PATH = REPO_ROOT / "geass/resources/MRS_map4_minhash.npz"
 METHODS = ("GEASS", "BRICS", "MetDis")
 SAMPLE_SIZE = 10000
 SEED = 2026
 METADI_TIME_LIMIT_S = 5
 sys.path.insert(0, str(REPO_ROOT))
-sys.path.insert(0, str(REPO_ROOT / "zenodo/benchmarks/comparison_methods"))
+sys.path.insert(0, str(REPO_ROOT / "paper_data/benchmarks/comparison_methods"))
 
 
 def _load_sample():
@@ -63,8 +62,6 @@ def _run_once(method, worker, mol, smiles):
 
 
 def main():
-    if not MAP4_CACHE_PATH.is_file():
-        raise FileNotFoundError(f"MRS MAP4 cache not found: {MAP4_CACHE_PATH}")
     from geass import Geass
     from metadisassembler import MetaDisassembler
 
