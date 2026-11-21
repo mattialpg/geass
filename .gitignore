@@ -18,9 +18,9 @@ data/MRS_map4.npz
 data/MRS_atompair.npz
 
 # Large intermediate experimental matrices not included in the staged archive
-zenodo/analysis/NPA_analysis/NPA_sim_matrix_*.pkl
-zenodo/analysis/NPA_analysis/NPA_sim_matrix_*.npz
-zenodo/analysis/NPA_analysis/NPA_sim_matrix_*_ids.npy
-zenodo/analysis/NPA_analysis/NPA_map4.pkl
-zenodo/analysis/classifier/xgb_reaction_pairs.pkl
+paper_data/analysis/NPA_analysis/NPA_sim_matrix_*.pkl
+paper_data/analysis/NPA_analysis/NPA_sim_matrix_*.npz
+paper_data/analysis/NPA_analysis/NPA_sim_matrix_*_ids.npy
+paper_data/analysis/NPA_analysis/NPA_map4.pkl
+paper_data/analysis/classifier/xgb_reaction_pairs.pkl
 geass/resources/MRS_map4_minhash.npz
