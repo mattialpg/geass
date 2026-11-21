@@ -35,7 +35,9 @@ print([fragment.smiles for fragment in result.fragments])
 graph = result.to_networkx()
 ```
 
-To assign MRS identifiers, instantiate `Geass(annotate=True, sim_threshold=0.32)`. The default similarity threshold is `0.35`; the manuscript's NP Atlas analysis explicitly uses `0.32`.
+Both fragment `source_atoms` and connection `bond_atoms` refer to zero-based atom indices in the original input molecule, before standardisation.
+
+To assign MRS identifiers, instantiate `Geass(annotate=True, sim_threshold=0.32)`. The default similarity threshold is `0.32`, which is also used in the manuscript's NP Atlas analysis.
 
 For interactive molecular graph visualisation in Jupyter, see [the basic usage notebook](examples/basic_usage.ipynb). The interactive viewer requires `ipycytoscape`.
 
@@ -57,10 +59,10 @@ Use `from geass import ResultCollection` to read the resulting file. Batch proce
 
 ## Publication materials
 
-The [`zenodo/` directory](zenodo/) contains the analysis code and selected inputs and outputs associated with the manuscript:
+The [`paper_data/` directory](paper_data/) contains the analysis code and selected inputs and outputs associated with the manuscript:
 
-- [NP Atlas analysis](zenodo/NPA_analysis/npatlas_analysis.ipynb), with the filtered input structures and NPClassifier pathway assignments under `zenodo/NPA_analysis/data/`.
-- [Fragmentation benchmark script](zenodo/benchmarks/fragmentation_benchmark.py), [analysis notebook](zenodo/benchmarks/benchmark_analysis.ipynb) and stored results in `zenodo/benchmarks/results/`.
+- [NP Atlas analysis](paper_data/NPA_analysis/npatlas_analysis.ipynb), with the filtered input structures and NPClassifier pathway assignments under `paper_data/NPA_analysis/data/`.
+- [Fragmentation benchmark script](paper_data/benchmarks/fragmentation_benchmark.py), [analysis notebook](paper_data/benchmarks/benchmark_analysis.ipynb) and stored results in `paper_data/benchmarks/results/`.
 - [The reaction template library](geass/resources/reactions.yml).
 
 The analysis notebooks require `scipy`, `statsmodels` and `matplotlib`, included in `environment.yml`. Run notebooks from within the activated environment and consult their initial cells for input and output locations.
