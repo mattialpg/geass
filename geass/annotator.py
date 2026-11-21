@@ -49,9 +49,8 @@ class AnnotationEngine:
             return
 
         package_data_dir = Path(__file__).resolve().parent / "resources"
-        data_dir = Path(os.environ.get("GEASS_DATA_DIR", package_data_dir))
         df_mrs = pd.read_pickle(package_data_dir / "MRS.pkl.xz")
-        fp_path = data_dir / "MRS_map4_minhash.npz"
+        fp_path = package_data_dir / "MRS_map4_minhash.npz"
         if not fp_path.exists():
             print("Building the MRS MAP4 MinHash matrix once.", flush=True)
             fp_vectors = []
@@ -104,8 +103,7 @@ class AnnotationEngine:
     def find_similar(cls, q_mol):
         if cls._fp_mat is None:
             raise FileNotFoundError(
-                "MAP4 MinHash signatures are missing. Set GEASS_DATA_DIR "
-                "to a directory containing MRS_map4_minhash.npz."
+                "MAP4 MinHash signatures are missing in geass/resources."
             )
 
         q_atoms = q_mol.GetNumHeavyAtoms()

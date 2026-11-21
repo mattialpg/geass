@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import json
 import math
-import os
 import sys
 import time
 from pathlib import Path
@@ -27,15 +26,13 @@ from tqdm.auto import tqdm
 REPO_ROOT = Path(__file__).resolve().parents[2]
 INPUT_PATH = REPO_ROOT / "zenodo/NPA_analysis/data/npatlas_filtered.csv"
 OUTPUT_DIR = Path(__file__).resolve().parent / "results"
-MAP4_CACHE_DIR = REPO_ROOT / "zenodo/NPA_analysis/results"
-MAP4_CACHE_PATH = MAP4_CACHE_DIR / "MRS_map4_minhash.npz"
+MAP4_CACHE_PATH = REPO_ROOT / "geass/resources/MRS_map4_minhash.npz"
 METHODS = ("GEASS", "BRICS", "MetDis")
 SAMPLE_SIZE = 10000
 SEED = 2026
 METADI_TIME_LIMIT_S = 5
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "zenodo/benchmarks/comparison_methods"))
-os.environ["GEASS_DATA_DIR"] = str(MAP4_CACHE_DIR)
 
 
 def _load_sample():
