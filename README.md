@@ -19,12 +19,14 @@ The package includes `geass/resources/reactions.yml` and `geass/resources/MRS.pk
 
 ```python
 from geass import Geass
+from rdkit import Chem
 
 smiles = "CC(=O)NCC(=O)O"
 
 # Fragment without MRS annotation.
 engine = Geass(annotate=False)
-result = engine.fragment(smiles, molecule_id="example")
+molecule = Chem.MolFromSmiles(smiles)
+result = engine.fragment_mol(molecule, molecule_id="example")
 
 print(result.status)
 print([fragment.smiles for fragment in result.fragments])
@@ -51,7 +53,7 @@ engine.fragment_csv(
 )
 ```
 
-Use `from geass import ResultCollection` to read the resulting file. Batch processing records individual failures with `status="error"` and an error message.
+Use `from geass import ResultCollection` to read the resulting file. Batch processing records individual failures with `status="error"`.
 
 ## Publication materials
 

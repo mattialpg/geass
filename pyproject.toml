@@ -27,10 +27,11 @@ analysis = [
     "jupyterlab",
     "ipykernel",
     "ipycytoscape",
+    "ipywidgets",
 ]
 
 [tool.setuptools.packages.find]
 include = ["geass*"]
 
 [tool.setuptools.package-data]
-geass = ["resources/*.yml", "resources/*.pkl.xz"]
+geass = ["resources/*.yml", "resources/*.pkl.xz", "resources/*.npz"]

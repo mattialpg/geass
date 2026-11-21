@@ -1,8 +1,6 @@
-import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from tqdm.auto import tqdm
 
 from map4 import MAP4
 from rdkit import Chem
@@ -52,32 +50,9 @@ class AnnotationEngine:
         df_mrs = pd.read_pickle(package_data_dir / "MRS.pkl.xz")
         fp_path = package_data_dir / "MRS_map4_minhash.npz"
         if not fp_path.exists():
-            print("Building the MRS MAP4 MinHash matrix once.", flush=True)
-            fp_vectors = []
-            smiles_values = df_mrs["ISOSMILES"]
-            for row, smiles in enumerate(tqdm(
-                smiles_values,
-                total=len(smiles_values),
-                desc="Building MAP4 MinHash matrix",
-            )):
-                mol = Chem.MolFromSmiles(smiles)
-                if mol is None:
-                    raise ValueError(f"Invalid MRS ISOSMILES at row {row}")
-                fp_vectors.append(calculate_fp(mol))
-
-            mrs_fps = np.stack(fp_vectors)
-            fp_path.parent.mkdir(parents=True, exist_ok=True)
-            temp_path = fp_path.with_name(
-                f".{fp_path.stem}.{os.getpid()}.tmp.npz"
-            )
-            try:
-                np.savez_compressed(temp_path, fp=mrs_fps)
-                os.replace(temp_path, fp_path)
-            finally:
-                temp_path.unlink(missing_ok=True)
-        else:
-            with np.load(fp_path) as data:
-                mrs_fps = data["fp"]
+            raise FileNotFoundError(f"Packaged MRS MAP4 matrix not found: {fp_path}")
+        with np.load(fp_path) as data:
+            mrs_fps = data["fp"]
 
         if mrs_fps.shape != (len(df_mrs), 1024):
             raise ValueError(

@@ -23,3 +23,4 @@ zenodo/analysis/NPA_analysis/NPA_sim_matrix_*.npz
 zenodo/analysis/NPA_analysis/NPA_sim_matrix_*_ids.npy
 zenodo/analysis/NPA_analysis/NPA_map4.pkl
 zenodo/analysis/classifier/xgb_reaction_pairs.pkl
+geass/resources/MRS_map4_minhash.npz

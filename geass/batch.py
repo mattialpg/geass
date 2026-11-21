@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from itertools import islice
 from pathlib import Path
 
+from rdkit import Chem
 from tqdm.auto import tqdm
 
 from .results import FragmentationResult
@@ -58,14 +59,16 @@ def fragment_csv(engine, csv_path, output, smiles_column="smiles", id_column="mo
                             as_dict=engine.as_dict,
                         )
                         worker_state.engine = worker_engine
-                    return worker_engine.fragment(smiles, molecule_id=molecule_id)
-                except Exception as exc:
+                    mol = Chem.MolFromSmiles(smiles) if smiles else None
+                    if mol is None:
+                        raise ValueError(f"Invalid input SMILES: {smiles!r}")
+                    return worker_engine.fragment_mol(
+                        mol, molecule_id=molecule_id)
+                except Exception:
                     return FragmentationResult(
                         molecule_id=molecule_id,
                         input_smiles=smiles,
-                        standardized_smiles=None,
                         status="error",
-                        error=f"{type(exc).__name__}: {exc}",
                     )
 
             with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:

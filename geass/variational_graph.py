@@ -213,18 +213,4 @@ def show_variational_graph(V, highlight_gid=None):
             }
         ])
 
-        for _, data in V_plot.nodes(data=True):
-            for k, v in list(data.items()):
-                if isinstance(v, (list, tuple, set, dict)):
-                    data[k] = str(v)  # GraphML needs scalar attrs
-        for _, _, data in V_plot.edges(data=True):
-            for k, v in list(data.items()):
-                if isinstance(v, (list, tuple, set, dict)):
-                    data[k] = str(v)
-        nx.write_graphml(V_plot, "V.graphml")
-
         return cyto
-
-
-def show_variation_graph(V, highlight_gid=None):
-    return show_variational_graph(V, highlight_gid=highlight_gid)

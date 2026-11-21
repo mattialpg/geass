@@ -4,6 +4,7 @@ from urllib import parse
 
 from rdkit import Chem
 from rdkit.Chem import AllChem
+from rdkit.Chem import rdDepictor
 from rdkit.Chem.Draw import rdMolDraw2D
 from rdkit.Chem.MolStandardize import rdMolStandardize
 
@@ -11,9 +12,9 @@ from rdkit.Chem.MolStandardize import rdMolStandardize
 def reset_view(mol):
     """Reset coordinates for display."""
     Chem.Kekulize(mol)
-    Chem.rdDepictor.SetPreferCoordGen(True)
-    Chem.rdDepictor.Compute2DCoords(mol)
-    Chem.rdDepictor.StraightenDepiction(mol)
+    rdDepictor.SetPreferCoordGen(True)
+    rdDepictor.Compute2DCoords(mol)
+    rdDepictor.StraightenDepiction(mol)
     return mol
 
 
@@ -95,37 +96,3 @@ def standardize_mol(mol):
         return mol
 
 
-def create_compound_edges(result_graphs):
-    compound_edges = {}
-    for shared_name, rg in result_graphs.items():
-        current_edges = []
-        #print(shared_name)
-        for edge in list(rg.edges(data=True)):
-            current_kegg_id_0 = rg.nodes[edge[0]]['MU_ID']
-            current_kegg_id_1 = rg.nodes[edge[1]]['MU_ID']
-            if current_kegg_id_0 == 'NA':
-                edge0name = get_all_NA_neighbours_names(rg, edge[0])
-            else:
-                edge0name = current_kegg_id_0[0] if type(current_kegg_id_0) == tuple else current_kegg_id_0
-            if current_kegg_id_1 == 'NA':
-                edge1name = get_all_NA_neighbours_names(rg, edge[1])
-            else:
-                edge1name = current_kegg_id_1[0] if type(current_kegg_id_1) == tuple else current_kegg_id_1
-            current_edges.append((edge0name, edge1name, edge[2]['reaction']))
-        compound_edges[shared_name] = tuple(current_edges)
-    return compound_edges
-
-def get_all_NA_neighbours_names(geass_obj, node_id):
-    names = []
-    # Iterate over the edges of the selecetd node
-    for edge in list(geass_obj.G.edges(node_id, data=True)):
-        # Only include the name of the neighbour if the reaction is unknown (notNP)
-        if edge[2]['reaction'] == 'unknown':
-            # Check which one of the relation members is not the selected node
-            if edge[0] == node_id:
-                current_neighbour = geass_obj.G.nodes[edge[1]]
-            else:
-                current_neighbour = geass_obj.G.nodes[edge[0]]
-            # Add the name to the name list
-            names.append(current_neighbour['BU_ID'][0] if type(current_neighbour['BU_ID']) == tuple else current_neighbour['BU_ID'])
-    return '+'.join(names)
