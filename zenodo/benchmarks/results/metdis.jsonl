@@ -27,3 +27,589 @@
 {"ID": "NPA014314", "fragment_smiles": ["O=C(O)c1ccc(O)cc1", "C", "C", "O", "C", "Oc1ccccc1"], "runtime_s": 0.1447219999972731, "ok": true}
 {"ID": "NPA033729", "fragment_smiles": ["O=C(O)Cc1ccc(O)cc1", "O", "CCC(C)(C)O"], "runtime_s": 0.2446882000658661, "ok": true}
 {"ID": "NPA035600", "fragment_smiles": [], "runtime_s": 5.09663620009087, "ok": false}
+{"ID": "NPA004294", "fragment_smiles": [], "runtime_s": 14.652543700067326, "ok": false}
+{"ID": "NPA015725", "fragment_smiles": ["O", "N=C1CCc2ccccc21", "O", "C", "O", "O", "OCc1ccccc1", "C"], "runtime_s": 54.27417009999044, "ok": true}
+{"ID": "NPA014423", "fragment_smiles": [], "runtime_s": 15.888465799856931, "ok": false}
+{"ID": "NPA006758", "fragment_smiles": ["CC(=O)O", "CCCCCCCC=O", "O", "O", "O"], "runtime_s": 0.20749270007945597, "ok": true}
+{"ID": "NPA005441", "fragment_smiles": [], "runtime_s": 5.089912199880928, "ok": false}
+{"ID": "NPA006587", "fragment_smiles": [], "runtime_s": 1.8006565000396222, "ok": false}
+{"ID": "NPA021682", "fragment_smiles": ["O", "C", "CCCCCCCC", "O", "CCO", "C=CC(=O)O", "O", "CCCCC"], "runtime_s": 0.9119527000002563, "ok": true}
+{"ID": "NPA008099", "fragment_smiles": ["CC(C)=CC=O", "CCC(C)C", "CC(C)=O", "C", "CCC(C)C", "CCCC", "CCC(C)C"], "runtime_s": 1.1314340000972152, "ok": true}
+{"ID": "NPA023986", "fragment_smiles": [], "runtime_s": 0.19706789986230433, "ok": false}
+{"ID": "NPA031435", "fragment_smiles": ["Nc1c(O)c2ccc(O)cc2oc1=O", "CC1(C)OC[C@H](O)[C@H](O)[C@H]1O", "C", "CC=C(C)C", "O=Cc1ccc(O)cc1", "O"], "runtime_s": 17.017252300167456, "ok": true}
+{"ID": "NPA005975", "fragment_smiles": ["CC=O", "NCCc1c[nH]c2ccccc12", "C"], "runtime_s": 0.20331920008175075, "ok": true}
+{"ID": "NPA011368", "fragment_smiles": [], "runtime_s": 7.517392399953678, "ok": false}
+{"ID": "NPA036330", "fragment_smiles": [], "runtime_s": 0.4005481000058353, "ok": false}
+{"ID": "NPA015806", "fragment_smiles": [], "runtime_s": 6.7731277998536825, "ok": false}
+{"ID": "NPA019136", "fragment_smiles": ["C=C(C)[C@H]1CC[C@@H](C)CC1", "O", "O", "O", "CC(C)CC=O", "O"], "runtime_s": 0.8230453999713063, "ok": true}
+{"ID": "NPA007010", "fragment_smiles": ["CC(=O)O", "CCCCCCCC", "CC=O", "CC(=O)CO", "CCO", "CCCCC"], "runtime_s": 2.1828843001276255, "ok": true}
+{"ID": "NPA026714", "fragment_smiles": ["C", "Oc1ccc2c(c1)OCCC2", "C", "C", "Cc1ccc(O)cc1", "O", "C=CC(C)C", "CC(C)O", "CCCC"], "runtime_s": 4.506686299806461, "ok": true}
+{"ID": "NPA029746", "fragment_smiles": ["CCCCCCCC", "O", "O", "O", "C", "CCCCCC", "CCCC", "C"], "runtime_s": 0.6438967001158744, "ok": true}
+{"ID": "NPA034133", "fragment_smiles": ["CC(=O)CO", "CCC(C)C", "C", "CCC(C)C", "CCO", "CCO", "CCC(C)C", "CCCCC"], "runtime_s": 3.9600740999449044, "ok": true}
+{"ID": "NPA024243", "fragment_smiles": [], "runtime_s": 3.264095700113103, "ok": false}
+{"ID": "NPA004308", "fragment_smiles": ["O=C(O)c1ccc(O)cc1", "C", "O", "C", "CCCCCCCC=O"], "runtime_s": 0.7274390999227762, "ok": true}
+{"ID": "NPA005394", "fragment_smiles": [], "runtime_s": 5.103652499848977, "ok": false}
+{"ID": "NPA001485", "fragment_smiles": [], "runtime_s": 0.8778703999705613, "ok": false}
+{"ID": "NPA033408", "fragment_smiles": [], "runtime_s": 2.655158800072968, "ok": false}
+{"ID": "NPA007619", "fragment_smiles": ["C=CC(C)C", "C=Cc1c[nH]c2ccccc12", "CC=C(C)C", "CC=C(C)C", "N", "CCC=O", "NC=O"], "runtime_s": 4.787159699946642, "ok": true}
+{"ID": "NPA010183", "fragment_smiles": [], "runtime_s": 5.09997359989211, "ok": false}
+{"ID": "NPA022510", "fragment_smiles": [], "runtime_s": 5.166386700002477, "ok": false}
+{"ID": "NPA035822", "fragment_smiles": ["CCCCCC", "C", "O", "CC(C)O", "CCCCC"], "runtime_s": 0.22360959998331964, "ok": true}
+{"ID": "NPA028595", "fragment_smiles": [], "runtime_s": 5.1584511999972165, "ok": false}
+{"ID": "NPA017720", "fragment_smiles": [], "runtime_s": 5.122425700072199, "ok": false}
+{"ID": "NPA025970", "fragment_smiles": [], "runtime_s": 5.103468300076202, "ok": false}
+{"ID": "NPA018713", "fragment_smiles": [], "runtime_s": 5.181581199867651, "ok": false}
+{"ID": "NPA019851", "fragment_smiles": ["O", "C", "CC=C(C)C", "CCO", "CC(=O)O", "CCCCCCCC"], "runtime_s": 0.9346819000784308, "ok": true}
+{"ID": "NPA030610", "fragment_smiles": ["O=Cc1ccccc1", "CC(C)O", "C", "CCC(C)(C)O", "O"], "runtime_s": 0.3909016998950392, "ok": true}
+{"ID": "NPA024868", "fragment_smiles": ["C[C@H]1CO1", "O=[PH](O)O"], "runtime_s": 0.13772289990447462, "ok": true}
+{"ID": "NPA017363", "fragment_smiles": [], "runtime_s": 5.090907500125468, "ok": false}
+{"ID": "NPA035779", "fragment_smiles": ["CCc1c[nH]c2ccccc12", "CC=C(C)C", "C", "O", "C", "CC=O", "CC(=O)CO", "CCC1CCCCC1", "CC(C)O", "C"], "runtime_s": 8.1365489999298, "ok": true}
+{"ID": "NPA008079", "fragment_smiles": [], "runtime_s": 20.868677400052547, "ok": false}
+{"ID": "NPA019816", "fragment_smiles": [], "runtime_s": 165.34724959987216, "ok": false}
+{"ID": "NPA008738", "fragment_smiles": ["CCCCCCCC=O", "O", "C", "C", "C", "Br", "Oc1ccccc1", "C"], "runtime_s": 0.8098719001282007, "ok": true}
+{"ID": "NPA005099", "fragment_smiles": ["Cc1ccc(O)cc1", "O", "C", "C", "C", "C"], "runtime_s": 0.14798959996551275, "ok": true}
+{"ID": "NPA004554", "fragment_smiles": ["NC[C@H]1CCCN1", "O", "C", "CC(C)CC=O"], "runtime_s": 0.2378879999741912, "ok": true}
+{"ID": "NPA010256", "fragment_smiles": ["CCCCCCCC", "C", "O", "CCC(C)(C)O", "C"], "runtime_s": 0.2213192000053823, "ok": true}
+{"ID": "NPA001094", "fragment_smiles": ["CCCCCCCCCCCCCCCC(=O)O", "C", "C", "OCC(O)CO", "CCCCCC", "O", "CC(=O)O", "O", "CC(=O)O", "OCC(O)CO"], "runtime_s": 7.212573300115764, "ok": true}
+{"ID": "NPA004505", "fragment_smiles": ["C", "O=C(O)c1ccccc1", "O", "O", "O=Cc1ccccc1", "CCO", "C", "O"], "runtime_s": 0.35568010015413165, "ok": true}
+{"ID": "NPA029753", "fragment_smiles": ["C", "C", "Oc1cccc(O)c1", "C", "C", "Oc1cccc(O)c1", "C"], "runtime_s": 0.1093760000076145, "ok": true}
+{"ID": "NPA005458", "fragment_smiles": [], "runtime_s": 5.176794200204313, "ok": false}
+{"ID": "NPA030298", "fragment_smiles": ["C", "CCCCCCCCCCCCCCCC=O", "Oc1cccc(O)c1"], "runtime_s": 0.3654173999093473, "ok": true}
+{"ID": "NPA024276", "fragment_smiles": [], "runtime_s": 1.558810899965465, "ok": false}
+{"ID": "NPA023663", "fragment_smiles": [], "runtime_s": 5.1017430000938475, "ok": false}
+{"ID": "NPA010141", "fragment_smiles": ["O=CCCc1ccccc1", "CS", "C", "CS", "C", "NCCO", "NC=O"], "runtime_s": 0.7859759000129998, "ok": true}
+{"ID": "NPA018887", "fragment_smiles": [], "runtime_s": 23.502258300082758, "ok": false}
+{"ID": "NPA016904", "fragment_smiles": [], "runtime_s": 0.273425999796018, "ok": false}
+{"ID": "NPA027939", "fragment_smiles": ["C", "CCC1CCCCC1", "C", "C", "C=CC(=O)O", "C"], "runtime_s": 0.16691779997199774, "ok": true}
+{"ID": "NPA025344", "fragment_smiles": ["CC(=O)O", "CC1CC[C@]23C[C@H]1C[C@@H]2CC[C@H]1C(C)(C)CCC[C@@]13C", "O", "O", "O", "O"], "runtime_s": 0.7329575000330806, "ok": true}
+{"ID": "NPA006835", "fragment_smiles": ["O", "C", "CCCC1=CCCC1", "O=CCO"], "runtime_s": 0.17711040005087852, "ok": true}
+{"ID": "NPA002574", "fragment_smiles": ["NCCC1CNc2ccccc21", "O", "O=CCCc1ccccc1", "CCCCCC=O", "NC=O", "N"], "runtime_s": 4.469107799930498, "ok": true}
+{"ID": "NPA016699", "fragment_smiles": ["C/C=C(\\C)CCC=C(C)C", "O", "O", "CC=C(C)C", "O", "C=C(C)CC"], "runtime_s": 0.25188020011410117, "ok": true}
+{"ID": "NPA008624", "fragment_smiles": [], "runtime_s": 18.815868000034243, "ok": false}
+{"ID": "NPA033989", "fragment_smiles": ["CC=C(C)C", "N=CCc1c[nH]c2ccccc12", "O", "CCC(=O)O", "NC=O"], "runtime_s": 2.057954499963671, "ok": true}
+{"ID": "NPA017964", "fragment_smiles": [], "runtime_s": 5.12359179998748, "ok": false}
+{"ID": "NPA015578", "fragment_smiles": ["O=CCCCO", "CCO", "C", "C", "C", "C", "C", "C"], "runtime_s": 0.08710459992289543, "ok": true}
+{"ID": "NPA034695", "fragment_smiles": [], "runtime_s": 0.2249680000822991, "ok": false}
+{"ID": "NPA000659", "fragment_smiles": [], "runtime_s": 0.23996010003611445, "ok": false}
+{"ID": "NPA021543", "fragment_smiles": [], "runtime_s": 5.1062892999034375, "ok": false}
+{"ID": "NPA009119", "fragment_smiles": ["CC(=O)O", "C", "C", "CC[C@@H]1CCCC1C", "CCCC=O", "O", "C", "O"], "runtime_s": 0.3997587999328971, "ok": true}
+{"ID": "NPA020570", "fragment_smiles": [], "runtime_s": 3.4871865999884903, "ok": false}
+{"ID": "NPA012778", "fragment_smiles": [], "runtime_s": 5.147948399884626, "ok": false}
+{"ID": "NPA008239", "fragment_smiles": ["C", "O", "O", "O=C(O)c1ccccc1", "CC(C)=CC=O", "CCCC", "CCO"], "runtime_s": 0.8815095999743789, "ok": true}
+{"ID": "NPA004597", "fragment_smiles": [], "runtime_s": 7.415082999970764, "ok": false}
+{"ID": "NPA007042", "fragment_smiles": ["O=C/C=C/c1ccccc1", "CS", "C", "C", "NCCO", "NC=O"], "runtime_s": 0.48935650009661913, "ok": true}
+{"ID": "NPA016120", "fragment_smiles": [], "runtime_s": 44.16892519989051, "ok": false}
+{"ID": "NPA015271", "fragment_smiles": [], "runtime_s": 9.80098729999736, "ok": false}
+{"ID": "NPA027604", "fragment_smiles": [], "runtime_s": 14.290034200064838, "ok": false}
+{"ID": "NPA033651", "fragment_smiles": ["OC[C@H]1OC[C@H](O)[C@@H](O)[C@@H]1O", "C", "CCO", "CCCCC", "CCO", "CC[C@@]1(C)CO1"], "runtime_s": 0.6131245999131352, "ok": true}
+{"ID": "NPA032484", "fragment_smiles": ["C", "O=C(O)c1cccc2nc3ccccc3nc12", "C", "CCO", "O=C(O)CCO", "CCCCC"], "runtime_s": 1.289675499778241, "ok": true}
+{"ID": "NPA017576", "fragment_smiles": [], "runtime_s": 5.151650300016627, "ok": false}
+{"ID": "NPA028142", "fragment_smiles": ["CCCCCCCC=O", "CC(=O)O", "Oc1cccc(O)c1", "CCO", "CC=O"], "runtime_s": 0.5214501000009477, "ok": true}
+{"ID": "NPA009069", "fragment_smiles": [], "runtime_s": 5.147587100043893, "ok": false}
+{"ID": "NPA027533", "fragment_smiles": [], "runtime_s": 5.161337400088087, "ok": false}
+{"ID": "NPA024769", "fragment_smiles": ["O", "C[C@@H](O)CN", "N=CN", "CCO", "CCO", "OCC(O)CO"], "runtime_s": 1.7511102000717074, "ok": true}
+{"ID": "NPA034548", "fragment_smiles": ["CCCCCCCC=O", "O=C(O)CCC(=O)O", "C"], "runtime_s": 0.3227912001311779, "ok": true}
+{"ID": "NPA016957", "fragment_smiles": ["C=CC(C)C", "c1ccc2c(c1)N[C@H]1NCCC21", "CC=O", "CC(C)CC=O", "NC=O"], "runtime_s": 1.4183383998461068, "ok": true}
+{"ID": "NPA036717", "fragment_smiles": [], "runtime_s": 5.081869299989194, "ok": false}
+{"ID": "NPA004450", "fragment_smiles": [], "runtime_s": 0.31790539994835854, "ok": false}
+{"ID": "NPA030475", "fragment_smiles": ["CC=O", "OC[C@H]1OC[C@H](O)[C@@H](O)[C@@H]1O", "O", "Oc1ccccc1", "C"], "runtime_s": 0.09770389995537698, "ok": true}
+{"ID": "NPA008763", "fragment_smiles": [], "runtime_s": 0.14545909990556538, "ok": false}
+{"ID": "NPA009052", "fragment_smiles": [], "runtime_s": 5.143452800111845, "ok": false}
+{"ID": "NPA013352", "fragment_smiles": [], "runtime_s": 5.078383499989286, "ok": false}
+{"ID": "NPA019345", "fragment_smiles": [], "runtime_s": 3.7960037998855114, "ok": false}
+{"ID": "NPA028330", "fragment_smiles": ["Oc1cccc(O)c1", "CCCCCC", "Oc1cccc(O)c1", "CCCCC", "C", "CCCCC", "C", "CCCCCC"], "runtime_s": 1.7279051998630166, "ok": true}
+{"ID": "NPA015781", "fragment_smiles": ["C", "O=C1CCCN1", "O", "OCC(O)CO", "CCO", "CC=C(C)C", "CCCC", "CCO"], "runtime_s": 6.991669799899682, "ok": true}
+{"ID": "NPA027856", "fragment_smiles": ["C=C(C)[C@H]1CCC(C)[C@H]1C", "CCC=O", "CCO", "CCO", "CCO", "CCO"], "runtime_s": 4.058331599924713, "ok": true}
+{"ID": "NPA024949", "fragment_smiles": [], "runtime_s": 5.108407499967143, "ok": false}
+{"ID": "NPA012629", "fragment_smiles": [], "runtime_s": 5.246336600044742, "ok": false}
+{"ID": "NPA014566", "fragment_smiles": [], "runtime_s": 5.1711969000753015, "ok": false}
+{"ID": "NPA023094", "fragment_smiles": ["C", "CC(C)CCO", "CCC=O", "O", "O", "C", "CCC(C)(C)O"], "runtime_s": 0.4715837000403553, "ok": true}
+{"ID": "NPA011106", "fragment_smiles": [], "runtime_s": 8.353074599988759, "ok": false}
+{"ID": "NPA021872", "fragment_smiles": ["O", "CN1CCCC1", "CC=O", "C", "CC(C)=CC=O", "N"], "runtime_s": 0.6083156000822783, "ok": true}
+{"ID": "NPA010541", "fragment_smiles": ["OCC(O)CO", "CC(=O)O", "C", "C", "CCO"], "runtime_s": 0.2373267998918891, "ok": true}
+{"ID": "NPA022668", "fragment_smiles": [], "runtime_s": 24.621590400114655, "ok": false}
+{"ID": "NPA000401", "fragment_smiles": [], "runtime_s": 5.187001599930227, "ok": false}
+{"ID": "NPA035844", "fragment_smiles": [], "runtime_s": 1.1909487000666559, "ok": false}
+{"ID": "NPA036210", "fragment_smiles": ["C", "CC(C)O", "CCc1ccc(O)cc1", "O", "CC(=O)O", "CCCCC", "OCCO", "C", "CCC(C)C"], "runtime_s": 2.725774599937722, "ok": true}
+{"ID": "NPA015410", "fragment_smiles": ["O=[PH](O)O", "N", "CCO"], "runtime_s": 0.095590699929744, "ok": true}
+{"ID": "NPA032371", "fragment_smiles": [], "runtime_s": 0.5708473999984562, "ok": false}
+{"ID": "NPA015543", "fragment_smiles": ["CCC(C)C", "CC(C)CC=O", "C=CC(=O)O", "C=CC(=C)C", "CCO", "C=CC(=C)C", "O"], "runtime_s": 3.9590016999281943, "ok": true}
+{"ID": "NPA017857", "fragment_smiles": [], "runtime_s": 62.700942599913105, "ok": false}
+{"ID": "NPA018979", "fragment_smiles": [], "runtime_s": 5.251675199950114, "ok": false}
+{"ID": "NPA020515", "fragment_smiles": [], "runtime_s": 5.089929000008851, "ok": false}
+{"ID": "NPA006757", "fragment_smiles": [], "runtime_s": 0.4255850000772625, "ok": false}
+{"ID": "NPA029826", "fragment_smiles": ["C=Cc1ccccc1", "N", "C", "NC=O", "O", "C"], "runtime_s": 0.13566650007851422, "ok": true}
+{"ID": "NPA023028", "fragment_smiles": ["C", "OCCCc1ccc(O)cc1", "C", "O", "CC=O", "NCCO"], "runtime_s": 0.267403099918738, "ok": true}
+{"ID": "NPA026015", "fragment_smiles": ["C", "O=Cc1ccccc1", "O", "CCO", "O=Cc1ccccc1", "O"], "runtime_s": 0.3523349000606686, "ok": true}
+{"ID": "NPA026230", "fragment_smiles": ["O=C(O)c1ccc(O)cc1", "Cl", "C", "CCCCCCCC", "O", "CC(C)=O"], "runtime_s": 2.2420574999414384, "ok": true}
+{"ID": "NPA035928", "fragment_smiles": [], "runtime_s": 5.083493100013584, "ok": false}
+{"ID": "NPA004595", "fragment_smiles": ["CCCCCC", "CC=C(C)C", "CC(C)=O", "O", "C", "C", "O", "CCCCC"], "runtime_s": 0.4063536000903696, "ok": true}
+{"ID": "NPA025506", "fragment_smiles": ["C", "O=C1CCCCC1", "C", "O", "CC(C)CC=O", "NC=O", "C"], "runtime_s": 0.6116637999657542, "ok": true}
+{"ID": "NPA033957", "fragment_smiles": ["C", "O=CCCCCC(=O)O", "C", "O", "C=C(C)CC"], "runtime_s": 0.28107489994727075, "ok": true}
+{"ID": "NPA007561", "fragment_smiles": ["OC[C@H]1OC[C@@H](O)[C@@H](O)[C@@H]1O", "C", "CCCCCCCCCCCCCCCCO", "CCO", "CN1CCCC1", "O", "C", "O"], "runtime_s": 2.4625955000519753, "ok": true}
+{"ID": "NPA017370", "fragment_smiles": [], "runtime_s": 69.34728410001844, "ok": false}
+{"ID": "NPA008413", "fragment_smiles": ["C", "O=C(O)CCCC(=O)O", "O", "C"], "runtime_s": 0.10117079992778599, "ok": true}
+{"ID": "NPA028277", "fragment_smiles": [], "runtime_s": 0.5098055999260396, "ok": false}
+{"ID": "NPA002098", "fragment_smiles": [], "runtime_s": 5.1651466998737305, "ok": false}
+{"ID": "NPA027636", "fragment_smiles": [], "runtime_s": 5.23245649994351, "ok": false}
+{"ID": "NPA031540", "fragment_smiles": [], "runtime_s": 5.087140700081363, "ok": false}
+{"ID": "NPA027835", "fragment_smiles": ["O=C(O)CCCCCC(=O)O", "O", "O", "CCCCCC"], "runtime_s": 1.1101848999969661, "ok": true}
+{"ID": "NPA032166", "fragment_smiles": ["C=C(C)[C@H]1CCC(C)[C@@H]1C", "O", "C", "C", "CCO", "C"], "runtime_s": 0.23466910002753139, "ok": true}
+{"ID": "NPA018069", "fragment_smiles": [], "runtime_s": 5.093140299897641, "ok": false}
+{"ID": "NPA020312", "fragment_smiles": [], "runtime_s": 5.078052199911326, "ok": false}
+{"ID": "NPA020371", "fragment_smiles": [], "runtime_s": 5.121653400128707, "ok": false}
+{"ID": "NPA033584", "fragment_smiles": ["Br", "O", "C", "C=CC(=C)C", "O=CCO"], "runtime_s": 0.19849699991755188, "ok": true}
+{"ID": "NPA033772", "fragment_smiles": [], "runtime_s": 5.092384800082073, "ok": false}
+{"ID": "NPA011517", "fragment_smiles": ["OC/C=C/c1ccc(O)cc1", "O", "C", "CC(=O)CC(=O)O"], "runtime_s": 0.40728949988260865, "ok": true}
+{"ID": "NPA036086", "fragment_smiles": [], "runtime_s": 1.00732950004749, "ok": false}
+{"ID": "NPA012743", "fragment_smiles": [], "runtime_s": 0.25518740015104413, "ok": false}
+{"ID": "NPA009301", "fragment_smiles": [], "runtime_s": 0.42071480001322925, "ok": false}
+{"ID": "NPA005803", "fragment_smiles": [], "runtime_s": 5.14469620003365, "ok": false}
+{"ID": "NPA009619", "fragment_smiles": ["O=C1C=CC(=O)c2ccccc21", "O", "O", "C", "CCC(C)(C)O", "CC=C(C)C", "CCC(C)(C)O"], "runtime_s": 4.0146623000036925, "ok": true}
+{"ID": "NPA013357", "fragment_smiles": [], "runtime_s": 5.093316100072116, "ok": false}
+{"ID": "NPA023238", "fragment_smiles": ["O=C(O)c1ccc(O)cc1", "O", "CCCCCCCC=O", "C", "C", "O"], "runtime_s": 0.5260608999524266, "ok": true}
+{"ID": "NPA000363", "fragment_smiles": ["CCc1ccc(O)cc1", "C[C@H]1O[C@H]1C=O", "O", "Oc1ccccc1", "CC=O"], "runtime_s": 1.3425545999780297, "ok": true}
+{"ID": "NPA007225", "fragment_smiles": ["CC(C)(O)[C@@H]1CC=C2C3CC[C@H]4Cc5c([nH]c6ccccc56)[C@]4(C)[C@@]3(C)CC[C@@H]2O1", "O", "O", "O"], "runtime_s": 2.1585861002095044, "ok": true}
+{"ID": "NPA022480", "fragment_smiles": ["Oc1ccccc1", "C", "Cl", "C", "CC(=O)O", "CC(=O)O", "CCO", "CC=O"], "runtime_s": 0.7511815000325441, "ok": true}
+{"ID": "NPA028674", "fragment_smiles": ["N", "CCCCCCCC", "O", "CC(C)O"], "runtime_s": 0.1386997001245618, "ok": true}
+{"ID": "NPA027589", "fragment_smiles": [], "runtime_s": 2.6482853998895735, "ok": false}
+{"ID": "NPA030021", "fragment_smiles": ["CCO", "C", "CCCC(=O)O", "CC(=O)O", "CCCCC", "CC(C)O", "CCCCC", "CCC=O"], "runtime_s": 4.853805199963972, "ok": true}
+{"ID": "NPA007494", "fragment_smiles": [], "runtime_s": 0.1481025000102818, "ok": false}
+{"ID": "NPA032889", "fragment_smiles": ["O=C(O)c1ccccc1", "O=C(O)[C@@H]1CCCN1", "CC=O"], "runtime_s": 0.41289929999038577, "ok": true}
+{"ID": "NPA033063", "fragment_smiles": [], "runtime_s": 10.920707500074059, "ok": false}
+{"ID": "NPA030842", "fragment_smiles": [], "runtime_s": 5.079884900012985, "ok": false}
+{"ID": "NPA002228", "fragment_smiles": [], "runtime_s": 1.6023156999144703, "ok": false}
+{"ID": "NPA015093", "fragment_smiles": [], "runtime_s": 5.106938799843192, "ok": false}
+{"ID": "NPA012708", "fragment_smiles": ["OCC(O)CO", "CC=O", "CCO", "C", "C", "CCO"], "runtime_s": 0.2828408000059426, "ok": true}
+{"ID": "NPA027136", "fragment_smiles": ["O", "C", "C", "CCO", "CCCCCC=O", "CCC(C)C"], "runtime_s": 0.2725377001333982, "ok": true}
+{"ID": "NPA012531", "fragment_smiles": ["C[C@@H]1CCCC[C@@H]1C=O", "O", "O", "C", "OCCO"], "runtime_s": 0.1607974001672119, "ok": true}
+{"ID": "NPA012100", "fragment_smiles": ["C", "C", "CC(C)CC=O", "CCCC=O", "CCCCC", "CCCC", "CC=O", "CCC(=O)O", "CCC(C)C"], "runtime_s": 8.784176700050011, "ok": true}
+{"ID": "NPA023527", "fragment_smiles": ["C", "C", "O=CCCCO", "CC(C)C=O", "CCO", "CCC(C)C", "OCCO"], "runtime_s": 0.8783931999932975, "ok": true}
+{"ID": "NPA013785", "fragment_smiles": ["C", "C/C=C(\\C)CCC=C(C)C", "C", "O", "CCC(C)C", "CCCCCCCC", "CCCCC"], "runtime_s": 0.9236234999261796, "ok": true}
+{"ID": "NPA004442", "fragment_smiles": [], "runtime_s": 5.080571200000122, "ok": false}
+{"ID": "NPA032840", "fragment_smiles": [], "runtime_s": 5.172804099973291, "ok": false}
+{"ID": "NPA019248", "fragment_smiles": ["O", "O", "C", "C", "CCCCCC=O", "CC1CCC1", "CCO"], "runtime_s": 0.2470337999984622, "ok": true}
+{"ID": "NPA005233", "fragment_smiles": ["O=C1C=CC(=O)c2ccccc21", "OCCO", "Oc1ccccc1", "C", "O", "C", "C"], "runtime_s": 2.065704699838534, "ok": true}
+{"ID": "NPA001415", "fragment_smiles": ["C=CC(=O)O", "C", "C=CC(C)C", "O", "C[C@@H](O)CO", "CCCC", "CCC(C)C"], "runtime_s": 1.0642614997923374, "ok": true}
+{"ID": "NPA030109", "fragment_smiles": [], "runtime_s": 0.5873939001467079, "ok": false}
+{"ID": "NPA019163", "fragment_smiles": ["CCCCCCCC", "CC(=O)O", "O", "CCCC", "O"], "runtime_s": 0.3225708999671042, "ok": true}
+{"ID": "NPA029601", "fragment_smiles": ["C", "CC(C)CCC[C@@H](C)[C@H]1CC[C@@H](C2=CC[C@@H](C)CC2)C1", "C", "CCC=O", "C", "C", "C", "C"], "runtime_s": 0.9756355001591146, "ok": true}
+{"ID": "NPA015100", "fragment_smiles": [], "runtime_s": 5.079541500192136, "ok": false}
+{"ID": "NPA026042", "fragment_smiles": ["C", "O=C(O)c1ccccc1", "O", "CC(C)O", "CCC(C)(C)O"], "runtime_s": 0.23460969980806112, "ok": true}
+{"ID": "NPA014385", "fragment_smiles": [], "runtime_s": 0.32917260006070137, "ok": false}
+{"ID": "NPA012033", "fragment_smiles": [], "runtime_s": 2.4489798001013696, "ok": false}
+{"ID": "NPA029709", "fragment_smiles": ["NCCCCCN", "CC(=O)O", "CCCC=O", "NC=O", "C", "CCCC=O", "NC=O"], "runtime_s": 0.9949489000719041, "ok": true}
+{"ID": "NPA030442", "fragment_smiles": ["C", "c1ccc2[nH]ccc2c1", "Cl", "c1ccc2c(c1)CCN2", "C", "OCc1ccc[nH]1", "O"], "runtime_s": 66.7446101999376, "ok": true}
+{"ID": "NPA016543", "fragment_smiles": ["C=C(C)[C@H]1CC[C@H](C)CC1", "O", "O", "O", "O", "O", "Oc1ccccc1"], "runtime_s": 0.8058253000490367, "ok": true}
+{"ID": "NPA001679", "fragment_smiles": ["C", "O=C(O)c1ccc(O)cc1", "O", "C", "O", "CC(C)O", "C"], "runtime_s": 0.31827719998545945, "ok": true}
+{"ID": "NPA000404", "fragment_smiles": ["O", "O=CCCCO", "CCO", "CC=O", "N"], "runtime_s": 0.17330830008722842, "ok": true}
+{"ID": "NPA005727", "fragment_smiles": ["CC(=O)CC=O", "O", "CCCC", "C=CC(=C)C", "C=CO", "CC(C)O", "C=CC(=C)C"], "runtime_s": 3.7556620000395924, "ok": true}
+{"ID": "NPA002572", "fragment_smiles": ["O", "Oc1ccccc1", "Oc1ccccc1", "O", "OCCO", "CCCC", "CCO"], "runtime_s": 1.4765455001033843, "ok": true}
+{"ID": "NPA032383", "fragment_smiles": ["O=C(O)c1ccccc1", "O", "CC=C(C)C", "O", "CCCCC", "C", "CCO"], "runtime_s": 1.0674789999611676, "ok": true}
+{"ID": "NPA018661", "fragment_smiles": ["O=Cc1ccc(O)cc1", "O", "CCCCC", "C", "Cl", "O=Cc1ccccc1", "O", "O"], "runtime_s": 0.33248109999112785, "ok": true}
+{"ID": "NPA011092", "fragment_smiles": ["C", "O=C1C=CC(=O)c2ccccc21", "O", "O", "CCC(C)(C)O", "CCC(C)(C)O"], "runtime_s": 4.653741299873218, "ok": true}
+{"ID": "NPA005645", "fragment_smiles": ["O", "CCCCCCCC", "CC(=O)O", "O", "C"], "runtime_s": 0.1914185001514852, "ok": true}
+{"ID": "NPA036146", "fragment_smiles": [], "runtime_s": 5.097839699825272, "ok": false}
+{"ID": "NPA033541", "fragment_smiles": [], "runtime_s": 5.084117299877107, "ok": false}
+{"ID": "NPA003642", "fragment_smiles": [], "runtime_s": 103.93470499990508, "ok": false}
+{"ID": "NPA020819", "fragment_smiles": ["O=C(O)CCCC(=O)O", "O", "O", "CCCCN", "C", "N", "NC=O"], "runtime_s": 0.4632145001087338, "ok": true}
+{"ID": "NPA015023", "fragment_smiles": ["O=Cc1ccc(O)cc1", "C", "C", "O", "C", "C"], "runtime_s": 0.07528410013765097, "ok": true}
+{"ID": "NPA020700", "fragment_smiles": [], "runtime_s": 5.201059499988332, "ok": false}
+{"ID": "NPA001529", "fragment_smiles": [], "runtime_s": 5.156164100160822, "ok": false}
+{"ID": "NPA013541", "fragment_smiles": ["O=C(O)c1ccc(O)cc1", "O", "CCCC(=O)O", "O=C(O)CCCO", "O", "CC(C)O", "CCCC=O"], "runtime_s": 6.3561595000792295, "ok": true}
+{"ID": "NPA014135", "fragment_smiles": ["CCCCCCCC=O", "O", "C", "C[C@H](O)C(=O)O", "C", "C", "O"], "runtime_s": 0.7435046001337469, "ok": true}
+{"ID": "NPA006147", "fragment_smiles": [], "runtime_s": 5.1449429001659155, "ok": false}
+{"ID": "NPA002758", "fragment_smiles": ["O=CCCc1ccc(O)cc1", "O", "C=Cc1ccccc1", "O", "C", "CC(C)O"], "runtime_s": 1.928432600107044, "ok": true}
+{"ID": "NPA018236", "fragment_smiles": [], "runtime_s": 1.4543014001101255, "ok": false}
+{"ID": "NPA017872", "fragment_smiles": [], "runtime_s": 5.1019275998696685, "ok": false}
+{"ID": "NPA036606", "fragment_smiles": ["C", "O=CO", "O", "CCCC1=CCCC1", "O=CCCCO"], "runtime_s": 0.6373538000043482, "ok": true}
+{"ID": "NPA001505", "fragment_smiles": [], "runtime_s": 28.09217970003374, "ok": false}
+{"ID": "NPA029578", "fragment_smiles": ["CC(=O)O", "OC/C=C/c1ccccc1", "C", "C[C@@H](O)CC=O", "C", "C"], "runtime_s": 0.33616770012304187, "ok": true}
+{"ID": "NPA025213", "fragment_smiles": [], "runtime_s": 5.2309493001084775, "ok": false}
+{"ID": "NPA008528", "fragment_smiles": [], "runtime_s": 9.78590609994717, "ok": false}
+{"ID": "NPA015965", "fragment_smiles": [], "runtime_s": 1.630707799922675, "ok": false}
+{"ID": "NPA001455", "fragment_smiles": [], "runtime_s": 5.096657100133598, "ok": false}
+{"ID": "NPA021442", "fragment_smiles": ["NCCCCNCCCN", "O", "O", "O", "OCC(O)CO", "CCCCN", "NCCO", "CCO", "OCC(O)CO"], "runtime_s": 6.960345899919048, "ok": true}
+{"ID": "NPA024577", "fragment_smiles": ["O", "CCCC", "O", "CCO", "C", "C"], "runtime_s": 0.08115390012972057, "ok": true}
+{"ID": "NPA024983", "fragment_smiles": [], "runtime_s": 5.180383499944583, "ok": false}
+{"ID": "NPA012845", "fragment_smiles": [], "runtime_s": 2.7120435000397265, "ok": false}
+{"ID": "NPA010571", "fragment_smiles": [], "runtime_s": 5.2322429998312145, "ok": false}
+{"ID": "NPA019059", "fragment_smiles": [], "runtime_s": 99.37565360008739, "ok": false}
+{"ID": "NPA005439", "fragment_smiles": ["CCCCCCCC=O", "O", "CCC(=O)O", "O"], "runtime_s": 0.31045499979518354, "ok": true}
+{"ID": "NPA021678", "fragment_smiles": ["O", "CCCCC", "CCCCC", "CCC=O", "C=CO"], "runtime_s": 0.5556630999781191, "ok": true}
+{"ID": "NPA004137", "fragment_smiles": [], "runtime_s": 5.217209599912167, "ok": false}
+{"ID": "NPA002162", "fragment_smiles": ["O=CO", "C", "Oc1cccc(O)c1", "O=Cc1ccccc1", "O", "C", "CC(C)CCO", "CC=O"], "runtime_s": 0.8614728001412004, "ok": true}
+{"ID": "NPA000216", "fragment_smiles": ["CC=C(C)C", "O=Cc1ccccc1", "C", "C", "OCCO"], "runtime_s": 0.3147744000889361, "ok": true}
+{"ID": "NPA010918", "fragment_smiles": ["CC(=O)O", "O=CCC1CCCCC1", "C", "CCC(C)C", "O", "O"], "runtime_s": 0.6957630999386311, "ok": true}
+{"ID": "NPA029321", "fragment_smiles": ["C", "C=C(C)[C@H](CC)CCCC", "C", "O", "C=CC(=O)O", "CCCC", "C", "C"], "runtime_s": 0.8031276999972761, "ok": true}
+{"ID": "NPA009480", "fragment_smiles": ["O", "C", "C[C@@H](O)CC=O", "NCCC=O", "CCCC", "C=CC(C)C", "CCCC"], "runtime_s": 2.723412600113079, "ok": true}
+{"ID": "NPA031577", "fragment_smiles": [], "runtime_s": 5.170060199918225, "ok": false}
+{"ID": "NPA004547", "fragment_smiles": [], "runtime_s": 137.59439340000972, "ok": false}
+{"ID": "NPA009806", "fragment_smiles": ["C", "CC(=O)CO", "O", "CCO", "C"], "runtime_s": 0.21608210005797446, "ok": true}
+{"ID": "NPA034425", "fragment_smiles": ["C", "O=Cc1ccc(O)cc1", "O=Cc1ccccc1", "C", "C", "O"], "runtime_s": 0.17637700005434453, "ok": true}
+{"ID": "NPA011576", "fragment_smiles": ["O=C(O)c1ccc(O)cc1", "C", "O", "C", "O", "CCCCC", "CCO", "O"], "runtime_s": 0.4204752999357879, "ok": true}
+{"ID": "NPA003101", "fragment_smiles": [], "runtime_s": 5.202360199997202, "ok": false}
+{"ID": "NPA024968", "fragment_smiles": ["O=C(O)c1ccccc1", "O", "CCCC", "C=CC(=C)C", "C", "C"], "runtime_s": 0.4667261999566108, "ok": true}
+{"ID": "NPA016212", "fragment_smiles": ["CCO", "CCCCCCCC=O", "O", "O", "O"], "runtime_s": 0.2645273001398891, "ok": true}
+{"ID": "NPA029059", "fragment_smiles": ["CCCCCCCC", "CC(C)O", "C", "C", "O", "C=CC(=O)O", "C", "C"], "runtime_s": 0.34601280000060797, "ok": true}
+{"ID": "NPA003096", "fragment_smiles": [], "runtime_s": 5.226323299808428, "ok": false}
+{"ID": "NPA028936", "fragment_smiles": [], "runtime_s": 5.1467572001274675, "ok": false}
+{"ID": "NPA012040", "fragment_smiles": [], "runtime_s": 5.214415000053123, "ok": false}
+{"ID": "NPA035047", "fragment_smiles": ["CCC=O", "OCCCc1ccc(O)cc1", "O", "O", "O", "Oc1ccccc1", "CC=O"], "runtime_s": 2.830101100029424, "ok": true}
+{"ID": "NPA000586", "fragment_smiles": [], "runtime_s": 5.170482699992135, "ok": false}
+{"ID": "NPA025597", "fragment_smiles": [], "runtime_s": 106.1573559998069, "ok": false}
+{"ID": "NPA018672", "fragment_smiles": [], "runtime_s": 5.181645300006494, "ok": false}
+{"ID": "NPA003376", "fragment_smiles": [], "runtime_s": 5.19157260004431, "ok": false}
+{"ID": "NPA010708", "fragment_smiles": ["C", "O", "CCCCCCCC", "C", "O=CO", "CCO"], "runtime_s": 0.2064097998663783, "ok": true}
+{"ID": "NPA026729", "fragment_smiles": [], "runtime_s": 5.1089493001345545, "ok": false}
+{"ID": "NPA017032", "fragment_smiles": [], "runtime_s": 157.2197632000316, "ok": false}
+{"ID": "NPA025599", "fragment_smiles": [], "runtime_s": 0.9897515000775456, "ok": false}
+{"ID": "NPA011699", "fragment_smiles": [], "runtime_s": 4.042978500016034, "ok": false}
+{"ID": "NPA028317", "fragment_smiles": ["CCC[C@H]1CCC1C", "C", "C", "O", "CC1CCC1"], "runtime_s": 0.15037190006114542, "ok": true}
+{"ID": "NPA001043", "fragment_smiles": [], "runtime_s": 1.8770399999339134, "ok": false}
+{"ID": "NPA013364", "fragment_smiles": ["O=Cc1ccccc1", "O", "Cl", "CC(C)O", "C"], "runtime_s": 0.33145800000056624, "ok": true}
+{"ID": "NPA020597", "fragment_smiles": ["CCCCCC", "CCCCCCCC=O", "N[C@H](CO)C(=O)O", "C", "C[C@@H](O)CO"], "runtime_s": 3.825080299982801, "ok": true}
+{"ID": "NPA001566", "fragment_smiles": ["N[C@@H](CC1CC1)C(=O)O"], "runtime_s": 0.07889780006371439, "ok": true}
+{"ID": "NPA001240", "fragment_smiles": [], "runtime_s": 5.5074566998519, "ok": false}
+{"ID": "NPA036076", "fragment_smiles": ["C[C@@H]1CCCC[C@@H]1C=O", "C", "O", "C=C(C)CC", "O", "C"], "runtime_s": 0.25042719999328256, "ok": true}
+{"ID": "NPA000432", "fragment_smiles": [], "runtime_s": 5.174416800029576, "ok": false}
+{"ID": "NPA031293", "fragment_smiles": ["C", "C", "O=C(O)CCCCC(=O)O", "C", "C", "CCCCC"], "runtime_s": 0.5322791999205947, "ok": true}
+{"ID": "NPA036256", "fragment_smiles": [], "runtime_s": 214.36826139991172, "ok": false}
+{"ID": "NPA007192", "fragment_smiles": [], "runtime_s": 1.5050592999905348, "ok": false}
+{"ID": "NPA034618", "fragment_smiles": ["CC(=O)O", "CCCCCCCC=O", "O", "Oc1cccc(O)c1"], "runtime_s": 0.5764888001140207, "ok": true}
+{"ID": "NPA015964", "fragment_smiles": ["CC(C)=CC=O", "C", "O", "C"], "runtime_s": 0.08002350013703108, "ok": true}
+{"ID": "NPA021665", "fragment_smiles": ["CC(C)C[C@H](N)C(=O)O", "C", "O=Cc1ccccc1", "O=CCCCO", "C[C@@H](N)C=O", "N"], "runtime_s": 1.5810597001109272, "ok": true}
+{"ID": "NPA008263", "fragment_smiles": ["CC[C@H](O)C(=O)O", "C", "C[C@H]1CO1", "C=CC(=O)O"], "runtime_s": 0.3807620001025498, "ok": true}
+{"ID": "NPA020587", "fragment_smiles": [], "runtime_s": 5.160892599960789, "ok": false}
+{"ID": "NPA034979", "fragment_smiles": [], "runtime_s": 5.103442700114101, "ok": false}
+{"ID": "NPA022489", "fragment_smiles": [], "runtime_s": 5.132598000112921, "ok": false}
+{"ID": "NPA005755", "fragment_smiles": [], "runtime_s": 8.057604899862781, "ok": false}
+{"ID": "NPA030073", "fragment_smiles": ["C", "Cl", "C", "Cl", "Oc1cc(O)cc(O)c1", "C", "CCCC=O", "C=CO", "CC=O"], "runtime_s": 1.0956451001111418, "ok": true}
+{"ID": "NPA019962", "fragment_smiles": ["CC(C)=CC=O", "O", "CCC=O", "C=CO", "CCC(C)C"], "runtime_s": 0.6690933001227677, "ok": true}
+{"ID": "NPA000254", "fragment_smiles": ["C", "c1ccc2[nH]ccc2c1", "C"], "runtime_s": 0.07268330012448132, "ok": true}
+{"ID": "NPA006830", "fragment_smiles": [], "runtime_s": 5.86110799992457, "ok": false}
+{"ID": "NPA027172", "fragment_smiles": [], "runtime_s": 5.157920100027695, "ok": false}
+{"ID": "NPA001522", "fragment_smiles": [], "runtime_s": 2.976519300136715, "ok": false}
+{"ID": "NPA035266", "fragment_smiles": ["CC1=C(CC=O)CCC1", "O", "O", "CC=C(C)C"], "runtime_s": 0.23550850013270974, "ok": true}
+{"ID": "NPA012746", "fragment_smiles": ["C=CC(C)C", "c1ccc2c(c1)N[C@H]1NCCC21", "O=Cc1ccccc1", "C[C@@H](N)C=O", "N", "C"], "runtime_s": 43.60934550012462, "ok": true}
+{"ID": "NPA000199", "fragment_smiles": [], "runtime_s": 0.2451094000134617, "ok": false}
+{"ID": "NPA005951", "fragment_smiles": [], "runtime_s": 5.541149999946356, "ok": false}
+{"ID": "NPA024112", "fragment_smiles": [], "runtime_s": 5.084742800099775, "ok": false}
+{"ID": "NPA008475", "fragment_smiles": [], "runtime_s": 5.145682299975306, "ok": false}
+{"ID": "NPA011722", "fragment_smiles": [], "runtime_s": 163.4643098001834, "ok": false}
+{"ID": "NPA017592", "fragment_smiles": ["NCCCN", "NCCCN", "CCCC", "NCCCN", "C", "C", "C"], "runtime_s": 0.12165029998868704, "ok": true}
+{"ID": "NPA003448", "fragment_smiles": [], "runtime_s": 5.093127700034529, "ok": false}
+{"ID": "NPA014812", "fragment_smiles": [], "runtime_s": 9.970417199889198, "ok": false}
+{"ID": "NPA001045", "fragment_smiles": ["CC1[C@H](C)CCC[C@]1(C)C1=C[C@]2(C)CCC[C@@]2(C)CC1", "O", "C", "C", "C=CC(C)C", "CC(C)O"], "runtime_s": 0.7814543000422418, "ok": true}
+{"ID": "NPA021240", "fragment_smiles": [], "runtime_s": 5.4237848001066595, "ok": false}
+{"ID": "NPA009293", "fragment_smiles": [], "runtime_s": 31.660850799875334, "ok": false}
+{"ID": "NPA021752", "fragment_smiles": [], "runtime_s": 0.13958690012805164, "ok": false}
+{"ID": "NPA023833", "fragment_smiles": [], "runtime_s": 5.104967199964449, "ok": false}
+{"ID": "NPA031096", "fragment_smiles": [], "runtime_s": 27.622436699923128, "ok": false}
+{"ID": "NPA015924", "fragment_smiles": ["CC[C@@H]1CCC[C@@H]1C", "O", "CCC(=O)O", "C", "C", "C"], "runtime_s": 0.22410419979132712, "ok": true}
+{"ID": "NPA025373", "fragment_smiles": ["CC(=O)O", "C=C1C[C@@H]2CC1CCC2C", "O", "O", "C[C@@H]1CCCC[C@@H]1C", "C", "O", "C"], "runtime_s": 0.7359192001167685, "ok": true}
+{"ID": "NPA015923", "fragment_smiles": [], "runtime_s": 0.15810310002416372, "ok": false}
+{"ID": "NPA031233", "fragment_smiles": ["CCC(C)(C)O", "CCCCC", "CCC(C)C"], "runtime_s": 0.15665080002509058, "ok": true}
+{"ID": "NPA025425", "fragment_smiles": [], "runtime_s": 5.167885199887678, "ok": false}
+{"ID": "NPA033263", "fragment_smiles": [], "runtime_s": 5.099582299822941, "ok": false}
+{"ID": "NPA017541", "fragment_smiles": [], "runtime_s": 5.11156710004434, "ok": false}
+{"ID": "NPA016376", "fragment_smiles": ["CCCCCC", "O", "C", "CC(C)O", "CCC(C)C"], "runtime_s": 0.13320529996417463, "ok": true}
+{"ID": "NPA021584", "fragment_smiles": [], "runtime_s": 0.20011289999820292, "ok": false}
+{"ID": "NPA020145", "fragment_smiles": ["O=CCCc1ccccc1", "N", "C", "OCC(O)CO", "C", "OCCO"], "runtime_s": 0.5770225999876857, "ok": true}
+{"ID": "NPA005926", "fragment_smiles": [], "runtime_s": 5.0732370999176055, "ok": false}
+{"ID": "NPA020007", "fragment_smiles": [], "runtime_s": 0.12904249993152916, "ok": false}
+{"ID": "NPA015350", "fragment_smiles": ["C", "C", "CCCCCCCC", "C", "O=CCCCO", "CC=C(C)C"], "runtime_s": 0.6411246000789106, "ok": true}
+{"ID": "NPA027023", "fragment_smiles": ["CCCCCCCC=O", "C", "C", "C=CC(C)C", "CC(C)CC=O"], "runtime_s": 0.6097401999868453, "ok": true}
+{"ID": "NPA031445", "fragment_smiles": ["C", "O=C1CCCCC1", "C", "C", "O"], "runtime_s": 0.16433109994977713, "ok": true}
+{"ID": "NPA012298", "fragment_smiles": ["C", "C", "C[C@@H]1CCCCC1C=O", "O", "C", "C[C@H]1CCOC1", "CCCC"], "runtime_s": 0.6798690999858081, "ok": true}
+{"ID": "NPA018571", "fragment_smiles": ["O=CCCCCC(=O)O", "CCCCCCCC", "C", "CCCC", "C=C(C)CC", "CCCC", "CCCCC"], "runtime_s": 6.929817800177261, "ok": true}
+{"ID": "NPA006425", "fragment_smiles": [], "runtime_s": 1.7538257001433522, "ok": false}
+{"ID": "NPA015284", "fragment_smiles": [], "runtime_s": 5.086321299895644, "ok": false}
+{"ID": "NPA028846", "fragment_smiles": [], "runtime_s": 23.312609700020403, "ok": false}
+{"ID": "NPA034334", "fragment_smiles": [], "runtime_s": 159.07084589987062, "ok": false}
+{"ID": "NPA001102", "fragment_smiles": ["OCCc1ccc(O)cc1", "O", "C=CC(C)C", "CCC(C)C"], "runtime_s": 0.403002800187096, "ok": true}
+{"ID": "NPA020398", "fragment_smiles": [], "runtime_s": 8.56091420003213, "ok": false}
+{"ID": "NPA011452", "fragment_smiles": [], "runtime_s": 5.292257699882612, "ok": false}
+{"ID": "NPA010579", "fragment_smiles": ["CC(=O)CO", "CCO", "CC(=O)O", "C=C(C)CC", "N", "CC=O"], "runtime_s": 1.1735292999073863, "ok": true}
+{"ID": "NPA032037", "fragment_smiles": [], "runtime_s": 12.641733500175178, "ok": false}
+{"ID": "NPA016966", "fragment_smiles": ["O=Cc1ccccc1", "C", "CC(C)CC=O", "O", "O", "O=Cc1ccccc1"], "runtime_s": 1.6918847002089024, "ok": true}
+{"ID": "NPA021372", "fragment_smiles": [], "runtime_s": 5.085441399831325, "ok": false}
+{"ID": "NPA001853", "fragment_smiles": [], "runtime_s": 6.9798164998646826, "ok": false}
+{"ID": "NPA025975", "fragment_smiles": [], "runtime_s": 0.11080000014044344, "ok": false}
+{"ID": "NPA009094", "fragment_smiles": [], "runtime_s": 2.164572599809617, "ok": false}
+{"ID": "NPA009440", "fragment_smiles": ["O", "CCCCCCCC", "C", "C", "CCCCC", "O", "NC=O"], "runtime_s": 0.2331020999699831, "ok": true}
+{"ID": "NPA029907", "fragment_smiles": ["OC[C@H]1OC[C@@H](O)[C@@H](O)[C@@H]1O", "C", "C=CC(=C)C", "CCC(C)C", "CCC=O", "CCO", "C", "C=CC(=C)C", "CCCCCC"], "runtime_s": 2.043050799984485, "ok": true}
+{"ID": "NPA001558", "fragment_smiles": ["CCC(C)C", "C", "O=C(O)c1ccccc1", "O", "O", "CC=O", "CCO", "C"], "runtime_s": 1.1885701001156121, "ok": true}
+{"ID": "NPA019486", "fragment_smiles": [], "runtime_s": 20.88041829993017, "ok": false}
+{"ID": "NPA007533", "fragment_smiles": [], "runtime_s": 5.19557540002279, "ok": false}
+{"ID": "NPA028900", "fragment_smiles": [], "runtime_s": 5.185679299989715, "ok": false}
+{"ID": "NPA023508", "fragment_smiles": [], "runtime_s": 0.37024300009943545, "ok": false}
+{"ID": "NPA001968", "fragment_smiles": ["CCCCCCCC", "O", "O", "C", "C", "O", "C"], "runtime_s": 0.12210509995929897, "ok": true}
+{"ID": "NPA022244", "fragment_smiles": [], "runtime_s": 8.593473099870607, "ok": false}
+{"ID": "NPA024462", "fragment_smiles": [], "runtime_s": 6.9940915000624955, "ok": false}
+{"ID": "NPA016205", "fragment_smiles": [], "runtime_s": 2.5896886000409722, "ok": false}
+{"ID": "NPA014582", "fragment_smiles": [], "runtime_s": 6.788933499949053, "ok": false}
+{"ID": "NPA028192", "fragment_smiles": ["C", "C", "CCO", "CC(C)CC=O", "C", "CC(C)CCO"], "runtime_s": 0.2880033999681473, "ok": true}
+{"ID": "NPA016769", "fragment_smiles": ["O", "CC(C)=CC=O", "CCCC", "O", "C", "CC(C)O"], "runtime_s": 0.15555129991844296, "ok": true}
+{"ID": "NPA025336", "fragment_smiles": ["CC(=O)O", "CC1CC[C@]23C[C@H]1C[C@@H]2CC[C@H]1C(C)(C)CCC[C@@]13C", "O", "O", "O", "O"], "runtime_s": 0.8168524999637157, "ok": true}
+{"ID": "NPA011114", "fragment_smiles": [], "runtime_s": 5.092582999961451, "ok": false}
+{"ID": "NPA027543", "fragment_smiles": [], "runtime_s": 5.188436900032684, "ok": false}
+{"ID": "NPA005195", "fragment_smiles": [], "runtime_s": 0.17984510003589094, "ok": false}
+{"ID": "NPA008556", "fragment_smiles": ["C", "CCCCCC=O", "O", "C", "CCO", "C=CO", "CCC=O", "CCC(C)C"], "runtime_s": 5.665945899905637, "ok": true}
+{"ID": "NPA010598", "fragment_smiles": [], "runtime_s": 5.106485799886286, "ok": false}
+{"ID": "NPA025933", "fragment_smiles": ["Oc1ccccc1", "CC=C(C)C", "O", "CC=C(C)C", "CCC(C)(C)O"], "runtime_s": 0.8403941998258233, "ok": true}
+{"ID": "NPA010588", "fragment_smiles": ["O=Cc1ccc[nH]1", "C", "CCC(=O)O", "C", "O"], "runtime_s": 0.22613209998235106, "ok": true}
+{"ID": "NPA008030", "fragment_smiles": [], "runtime_s": 0.9848587999586016, "ok": false}
+{"ID": "NPA036152", "fragment_smiles": ["O", "CCCCCCCC", "CC1CC(=O)C1", "C", "O", "C", "CCCCC"], "runtime_s": 1.210790199926123, "ok": true}
+{"ID": "NPA034258", "fragment_smiles": ["O=C(O)c1ccccc1", "O", "CCO", "CCO", "CC=O"], "runtime_s": 0.5960466000251472, "ok": true}
+{"ID": "NPA030272", "fragment_smiles": ["O=C(O)c1ccccc1", "O", "CC(C)CC=O", "O", "C", "C", "C"], "runtime_s": 0.5535376998595893, "ok": true}
+{"ID": "NPA011052", "fragment_smiles": ["Br", "O", "CC(C)O", "O=Cc1ccc(O)cc1"], "runtime_s": 0.24384540016762912, "ok": true}
+{"ID": "NPA022554", "fragment_smiles": [], "runtime_s": 5.191632900154218, "ok": false}
+{"ID": "NPA005887", "fragment_smiles": [], "runtime_s": 5.123468199977651, "ok": false}
+{"ID": "NPA024054", "fragment_smiles": [], "runtime_s": 5.159829099895433, "ok": false}
+{"ID": "NPA006850", "fragment_smiles": [], "runtime_s": 3.1282300997991115, "ok": false}
+{"ID": "NPA035106", "fragment_smiles": ["C", "C", "CCCCCCCC", "C", "CC(C)CCO", "CCO", "CCO"], "runtime_s": 0.7157719999086112, "ok": true}
+{"ID": "NPA022959", "fragment_smiles": ["CCCCN", "CC=O", "CCC(C)C", "N", "NC=O", "C", "C"], "runtime_s": 0.4983268999494612, "ok": true}
+{"ID": "NPA027479", "fragment_smiles": [], "runtime_s": 7.353602200048044, "ok": false}
+{"ID": "NPA031589", "fragment_smiles": [], "runtime_s": 0.5045265001244843, "ok": false}
+{"ID": "NPA022031", "fragment_smiles": ["C/C=C(\\C)CCC=C(C)C", "O", "O", "O", "C", "Cc1ccc(O)cc1", "O=CO"], "runtime_s": 1.0559570998884737, "ok": true}
+{"ID": "NPA016871", "fragment_smiles": ["O=C1C[C@H](O)CO1", "CCO", "CC=O", "C", "C", "C"], "runtime_s": 0.2187685000244528, "ok": true}
+{"ID": "NPA018190", "fragment_smiles": ["C", "O=Cc1ccc(O)cc1", "O", "C", "C", "O"], "runtime_s": 0.08110219985246658, "ok": true}
+{"ID": "NPA014667", "fragment_smiles": ["O=C(O)c1ccc(O)cc1", "Cl", "O", "CCCCCC=O", "O=C(O)c1ccccc1", "O", "C", "CCCCCC=O", "C"], "runtime_s": 6.901458699954674, "ok": true}
+{"ID": "NPA018852", "fragment_smiles": [], "runtime_s": 9.668016799958423, "ok": false}
+{"ID": "NPA018793", "fragment_smiles": ["O=C(O)c1ccccc1", "C", "CC=O", "C", "O"], "runtime_s": 0.1647946999873966, "ok": true}
+{"ID": "NPA036037", "fragment_smiles": [], "runtime_s": 0.4282426000572741, "ok": false}
+{"ID": "NPA018222", "fragment_smiles": ["O=CCCc1ccc(O)cc1", "C", "O", "CCCCC", "CCO", "C", "CCCC", "O=C(O)CCO"], "runtime_s": 2.69585970020853, "ok": true}
+{"ID": "NPA030525", "fragment_smiles": ["N[C@H](C=O)Cc1c[nH]c2ccccc12", "O=C[C@@H]1CCCN1", "C", "O", "C"], "runtime_s": 0.7305737999267876, "ok": true}
+{"ID": "NPA024840", "fragment_smiles": ["CC(C)CC=O", "CCCCN", "C", "N", "CC(C)CC=O", "N", "CC(C)CC=O", "NC=O"], "runtime_s": 2.869625300168991, "ok": true}
+{"ID": "NPA019227", "fragment_smiles": [], "runtime_s": 0.19551990018226206, "ok": false}
+{"ID": "NPA022041", "fragment_smiles": ["O=CCCC(=O)O", "C", "CCO", "CCCCC", "C", "C", "C"], "runtime_s": 0.39307940006256104, "ok": true}
+{"ID": "NPA011692", "fragment_smiles": ["C", "CCC(C)C", "CC[C@H]1CCCC1C", "C", "CCCC", "CCC(C)C", "CC(C)=O"], "runtime_s": 0.8787433998659253, "ok": true}
+{"ID": "NPA022958", "fragment_smiles": ["CC=O", "CCCCN", "CCC(C)C", "N", "C", "NC=O", "C"], "runtime_s": 0.4060631000902504, "ok": true}
+{"ID": "NPA025492", "fragment_smiles": [], "runtime_s": 0.44357800018042326, "ok": false}
+{"ID": "NPA031524", "fragment_smiles": [], "runtime_s": 5.156673300080001, "ok": false}
+{"ID": "NPA001891", "fragment_smiles": [], "runtime_s": 5.206263599917293, "ok": false}
+{"ID": "NPA022357", "fragment_smiles": ["CC[C@H](C)CC(=O)O", "C=C(C)CC", "CCC=O"], "runtime_s": 0.47333230008371174, "ok": true}
+{"ID": "NPA025768", "fragment_smiles": ["CC=C(C)C", "O=CCCCO", "CC(C)O", "C", "C[C@@H](O)CO"], "runtime_s": 0.7729760999791324, "ok": true}
+{"ID": "NPA018497", "fragment_smiles": ["CCCCCCCC", "O", "O", "CCCC", "Cl", "C"], "runtime_s": 0.23992859991267323, "ok": true}
+{"ID": "NPA018485", "fragment_smiles": ["NCC(=O)O", "NC=O", "C=CO"], "runtime_s": 0.10604199999943376, "ok": true}
+{"ID": "NPA028096", "fragment_smiles": ["C", "CCCCCCCC=O", "C", "CC(C)O", "O", "Oc1ccccc1", "O", "C", "C"], "runtime_s": 0.7560099000111222, "ok": true}
+{"ID": "NPA032041", "fragment_smiles": [], "runtime_s": 5.256502700038254, "ok": false}
+{"ID": "NPA017841", "fragment_smiles": ["O", "C", "CC1CCCC1", "OCC(O)CO", "CCO", "CCC(C)C", "CCCCCCCC"], "runtime_s": 1.3770607002079487, "ok": true}
+{"ID": "NPA036530", "fragment_smiles": [], "runtime_s": 5.2020634999498725, "ok": false}
+{"ID": "NPA021715", "fragment_smiles": [], "runtime_s": 5.114573699887842, "ok": false}
+{"ID": "NPA012416", "fragment_smiles": ["CCO", "CCCCCCCCCCCCCCCC(=O)O", "CCC(=O)O"], "runtime_s": 0.9525190000422299, "ok": true}
+{"ID": "NPA014172", "fragment_smiles": ["CCCCCC=O", "C", "CN1CCCC1", "CC=O", "N"], "runtime_s": 0.4428509999997914, "ok": true}
+{"ID": "NPA031210", "fragment_smiles": ["C[C@H]1OC1(C)C", "O=C(O)c1ccc(O)cc1"], "runtime_s": 0.12581559992395341, "ok": true}
+{"ID": "NPA016276", "fragment_smiles": [], "runtime_s": 5.156578500056639, "ok": false}
+{"ID": "NPA024583", "fragment_smiles": [], "runtime_s": 0.14403919992037117, "ok": false}
+{"ID": "NPA012771", "fragment_smiles": ["OC[C@H]1OC[C@@H](O)[C@@H](O)[C@@H]1O", "C/C=C(\\C)CCC=C(C)C", "CC(=O)O", "O", "CCC(C)(C)O", "CC=C(C)C", "CCC(C)(C)O", "CCC(C)(C)O"], "runtime_s": 2.2360286000184715, "ok": true}
+{"ID": "NPA030533", "fragment_smiles": ["CCCCCCCC", "CC(=O)O", "C", "C", "CC(=O)CO", "O"], "runtime_s": 1.1907458000350744, "ok": true}
+{"ID": "NPA025571", "fragment_smiles": [], "runtime_s": 5.094056100118905, "ok": false}
+{"ID": "NPA021129", "fragment_smiles": [], "runtime_s": 5.106157399946824, "ok": false}
+{"ID": "NPA034526", "fragment_smiles": ["CCC(=O)O", "OCC(O)CO", "C=CO", "CC1CC[C@H]1C"], "runtime_s": 0.46132000000216067, "ok": true}
+{"ID": "NPA018017", "fragment_smiles": [], "runtime_s": 0.3503914999309927, "ok": false}
+{"ID": "NPA003891", "fragment_smiles": [], "runtime_s": 5.0949329999275506, "ok": false}
+{"ID": "NPA000559", "fragment_smiles": [], "runtime_s": 0.7265192999038845, "ok": false}
+{"ID": "NPA017058", "fragment_smiles": [], "runtime_s": 5.096793199889362, "ok": false}
+{"ID": "NPA000526", "fragment_smiles": ["NCCc1c[nH]c2ccccc12", "CC(C)CC=O", "C", "C", "CCC(C)C", "CCC(C)C", "C", "O", "N"], "runtime_s": 5.749336000066251, "ok": true}
+{"ID": "NPA013926", "fragment_smiles": ["CC(=O)O", "C=C(C)CC", "O", "OCCO", "CCO", "CCC(C)C", "C"], "runtime_s": 0.5239117001183331, "ok": true}
+{"ID": "NPA014454", "fragment_smiles": ["OC[C@H]1OC[C@H](O)[C@@H](O)[C@H]1O", "OC[C@H]1OC[C@H](O)[C@@H](O)[C@H]1O", "O=C(O)c1ccc(O)cc1", "O", "CCCCCC", "Oc1ccccc1", "CCCCCC", "C", "C"], "runtime_s": 0.960034899879247, "ok": true}
+{"ID": "NPA000710", "fragment_smiles": ["C1CCNCC1", "C", "NCCCC=O", "CC(=O)CC=O", "N"], "runtime_s": 0.5721825000364333, "ok": true}
+{"ID": "NPA007415", "fragment_smiles": [], "runtime_s": 0.18515569996088743, "ok": false}
+{"ID": "NPA030792", "fragment_smiles": [], "runtime_s": 1.1276256998535246, "ok": false}
+{"ID": "NPA027091", "fragment_smiles": ["C", "C", "C", "CCO", "CCCCCC=O", "CC(=O)O", "CC(C)O"], "runtime_s": 0.42201739992015064, "ok": true}
+{"ID": "NPA005868", "fragment_smiles": ["C", "OCCCc1ccc(O)cc1", "O", "C", "O", "CCO", "CC(C)O"], "runtime_s": 0.4875068999826908, "ok": true}
+{"ID": "NPA027328", "fragment_smiles": [], "runtime_s": 5.089106000028551, "ok": false}
+{"ID": "NPA032711", "fragment_smiles": [], "runtime_s": 48.51047440012917, "ok": false}
+{"ID": "NPA030646", "fragment_smiles": ["C", "C", "CCc1ccc(O)cc1", "O", "O=Cc1ccccc1", "O", "C", "O"], "runtime_s": 0.14849569997750223, "ok": true}
+{"ID": "NPA025057", "fragment_smiles": [], "runtime_s": 5.096221799962223, "ok": false}
+{"ID": "NPA029750", "fragment_smiles": ["C", "OCCCc1ccc(O)cc1", "O", "O", "O", "CCCCC"], "runtime_s": 0.2717524999752641, "ok": true}
+{"ID": "NPA014830", "fragment_smiles": ["O=C(O)Cc1ccc(O)cc1", "CCc1ccc(O)cc1"], "runtime_s": 0.14149499987252057, "ok": true}
+{"ID": "NPA010424", "fragment_smiles": ["CC=C(C)C", "N[C@H](C=O)Cc1ccc(O)cc1", "C", "N[C@H](C=O)Cc1ccccc1"], "runtime_s": 0.5307883999776095, "ok": true}
+{"ID": "NPA031382", "fragment_smiles": [], "runtime_s": 1.929656800115481, "ok": false}
+{"ID": "NPA035584", "fragment_smiles": ["C", "CCCCC/C=C/C=O", "O", "O", "CCCCCC", "O", "CCO", "OCCO"], "runtime_s": 1.7798975000623614, "ok": true}
+{"ID": "NPA015994", "fragment_smiles": [], "runtime_s": 5.079124399926513, "ok": false}
+{"ID": "NPA017876", "fragment_smiles": [], "runtime_s": 35.763908599969, "ok": false}
+{"ID": "NPA027050", "fragment_smiles": ["C", "O=C(O)c1ccc(O)cc1", "O", "CC(=O)O", "C", "CC(=O)O", "C", "C"], "runtime_s": 0.30366960004903376, "ok": true}
+{"ID": "NPA014845", "fragment_smiles": ["NCC(=O)O", "C", "CC=C(C)C"], "runtime_s": 0.11629250016994774, "ok": true}
+{"ID": "NPA014427", "fragment_smiles": ["C", "O=C(O)CCc1ccccc1", "CC(C)CCO", "C[C@@H](O)CO", "O=CO", "CCO", "CC=O"], "runtime_s": 1.431650800164789, "ok": true}
+{"ID": "NPA019914", "fragment_smiles": [], "runtime_s": 5.109673400176689, "ok": false}
+{"ID": "NPA015700", "fragment_smiles": [], "runtime_s": 5.134983800118789, "ok": false}
+{"ID": "NPA016996", "fragment_smiles": [], "runtime_s": 1.2692615000996739, "ok": false}
+{"ID": "NPA028354", "fragment_smiles": ["C1CCNC1", "CCC(C)C", "N", "C", "O", "C"], "runtime_s": 0.16376059991307557, "ok": true}
+{"ID": "NPA005309", "fragment_smiles": ["C", "C", "CC(C)=CC=O", "Cl", "O", "CC(C)O", "C[C@H]1OC1(C)C"], "runtime_s": 0.8611012999899685, "ok": true}
+{"ID": "NPA004937", "fragment_smiles": [], "runtime_s": 5.088227099971846, "ok": false}
+{"ID": "NPA033831", "fragment_smiles": ["C[C@@H]1O[C@@H]1C(=O)O", "CCCCCC", "O", "C", "C=CC(=O)O"], "runtime_s": 0.8309770000632852, "ok": true}
+{"ID": "NPA006251", "fragment_smiles": [], "runtime_s": 70.1444415000733, "ok": false}
+{"ID": "NPA002888", "fragment_smiles": ["C", "O=C(O)c1cccc2nc3ccccc3nc12", "CCO", "c1ccc2nc3ccccc3nc2c1"], "runtime_s": 14.416306199971586, "ok": true}
+{"ID": "NPA034412", "fragment_smiles": ["C", "O=C1CCCCC1", "C", "O", "C", "O"], "runtime_s": 0.1300168999005109, "ok": true}
+{"ID": "NPA011220", "fragment_smiles": [], "runtime_s": 134.76056199986488, "ok": false}
+{"ID": "NPA036196", "fragment_smiles": ["C", "CCCCCCCC=O", "O", "C", "O", "N"], "runtime_s": 0.15436109993606806, "ok": true}
+{"ID": "NPA026813", "fragment_smiles": ["Cl", "Oc1cccc(O)c1", "C", "CC=C(C)C", "CCC(C)C", "O=CCO", "CCC=O", "CCCC"], "runtime_s": 3.2185370000079274, "ok": true}
+{"ID": "NPA003789", "fragment_smiles": ["O=CCC1CCCCC1", "C", "C", "C", "CCO", "CCCC(=O)O", "C"], "runtime_s": 0.34248170000500977, "ok": true}
+{"ID": "NPA018111", "fragment_smiles": ["C=CC(C)C", "C=Cc1c[nH]c2ccccc12", "O", "CN1CCCC1", "O", "NC=O"], "runtime_s": 3.0779762000311166, "ok": true}
+{"ID": "NPA021635", "fragment_smiles": [], "runtime_s": 170.7340538999997, "ok": false}
+{"ID": "NPA017848", "fragment_smiles": [], "runtime_s": 5.141870100051165, "ok": false}
+{"ID": "NPA003760", "fragment_smiles": [], "runtime_s": 5.157391499960795, "ok": false}
+{"ID": "NPA034859", "fragment_smiles": ["O=P(O)(O)OCC(O)CO", "CCCCCCCC=O", "CCCCCC", "N", "C", "C", "C", "C"], "runtime_s": 6.44848859985359, "ok": true}
+{"ID": "NPA023572", "fragment_smiles": ["O", "CCCCCC", "O", "CC(=O)CO", "CCC(=O)O", "CCCCCC"], "runtime_s": 3.206270399969071, "ok": true}
+{"ID": "NPA011792", "fragment_smiles": ["C", "CC(C)CCO", "C", "C", "CC=C(C)C", "CC=O", "C[C@@H](O)CO", "C"], "runtime_s": 0.8023262000642717, "ok": true}
+{"ID": "NPA001348", "fragment_smiles": ["CC=C(C)C", "O=C(O)c1cccc2c1Nc1ccccc1N2", "CC=C(C)C", "OCC(O)CO", "C", "CCO"], "runtime_s": 3.1778037000913173, "ok": true}
+{"ID": "NPA017190", "fragment_smiles": [], "runtime_s": 5.155248400056735, "ok": false}
+{"ID": "NPA008311", "fragment_smiles": ["C", "O=C(O)c1ccccc1", "O", "C", "O", "O=Cc1ccccc1", "O"], "runtime_s": 0.28975960006937385, "ok": true}
+{"ID": "NPA000367", "fragment_smiles": [], "runtime_s": 7.99906269996427, "ok": false}
+{"ID": "NPA009341", "fragment_smiles": [], "runtime_s": 0.5284333000890911, "ok": false}
+{"ID": "NPA036137", "fragment_smiles": ["O", "O", "CCc1c[nH]c2ccccc12", "C", "C", "CC=C(C)C", "CCCCC", "CCC(C)C"], "runtime_s": 0.9948221000377089, "ok": true}
+{"ID": "NPA030962", "fragment_smiles": [], "runtime_s": 0.15110879996791482, "ok": false}
+{"ID": "NPA030507", "fragment_smiles": [], "runtime_s": 2.877262800000608, "ok": false}
+{"ID": "NPA030162", "fragment_smiles": ["C", "C1=C2CCCCC[C@H]2CC1", "O", "C", "C", "CCO"], "runtime_s": 0.2312051998451352, "ok": true}
+{"ID": "NPA024987", "fragment_smiles": ["C", "OC[C@H]1OC[C@H](O)[C@@H](O)[C@@H]1O", "C", "C", "C[C@@H](O)CO", "C=CC(C)C", "CCC(C)C", "C", "OCCO", "CCCC"], "runtime_s": 1.1984002999961376, "ok": true}
+{"ID": "NPA018181", "fragment_smiles": [], "runtime_s": 5.105447999900207, "ok": false}
+{"ID": "NPA025468", "fragment_smiles": ["CCc1c[nH]c2ccccc12", "O", "O", "C", "CCC(C)(C)O", "C", "CCC=O", "CCCCC", "CCO"], "runtime_s": 4.4703709001187235, "ok": true}
+{"ID": "NPA023600", "fragment_smiles": ["CCC(C)C", "CCCCCCCC=O", "C", "CCO", "C", "O", "C", "CCO", "C"], "runtime_s": 0.8355342999566346, "ok": true}
+{"ID": "NPA020142", "fragment_smiles": [], "runtime_s": 78.6571893999353, "ok": false}
+{"ID": "NPA002927", "fragment_smiles": ["C", "C", "C=C(C)[C@H]1CC[C@H](C)[C@@H]1C", "CCCCCCCC", "CCCCC", "CCCCC"], "runtime_s": 0.1967045001219958, "ok": true}
+{"ID": "NPA021333", "fragment_smiles": [], "runtime_s": 2.628426699899137, "ok": false}
+{"ID": "NPA023428", "fragment_smiles": ["O", "O", "Oc1ccc2c(c1)OCCC2", "CCO", "CC=O"], "runtime_s": 0.5184957000892609, "ok": true}
+{"ID": "NPA030873", "fragment_smiles": ["C", "CCCCCCCC", "CC(C)O", "C", "Cl", "O", "CCC(C)(C)O", "CCO"], "runtime_s": 1.1245905000250787, "ok": true}
+{"ID": "NPA011540", "fragment_smiles": ["C", "CC(C)CCO", "CCCCCC", "OCC(O)CO", "C", "Br", "CC(C)CCO", "CCCC"], "runtime_s": 3.689081700053066, "ok": true}
+{"ID": "NPA000942", "fragment_smiles": ["OC[C@H]1OC[C@H](O)[C@@H](O)[C@@H]1O", "C", "CCCC(=O)O", "CC(C)CCO", "C=C(C)CC", "CCCCC"], "runtime_s": 0.8625717000104487, "ok": true}
+{"ID": "NPA032436", "fragment_smiles": [], "runtime_s": 218.07332129986025, "ok": false}
+{"ID": "NPA024309", "fragment_smiles": ["CC[C@H](C)CC(=O)O", "CC[C@H](C)C=N", "C", "C", "O", "NC=O"], "runtime_s": 0.4264682999346405, "ok": true}
+{"ID": "NPA036412", "fragment_smiles": [], "runtime_s": 5.1443209000863135, "ok": false}
+{"ID": "NPA006880", "fragment_smiles": [], "runtime_s": 9.620122499996796, "ok": false}
+{"ID": "NPA015947", "fragment_smiles": ["C=Cc1ccc(O)cc1", "CCC(=O)O", "CCC(C)C", "CCCCCCCC", "CC=O", "O", "C"], "runtime_s": 3.837016500066966, "ok": true}
+{"ID": "NPA021308", "fragment_smiles": [], "runtime_s": 5.305376099888235, "ok": false}
+{"ID": "NPA018664", "fragment_smiles": [], "runtime_s": 5.098508600145578, "ok": false}
+{"ID": "NPA003832", "fragment_smiles": ["N", "NCCC(=O)O", "O", "NC=O"], "runtime_s": 0.12606440018862486, "ok": true}
+{"ID": "NPA007643", "fragment_smiles": ["CCCCCCCC=O", "O", "O", "CCCCC", "CCO", "C", "C", "C"], "runtime_s": 0.8610979998484254, "ok": true}
+{"ID": "NPA035647", "fragment_smiles": ["O", "CCC(C)(C)O", "CCCC", "CCC(C)(C)O", "C", "CCC(C)C"], "runtime_s": 1.0246341000311077, "ok": true}
+{"ID": "NPA013898", "fragment_smiles": ["C", "CC(C)CC=O", "O=CCCCO", "C=C(C)CC"], "runtime_s": 0.3562817999627441, "ok": true}
+{"ID": "NPA018597", "fragment_smiles": [], "runtime_s": 168.06911729997955, "ok": false}
+{"ID": "NPA012936", "fragment_smiles": ["C/C=C(\\C)CC/C=C(\\C)CC/C=C(\\C)CC/C=C(\\C)CC/C=C(\\C)CC/C=C(\\C)CC/C=C(\\C)CC/C=C(\\C)CCC=C(C)C", "CC=C(C)C", "Oc1ccccc1", "C", "O"], "runtime_s": 0.4153660999145359, "ok": true}
+{"ID": "NPA004703", "fragment_smiles": ["O=Cc1ccccc1", "O", "C", "CCCC(=O)O", "CCO"], "runtime_s": 0.355980500113219, "ok": true}
+{"ID": "NPA004460", "fragment_smiles": [], "runtime_s": 5.10835890006274, "ok": false}
+{"ID": "NPA008820", "fragment_smiles": [], "runtime_s": 12.930856499820948, "ok": false}
+{"ID": "NPA018008", "fragment_smiles": [], "runtime_s": 5.087765600066632, "ok": false}
+{"ID": "NPA004707", "fragment_smiles": ["C", "c1ccc2c(c1)CCN2", "O", "O", "Br"], "runtime_s": 0.1920637998264283, "ok": true}
+{"ID": "NPA021399", "fragment_smiles": [], "runtime_s": 5.087470899801701, "ok": false}
+{"ID": "NPA036187", "fragment_smiles": ["C", "C", "C", "O", "CCc1ccc(O)cc1", "O", "C", "OC/C=C/c1ccc(O)cc1", "O"], "runtime_s": 12.966699999989942, "ok": true}
+{"ID": "NPA012185", "fragment_smiles": ["CCCCCC=O", "O", "CC(C)O", "C"], "runtime_s": 0.2586568999104202, "ok": true}
+{"ID": "NPA005393", "fragment_smiles": [], "runtime_s": 5.102753600105643, "ok": false}
+{"ID": "NPA014296", "fragment_smiles": [], "runtime_s": 7.444108699914068, "ok": false}
+{"ID": "NPA018037", "fragment_smiles": [], "runtime_s": 5.091053099837154, "ok": false}
+{"ID": "NPA005941", "fragment_smiles": ["OC[C@H]1OC[C@H](O)[C@@H](O)[C@@H]1O", "O=C/C=C\\c1ccccc1", "O=C/C=C\\c1ccccc1", "N", "N", "N", "C", "C"], "runtime_s": 158.45041250018403, "ok": true}
+{"ID": "NPA016466", "fragment_smiles": [], "runtime_s": 22.06492800009437, "ok": false}
+{"ID": "NPA033820", "fragment_smiles": ["CC=O", "CC(C)CCO", "CC(=O)CO"], "runtime_s": 0.13290750002488494, "ok": true}
+{"ID": "NPA023063", "fragment_smiles": [], "runtime_s": 5.150140100158751, "ok": false}
+{"ID": "NPA007510", "fragment_smiles": ["C[C@@H]1OC[C@H](O)[C@H](O)[C@H]1O", "C[C@@H]1OC[C@H](O)[C@H](O)[C@H]1O", "C", "O=C/C=C/c1ccccc1", "O", "O", "C", "C", "O=Cc1ccccc1"], "runtime_s": 93.73109430004843, "ok": true}
+{"ID": "NPA015837", "fragment_smiles": [], "runtime_s": 5.146242700051516, "ok": false}
+{"ID": "NPA005664", "fragment_smiles": ["CCCCCC(=O)c1c(O)cc2c(c1O)C(=O)c1c(O)cc(O)cc1C2", "C", "O"], "runtime_s": 0.38382819993421435, "ok": true}
+{"ID": "NPA025641", "fragment_smiles": [], "runtime_s": 0.9882193999364972, "ok": false}
+{"ID": "NPA035930", "fragment_smiles": [], "runtime_s": 1.2518578001763672, "ok": false}
+{"ID": "NPA009473", "fragment_smiles": [], "runtime_s": 5.110581499990076, "ok": false}
+{"ID": "NPA036659", "fragment_smiles": [], "runtime_s": 5.094465699978173, "ok": false}
+{"ID": "NPA020110", "fragment_smiles": [], "runtime_s": 5.2325659999623895, "ok": false}
+{"ID": "NPA002825", "fragment_smiles": ["O", "CCCCCC", "C", "CCC(=O)O", "CCCCC"], "runtime_s": 0.4261008999310434, "ok": true}
+{"ID": "NPA031266", "fragment_smiles": ["C=CC(=C)C"], "runtime_s": 0.05873839999549091, "ok": true}
+{"ID": "NPA007574", "fragment_smiles": ["C", "C", "CCCCCCCC=O", "O=CO", "O", "CCCCCCCC", "C=C(C)CC", "C", "CC(C)C=O"], "runtime_s": 9.466456700116396, "ok": true}
+{"ID": "NPA028887", "fragment_smiles": [], "runtime_s": 13.739499300019816, "ok": false}
+{"ID": "NPA008416", "fragment_smiles": ["O", "CC(C)=CC=O", "CCC(C)C", "CC(C)O", "C", "C=CC(C)C", "CCCC", "CCC(C)C"], "runtime_s": 1.188012800179422, "ok": true}
+{"ID": "NPA023484", "fragment_smiles": ["C", "C", "CCO", "O", "CCCCCC=O", "O", "CCC(C)(C)O"], "runtime_s": 0.4437574001494795, "ok": true}
+{"ID": "NPA007775", "fragment_smiles": ["N[C@@H](CS)C(=O)O", "CC=O", "c1ccncc1", "C", "C=CC(=C)C", "CCC1CC1", "C"], "runtime_s": 2.2613787001464516, "ok": true}
+{"ID": "NPA033731", "fragment_smiles": ["O=C(O)Cc1ccc(O)cc1", "CC=C(C)C", "O"], "runtime_s": 0.1116057001054287, "ok": true}
+{"ID": "NPA013619", "fragment_smiles": ["C", "C", "O", "CCCCCCCC=O", "CCC=O", "CCO", "CCC(C)C", "CCC(C)C", "CCC(C)C"], "runtime_s": 9.03816460003145, "ok": true}
+{"ID": "NPA033456", "fragment_smiles": ["O", "O", "O", "CCCCC", "CCO", "C", "Oc1cccc(O)c1"], "runtime_s": 0.317221200093627, "ok": true}
+{"ID": "NPA028172", "fragment_smiles": [], "runtime_s": 0.0988800001796335, "ok": false}
+{"ID": "NPA009102", "fragment_smiles": [], "runtime_s": 5.17135540000163, "ok": false}
+{"ID": "NPA026521", "fragment_smiles": [], "runtime_s": 5.085581900086254, "ok": false}
+{"ID": "NPA015394", "fragment_smiles": [], "runtime_s": 1.5404638000763953, "ok": false}
+{"ID": "NPA022062", "fragment_smiles": [], "runtime_s": 5.139586899895221, "ok": false}
+{"ID": "NPA018020", "fragment_smiles": [], "runtime_s": 9.191960599971935, "ok": false}
+{"ID": "NPA035642", "fragment_smiles": [], "runtime_s": 10.224927299888805, "ok": false}
+{"ID": "NPA016857", "fragment_smiles": ["C", "O=CC1CCC(=O)O1", "CCCCCC=O", "c1ccncc1", "C", "C", "C", "C"], "runtime_s": 1.441063900012523, "ok": true}
+{"ID": "NPA013332", "fragment_smiles": ["OCCCc1ccc(O)cc1", "CCC(C)(C)O", "C", "O", "C[C@@H](O)CN"], "runtime_s": 0.754164099926129, "ok": true}
+{"ID": "NPA035261", "fragment_smiles": ["CCCCCCCC=O", "O", "O", "C", "O", "C", "CCCCC"], "runtime_s": 0.5243353999685496, "ok": true}
+{"ID": "NPA016422", "fragment_smiles": ["CCCCCC=O", "C", "CCCCCC", "CCCC", "C"], "runtime_s": 0.16881239996291697, "ok": true}
+{"ID": "NPA016663", "fragment_smiles": ["C", "Oc1cccc(O)c1", "CC(C)O", "CC(C)=O", "C", "O", "O"], "runtime_s": 0.2829103998374194, "ok": true}
+{"ID": "NPA016483", "fragment_smiles": ["CCC1CCC2[C@@](C)(CCC3[C@@H](C(C)C)CC[C@@]32C)C1", "C", "NC[C@H]1OC[C@H](O)[C@@H](O)[C@@H]1O", "CCO", "CCCCCC", "C", "C", "C", "OCC(O)CO"], "runtime_s": 6.242654800182208, "ok": true}
+{"ID": "NPA017608", "fragment_smiles": ["C/C=C(\\C)CC/C=C(\\C)CC/C=C(\\C)CC/C=C(\\C)CC/C=C(\\C)CC/C=C(\\C)CC/C=C(\\C)CCC=C(C)C", "C", "CC(=O)CO", "C", "CC(=O)CO", "C"], "runtime_s": 0.6076720000710338, "ok": true}
+{"ID": "NPA023300", "fragment_smiles": ["OCCc1ccc(O)cc1", "O", "CCC=O", "O=Cc1ccccc1", "C", "O"], "runtime_s": 1.8941739997826517, "ok": true}
+{"ID": "NPA001842", "fragment_smiles": [], "runtime_s": 0.15800920012407005, "ok": false}
+{"ID": "NPA025345", "fragment_smiles": ["CC(=O)O", "CC1CC[C@]23C[C@H]1C[C@@H]2CC[C@H]1C(C)(C)CCC[C@@]13C", "O", "O", "O", "O"], "runtime_s": 0.49849400017410517, "ok": true}
+{"ID": "NPA028529", "fragment_smiles": [], "runtime_s": 11.544788299826905, "ok": false}
+{"ID": "NPA032965", "fragment_smiles": [], "runtime_s": 5.234748600050807, "ok": false}
+{"ID": "NPA030427", "fragment_smiles": [], "runtime_s": 4.797265199944377, "ok": false}
+{"ID": "NPA034949", "fragment_smiles": ["c1ccncc1", "CC(C)C=O", "C=CC(C)C", "C=CO", "O"], "runtime_s": 0.5614138999953866, "ok": true}
+{"ID": "NPA031699", "fragment_smiles": ["CCCCC", "C=Cc1ccccc1", "O", "C", "O"], "runtime_s": 0.13641979987733066, "ok": true}
+{"ID": "NPA016083", "fragment_smiles": [], "runtime_s": 5.172785100061446, "ok": false}
+{"ID": "NPA001211", "fragment_smiles": [], "runtime_s": 4.304519699886441, "ok": false}
+{"ID": "NPA035580", "fragment_smiles": [], "runtime_s": 5.159217600012198, "ok": false}
+{"ID": "NPA019385", "fragment_smiles": ["CC1=CCCC1", "Cl", "O", "O", "C", "C"], "runtime_s": 0.11022649984806776, "ok": true}
+{"ID": "NPA031753", "fragment_smiles": [], "runtime_s": 5.170398999936879, "ok": false}
+{"ID": "NPA032660", "fragment_smiles": [], "runtime_s": 5.143088899785653, "ok": false}
+{"ID": "NPA013650", "fragment_smiles": [], "runtime_s": 5.207042599795386, "ok": false}
+{"ID": "NPA022630", "fragment_smiles": [], "runtime_s": 0.1710078998003155, "ok": false}
+{"ID": "NPA008793", "fragment_smiles": ["CCCCCCCC=O", "C", "C", "CCCCC"], "runtime_s": 0.1508042998611927, "ok": true}
+{"ID": "NPA036389", "fragment_smiles": [], "runtime_s": 2.3044194001704454, "ok": false}
+{"ID": "NPA017534", "fragment_smiles": ["C", "CCC1CC/C1=C/C=O", "C", "CC(C)CCO"], "runtime_s": 0.15375249995850027, "ok": true}
+{"ID": "NPA011535", "fragment_smiles": [], "runtime_s": 5.08446849999018, "ok": false}
+{"ID": "NPA001082", "fragment_smiles": ["C[C@@H]1CCC[C@@H]1CCCC1CC2CCC1C(=O)O2", "C", "O", "C", "O", "C", "CCC=O"], "runtime_s": 4.491370600182563, "ok": true}
+{"ID": "NPA014487", "fragment_smiles": [], "runtime_s": 5.187499100109562, "ok": false}
+{"ID": "NPA018488", "fragment_smiles": ["C", "O=C(O)c1ccc(O)cc1", "O", "O", "CCCC=O", "C=CO"], "runtime_s": 0.5162277000490576, "ok": true}
+{"ID": "NPA014579", "fragment_smiles": ["O", "O", "C=CC(C)C", "c1ccc2c(c1)CCN2", "CCC(C)(C)O", "CCCCC", "C=CC(C)C", "CCC(C)C"], "runtime_s": 2.411664200015366, "ok": true}
+{"ID": "NPA000966", "fragment_smiles": ["C", "C", "O=CO", "O=C(O)CCCO", "O", "CCCC1CCCC1"], "runtime_s": 1.318189000012353, "ok": true}
+{"ID": "NPA017234", "fragment_smiles": [], "runtime_s": 0.6320406999439001, "ok": false}
+{"ID": "NPA023065", "fragment_smiles": [], "runtime_s": 5.187641599914059, "ok": false}
+{"ID": "NPA017052", "fragment_smiles": [], "runtime_s": 5.09515789989382, "ok": false}
+{"ID": "NPA003426", "fragment_smiles": [], "runtime_s": 5.099119999911636, "ok": false}
+{"ID": "NPA028724", "fragment_smiles": [], "runtime_s": 5.086798900039867, "ok": false}
+{"ID": "NPA005385", "fragment_smiles": [], "runtime_s": 5.077830200083554, "ok": false}
+{"ID": "NPA015730", "fragment_smiles": [], "runtime_s": 1.1001604001503438, "ok": false}
+{"ID": "NPA000311", "fragment_smiles": ["CCC[C@H](N)C(=O)O", "C", "O", "CCCC", "C[C@@H]1CCC[C@@H]1CC=O"], "runtime_s": 1.0941335000097752, "ok": true}
+{"ID": "NPA009142", "fragment_smiles": ["NCC[C@@H]1CNc2ccccc21", "O", "CC(C)O", "C=CO", "CCCCCC=O", "CCC(C)C", "C", "N"], "runtime_s": 9.520646900171414, "ok": true}
+{"ID": "NPA019469", "fragment_smiles": ["C=Cc1c[nH]c2ccccc12", "N", "C=CC(C)C", "CCC(C)C", "C"], "runtime_s": 0.19220490008592606, "ok": true}
+{"ID": "NPA008755", "fragment_smiles": ["CC[C@@H]1CCC(C)C=C1C", "C", "C", "O", "O", "O", "CCC(C)C", "C=C(C)CC"], "runtime_s": 1.302201900165528, "ok": true}
+{"ID": "NPA012312", "fragment_smiles": [], "runtime_s": 5.147108800010756, "ok": false}
+{"ID": "NPA024873", "fragment_smiles": [], "runtime_s": 0.5911405000369996, "ok": false}
+{"ID": "NPA000456", "fragment_smiles": [], "runtime_s": 2.1627280998509377, "ok": false}
+{"ID": "NPA012905", "fragment_smiles": [], "runtime_s": 5.074906799942255, "ok": false}
+{"ID": "NPA003186", "fragment_smiles": ["CC[C@@H]1CCC[C@@H]1C", "C", "C[C@@H](O)CO", "C", "CCO"], "runtime_s": 0.3329148998018354, "ok": true}
+{"ID": "NPA022034", "fragment_smiles": ["CCCCCC=O", "C=Cc1ccc(O)cc1", "O", "O", "O", "CC=O", "O"], "runtime_s": 0.7501689000055194, "ok": true}
+{"ID": "NPA029714", "fragment_smiles": [], "runtime_s": 147.80481480015442, "ok": false}
+{"ID": "NPA017092", "fragment_smiles": ["CC(C)=CC=O", "Cl", "C", "O", "C", "C"], "runtime_s": 0.1537901998963207, "ok": true}
+{"ID": "NPA032225", "fragment_smiles": [], "runtime_s": 0.12738660001195967, "ok": false}
+{"ID": "NPA005774", "fragment_smiles": ["C=C(C)C1CCC(C)CC1", "O", "O", "O", "N", "CCC=O", "C=CO"], "runtime_s": 0.9061322000343353, "ok": true}
+{"ID": "NPA031849", "fragment_smiles": ["O", "CC1CC(O)C1", "O", "C", "CC(C)C=O", "CCC(C)C"], "runtime_s": 0.44115439988672733, "ok": true}
+{"ID": "NPA034864", "fragment_smiles": [], "runtime_s": 5.086613399907947, "ok": false}
+{"ID": "NPA022751", "fragment_smiles": [], "runtime_s": 0.17258960008621216, "ok": false}
+{"ID": "NPA001252", "fragment_smiles": ["O=Cc1ccc(O)cc1", "N", "C=CC(C)C", "CC=O", "NCCO", "C"], "runtime_s": 0.3460606001317501, "ok": true}
+{"ID": "NPA000493", "fragment_smiles": [], "runtime_s": 0.12598829995840788, "ok": false}
+{"ID": "NPA009513", "fragment_smiles": [], "runtime_s": 8.836680100066587, "ok": false}
+{"ID": "NPA017474", "fragment_smiles": ["CCCCCCCC", "CCO", "C", "CC=O", "C=CO", "NC=O"], "runtime_s": 0.7399295000359416, "ok": true}
+{"ID": "NPA028660", "fragment_smiles": [], "runtime_s": 5.118665099842474, "ok": false}
+{"ID": "NPA017839", "fragment_smiles": [], "runtime_s": 0.43270700005814433, "ok": false}
+{"ID": "NPA035402", "fragment_smiles": [], "runtime_s": 0.18831199989654124, "ok": false}
+{"ID": "NPA026794", "fragment_smiles": ["C", "C=C(C)C1CCC(C)CC1", "O=CO", "O", "c1ccc2[nH]ccc2c1", "C", "C", "C"], "runtime_s": 1.1266693999059498, "ok": true}
+{"ID": "NPA006291", "fragment_smiles": [], "runtime_s": 0.4475436001084745, "ok": false}
+{"ID": "NPA003837", "fragment_smiles": ["CCC(C)CC(=O)O", "C", "CC(=O)CO", "O", "O", "CCCC", "CC(=O)CO"], "runtime_s": 5.142966900020838, "ok": true}
+{"ID": "NPA022750", "fragment_smiles": ["O", "C", "CCc1ccc(O)c(O)c1", "O=CO", "O", "CCCCC"], "runtime_s": 0.3094895000103861, "ok": true}
+{"ID": "NPA001694", "fragment_smiles": ["O=C(O)CCCCC(=O)O", "O=CO", "CCCCCC=O", "C", "C", "CCC(=O)O", "C", "C"], "runtime_s": 1.58481810009107, "ok": true}
+{"ID": "NPA004733", "fragment_smiles": [], "runtime_s": 5.095005499897525, "ok": false}
+{"ID": "NPA019424", "fragment_smiles": ["O=C[C@H]1O[C@@H]1C(=O)O", "CCCCN", "CCCCN", "C", "NC=O", "CCCCN"], "runtime_s": 1.064562699990347, "ok": true}
+{"ID": "NPA014493", "fragment_smiles": [], "runtime_s": 5.147878099931404, "ok": false}
+{"ID": "NPA024394", "fragment_smiles": ["O", "Cl", "OCC(O)CO", "CC(C)C=O", "CCCCC"], "runtime_s": 0.5974990001413971, "ok": true}
+{"ID": "NPA008430", "fragment_smiles": ["CCCCCC", "NCCC=O", "O", "CCO", "CCO"], "runtime_s": 0.6626063000876456, "ok": true}
+{"ID": "NPA006358", "fragment_smiles": [], "runtime_s": 1.9939352998044342, "ok": false}
+{"ID": "NPA022304", "fragment_smiles": ["C[C@@H](O)CC=O", "O", "Br", "CCO", "C"], "runtime_s": 0.12929320009425282, "ok": true}
+{"ID": "NPA010778", "fragment_smiles": ["CC=C(C)C", "C", "CCO", "O", "C", "OCCO", "CCC(C)C"], "runtime_s": 0.31211589998565614, "ok": true}
+{"ID": "NPA010330", "fragment_smiles": ["NCCc1ccc(O)cc1", "O", "O=CCc1ccc(O)cc1", "N", "O", "O", "[NH4+]", "O", "O"], "runtime_s": 0.6296812000218779, "ok": true}
+{"ID": "NPA032184", "fragment_smiles": [], "runtime_s": 456.8627480000723, "ok": false}
+{"ID": "NPA010076", "fragment_smiles": ["O=C(O)c1ccc(O)cc1", "Cl", "C", "CCCCCCCC", "O", "O", "CC(C)=O"], "runtime_s": 4.0616673999466, "ok": true}
+{"ID": "NPA018985", "fragment_smiles": ["C", "NCCc1c[nH]c2cccc(O)c12", "O", "N", "O=CCCCO", "OCCO"], "runtime_s": 3.7696123998612165, "ok": true}
+{"ID": "NPA000732", "fragment_smiles": [], "runtime_s": 5.185356300091371, "ok": false}
+{"ID": "NPA035197", "fragment_smiles": ["C", "CCCC(=O)O", "CC(=O)O", "CCC(=O)O", "C", "O", "C"], "runtime_s": 0.3381330999545753, "ok": true}
+{"ID": "NPA019939", "fragment_smiles": [], "runtime_s": 6.403442499926314, "ok": false}
+{"ID": "NPA015357", "fragment_smiles": [], "runtime_s": 5.12189509999007, "ok": false}
+{"ID": "NPA004640", "fragment_smiles": ["C", "O=C(O)c1ccc(O)cc1", "Cl", "C", "Oc1cccc(O)c1", "CC(C)CC=O", "O", "C"], "runtime_s": 2.285730900010094, "ok": true}
