@@ -143,7 +143,8 @@ class Geass:
             seen_bonds.add(atom_pair)
             connections.append(Connection(
                 source=source, target=target,
-                reaction=reaction, bond_atoms=list(bond[:2]),
+                reaction=reaction,
+                bond_atoms=[self.source_atom_indices[atom] for atom in bond[:2]],
             ))
 
         return FragmentationResult(
