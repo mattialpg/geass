@@ -49,6 +49,8 @@ def build_variational_graph(graphs):
                     is_support="No",
                     SMILES=data.get("SMILES", ""),
                     MUID=str(data.get("MUID", "")),
+                    Annotation=data.get("Annotation", ""),
+                    Reference_role=data.get("Reference_role", ""),
                     img="",
                     key=key,
                 )
@@ -87,7 +89,8 @@ def build_variational_graph(graphs):
         smiles = data.get("SMILES", "")
         if smiles and not data.get("img"):
             mol = Chem.MolFromSmiles(smiles)
-            data["img"] = mol2svg(mol) if mol is not None else ""
+            legacy_methyl = data["Annotation"] == "Special" and data["MUID"] == "C00019"
+            data["img"] = mol2svg(mol, legacy_methyl=legacy_methyl) if mol is not None else ""
 
     return V
 

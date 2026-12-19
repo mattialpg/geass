@@ -35,6 +35,11 @@ graph = result.to_networkx()
 
 To assign MRS identifiers, instantiate `Geass(annotate=True, sim_threshold=0.32)`. The default similarity threshold is `0.35`; the manuscript's NP Atlas analysis explicitly uses `0.32`.
 
+Tailoring templates mark the released group's attachment point with a dummy atom
+(`*` in fragment SMILES and `R` in graph drawings). Donor assignments, where
+available, use the `Special` annotation status and carry `reference_role: donor`
+in serialised results. The graph connection records the cleavage reaction.
+
 For interactive molecular graph visualisation in Jupyter, see [the basic usage notebook](examples/basic_usage.ipynb). The interactive viewer requires `ipycytoscape`.
 
 ## Batch processing

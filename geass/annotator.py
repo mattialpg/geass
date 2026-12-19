@@ -106,6 +106,7 @@ class AnnotationEngine:
                 "MAP4 MinHash signatures are missing in geass/resources."
             )
 
+        # Computational shortcut; candidates differing by 6+ atoms virtually have sim = 0
         q_atoms = q_mol.GetNumHeavyAtoms()
         mask = np.abs(cls._num_atoms - q_atoms) < 6
         if not np.any(mask):
@@ -122,7 +123,7 @@ class AnnotationEngine:
         cand_idx = np.flatnonzero(mask)
         row_idx = cand_idx[best_idx_in_cand]
 
-        return cls._muid_ids[row_idx], round(best_sim, 2)
+        return cls._muid_ids[row_idx], best_sim
 
     @classmethod
     def annotate_fragment(cls, mol, threshold):
@@ -136,22 +137,23 @@ class AnnotationEngine:
                "Annotation_status": "Direct",
                "Similarity": "1.0"}
 
-        # Hard-coded special fragments
-        special = {
-            'C': 'C00019',
+        donor_by_smiles = {
+            '*C': 'C00019',
             '*C(C)=O': 'C00024',
-            '*OS(=O)(=O)O': 'C00053',
-            '*OP(=O)(O)O': 'C00002',
-            '*OP(=O)(O)OP(=O)(O)O': 'C00002',
-            '*OP(=O)(O)OP(=O)(O)OP(=O)(O)O': 'C00002',
+            '*CC=C(C)C': 'C00235',
+            '*S(=O)(=O)O': 'C00053',
+            '*P(=O)(O)O': 'C00002_1',
+            '*P(=O)(O)OP(=O)(O)O': 'C00002_2',
+            '*P(=O)(O)OP(=O)(O)OP(=O)(O)O': 'C00002_3',
         }
-        if smiles in special:
-            out["MUID"] = special[smiles]
+        if mol.HasProp("Tailoring_moiety") and smiles in donor_by_smiles:
+            out["MUID"] = donor_by_smiles[smiles]
             out["Annotation_status"] = "Special"
+            out["Reference_role"] = "donor"
             return out
 
         # Check MRS for an exact InChIKey match
-        out["MUID"] = cls.check_MRS(inchikey)
+        out["MUID"] = cls.check_MRS(inchikey) if inchikey else ""
 
         # If still not found, use model to find best match
         if out["MUID"] == '':

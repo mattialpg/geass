@@ -5,9 +5,10 @@ Run from the repository root:
 
     python zenodo/benchmarks/fragmentation_benchmark.py
 
-Uses 10,000 filtered NP Atlas molecules, seed 42, Geass annotation
-at MAP4 threshold 0.32, and unlimited MetDis search. Writes one JSONL
-file per method. Each run starts fresh and refuses existing result files.
+Uses 10,000 filtered NP Atlas molecules, seed 2026, Geass annotation
+at MAP4 threshold 0.32, and a 20-second MetDis search limit. Coverage requires
+at least two fragment occurrences, including repeats. Each method writes one
+JSONL file and refuses existing files.
 """
 
 from __future__ import annotations
@@ -30,7 +31,7 @@ MAP4_CACHE_PATH = REPO_ROOT / "geass/resources/MRS_map4_minhash.npz"
 METHODS = ("GEASS", "BRICS", "MetDis")
 SAMPLE_SIZE = 10000
 SEED = 2026
-METADI_TIME_LIMIT_S = 5
+METADI_TIME_LIMIT_S = 20
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "zenodo/benchmarks/comparison_methods"))
 
@@ -48,7 +49,8 @@ def _run_once(method, worker, mol, smiles):
         if method == "GEASS":
             fragments = worker.get_fragments(Chem.Mol(mol))
         elif method == "BRICS":
-            fragments = BRICS.BRICSDecompose(Chem.Mol(mol), returnMols=True)
+            fragmented = BRICS.BreakBRICSBonds(Chem.Mol(mol))
+            fragments = Chem.GetMolFrags(fragmented, asMols=True)
         else:
             if not worker.input_query(smiles):
                 raise ValueError("MetDis rejected the query SMILES")
@@ -91,7 +93,7 @@ def main():
                     "ID": molecule_id,
                     "fragment_smiles": [Chem.MolToSmiles(fragment) for fragment in fragments],
                     "runtime_s": runtime_s,
-                    "ok": bool(fragments),
+                    "ok": len(fragments) >= 2,
                 }
                 results.write(json.dumps(record) + "\n")
                 results.flush()

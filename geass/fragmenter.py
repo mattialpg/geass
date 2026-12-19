@@ -139,6 +139,9 @@ class FragmentationEngine:
                     self.atom_frag[iso - 1] = i
 
         for frag_mol in valid_frags:
+            if any(atom.GetAtomicNum() == 0 and not atom.GetIsotope()
+                   for atom in frag_mol.GetAtoms()):
+                frag_mol.SetProp("Tailoring_moiety", "Yes")
             for atom in frag_mol.GetAtoms():
                 atom.SetIsotope(0)
 

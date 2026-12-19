@@ -11,7 +11,7 @@ thioester: >
   [SX2:0]-[C:1]=[O:2]>>([SX2:0].[C:1](=[O:2])-O)
 
 O-glycosidic: >
-  [CX4;$([C;r5,r6](-[O;r5,r6])-O):0]-[OX2H0;!r;!$(O-[CH3]):1]>>([C:0]-O.[O:1])
+  [CX4;$([C;r5,r6](-[O;r5,r6])-O):0]-[OX2H0;!r;!$(O-[CH3]);!$(O-[PX4,SX4]):1]>>([C:0]-O.[O:1])
 
 N-glycosidic: >
   [CX4;$([C;r5,r6](-[O;r5,r6])-[#7]):0]-[#7;!$([#7]-[CH3]):1]>>([C:0]-O.[#7X3;H1,H2:1])
@@ -38,22 +38,22 @@ heterocycle: >
 # --- TAYLORING REACTIONS --- #
 
 O-methyl: > # Methyltransferases 
-  [#8:0][CH3:1]>>([#8:0].[C:1])
+  [#8:0][CH3:1]>>([#8:0].[C:1]-[#0])
 
 N-methyl: > # Methyltransferases
-  [#7:0][CH3:1]>>([#7H:0].[C:1])
+  [#7:0][CH3:1]>>([#7H:0].[C:1]-[#0])
 
 S-methyl: > # Methyltransferases 
-  [#16:0][CH3:1]>>([#16:0].[C:1])
+  [#16:0][CH3:1]>>([#16:0].[C:1]-[#0])
 
 acetyl: > # Acetyltransferases
   [N,O;$([N,O]([#6])([#6])):0]-[C;$(C(=O)[CH3]):1]>>([N,O:0].[C:1]-[#0])
 
 prenyl: >
-  [N,S:0]-[C!R;$(CC=C(C)C):1]>>([N,S:0].[C:1])
+  [N,S:0]-[C!R;$(CC=C(C)C):1]>>([N,S:0].[C:1]-[#0])
 
 sulphate: > # Sulfotransferases
-  [#6,#7:0]-[O;$(O[SX4]):1]>>([#6,#7:0]O.[O:1]-[#0])
+  [O;$(O-[#6,#7]):0]-[SX4:1]>>([O:0].[S:1]-[#0])
 
 phosphate: > # Phosphotransferases
-  [#6:0]-[O;$(O[PX4]):1]>>([#6:0]O.[O:1]-[#0]) 
+  [O;$(O-[#6]):0]-[PX4:1]>>([O:0].[P:1]-[#0])

@@ -17,16 +17,16 @@ def reset_view(mol):
     return mol
 
 
-def mol2svg(mol):
+def mol2svg(mol, *, legacy_methyl=False):
     try:
-        if mol.HasProp('Annotation_status') and mol.GetProp('Annotation_status') == 'Special':
-            atoms = list(mol.GetAtoms())
-            if mol.GetProp('MUID') == 'C00019':
-                atom_C = next(a for a in atoms if a.GetAtomicNum() == 6)
-                atom_C.SetProp("atomLabel", "RCH<sub>3</sub>")
-            else:
-                atom_R = next(a for a in atoms if a.GetAtomicNum() == 0)
-                atom_R.SetProp('atomLabel', 'R')
+        # Older results stored methyl as bare C. Add its marker for display only.
+        if legacy_methyl and Chem.MolToSmiles(mol) == "C":
+            mol = Chem.MolFromSmiles("*C")
+        else:
+            mol = Chem.Mol(mol)
+        for atom in mol.GetAtoms():
+            if atom.GetAtomicNum() == 0:
+                atom.SetProp("atomLabel", "R")
 
         reset_view(mol)
         AllChem.Compute2DCoords(mol)

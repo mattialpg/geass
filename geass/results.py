@@ -4,9 +4,6 @@ from dataclasses import asdict, dataclass, field
 import json
 from pathlib import Path
 
-import networkx as nx
-
-
 SCHEMA_VERSION = "1.1"
 
 
@@ -19,6 +16,11 @@ class Fragment:
     reference_id: str | None
     similarity: float | None
     source_atoms: list[int] = field(default_factory=list)
+    reference_role: str | None = None
+
+    def __post_init__(self):
+        if self.annotation_status == "Special" and self.reference_id:
+            self.reference_role = "donor"
 
 
 @dataclass
@@ -46,6 +48,8 @@ class FragmentationResult:
         data.pop("standardized_smiles")
         for fragment in data["fragments"]:
             fragment.pop("source_atoms")
+            if fragment["reference_role"] is None:
+                fragment.pop("reference_role")
         return data
 
     @classmethod
@@ -78,6 +82,8 @@ class FragmentationResult:
             stream.write(json.dumps(self.to_dict(), ensure_ascii=False) + "\n")
 
     def to_networkx(self):
+        import networkx as nx
+
         graph = nx.MultiGraph()
         graph.graph.update(
             schema_version=self.schema_version,
@@ -95,6 +101,8 @@ class FragmentationResult:
             }
             if fragment.similarity is not None:
                 attributes["Similarity"] = fragment.similarity
+            if fragment.reference_role is not None:
+                attributes["Reference_role"] = fragment.reference_role
             graph.add_node(fragment.id, **attributes)
 
         for connection in self.connections:
@@ -107,6 +115,8 @@ class FragmentationResult:
         return graph
 
     def to_graphml(self, path):
+        import networkx as nx
+
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         graph = self.to_networkx()
