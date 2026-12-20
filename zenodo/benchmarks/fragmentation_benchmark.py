@@ -7,8 +7,8 @@ Run from the repository root:
 
 Uses 10,000 filtered NP Atlas molecules, seed 2026, Geass annotation
 at MAP4 threshold 0.32, and a 20-second MetDis search limit. Coverage requires
-at least two fragment occurrences, including repeats. Each method writes one
-JSONL file and refuses existing files.
+at least two fragment occurrences, including repeats. A completed benchmark
+writes one JSONL file per method, replacing any previous results.
 """
 
 from __future__ import annotations
@@ -18,22 +18,24 @@ import math
 import sys
 import time
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pandas as pd
 from rdkit import Chem
 from rdkit.Chem import BRICS
 from tqdm.auto import tqdm
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-INPUT_PATH = REPO_ROOT / "zenodo/NPA_analysis/data/npatlas_filtered.csv"
-OUTPUT_DIR = Path(__file__).resolve().parent / "results"
+BENCHMARK_DIR = Path(__file__).resolve().parent
+REPO_ROOT = BENCHMARK_DIR.parents[1]
+INPUT_PATH = REPO_ROOT / "zenodo/NPA_fragmentation/data/npatlas_filtered.csv"
+OUTPUT_DIR = BENCHMARK_DIR / "results"
 MAP4_CACHE_PATH = REPO_ROOT / "geass/resources/MRS_map4_minhash.npz"
 METHODS = ("GEASS", "BRICS", "MetDis")
 SAMPLE_SIZE = 10000
 SEED = 2026
 METADI_TIME_LIMIT_S = 20
 sys.path.insert(0, str(REPO_ROOT))
-sys.path.insert(0, str(REPO_ROOT / "zenodo/benchmarks/comparison_methods"))
+sys.path.insert(0, str(BENCHMARK_DIR))
 
 
 def _load_sample():
@@ -75,28 +77,32 @@ def main():
     geass_worker = Geass(annotate=True, sim_threshold=0.32)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    for method, output_path in zip(METHODS, output_paths):
-        with output_path.open("x", encoding="utf-8") as results:
-            for molecule in tqdm(sample.itertuples(index=False),
-                total=len(sample), desc=method, unit="molecule"):
-                molecule_id = str(molecule.npaid)
-                if method == "GEASS":
-                    worker = geass_worker
-                elif method == "BRICS":
-                    worker = None
-                else:
-                    worker = MetaDisassembler()
-                    worker.time_limit = METADI_TIME_LIMIT_S
-                fragments, runtime_s, _ = _run_once(
-                    method, worker, molecule.ROMol, molecule.ISOSMILES)
-                record = {
-                    "ID": molecule_id,
-                    "fragment_smiles": [Chem.MolToSmiles(fragment) for fragment in fragments],
-                    "runtime_s": runtime_s,
-                    "ok": len(fragments) >= 2,
-                }
-                results.write(json.dumps(record) + "\n")
-                results.flush()
+    with TemporaryDirectory(dir=OUTPUT_DIR) as temp_dir:
+        temp_paths = [Path(temp_dir) / path.name for path in output_paths]
+        for method, temp_path in zip(METHODS, temp_paths):
+            with temp_path.open("w", encoding="utf-8") as results:
+                for molecule in tqdm(sample.itertuples(index=False),
+                    total=len(sample), desc=method, unit="molecule"):
+                    molecule_id = str(molecule.npaid)
+                    if method == "GEASS":
+                        worker = geass_worker
+                    elif method == "BRICS":
+                        worker = None
+                    else:
+                        worker = MetaDisassembler()
+                        worker.time_limit = METADI_TIME_LIMIT_S
+                    fragments, runtime_s, _ = _run_once(
+                        method, worker, molecule.ROMol, molecule.ISOSMILES)
+                    record = {
+                        "ID": molecule_id,
+                        "fragment_smiles": [Chem.MolToSmiles(fragment) for fragment in fragments],
+                        "runtime_s": runtime_s,
+                        "ok": len(fragments) >= 2,
+                    }
+                    results.write(json.dumps(record) + "\n")
+                    results.flush()
+        for temp_path, output_path in zip(temp_paths, output_paths):
+            temp_path.replace(output_path)
     print(f"Results saved in {OUTPUT_DIR}")
 
 

@@ -62,11 +62,11 @@ Use `from geass import ResultCollection` to read the resulting file. Batch proce
 
 The [`zenodo/` directory](zenodo/) contains the analysis code and selected inputs and outputs associated with the manuscript:
 
-- [NP Atlas analysis](zenodo/NPA_analysis/npatlas_analysis.ipynb), with the filtered input structures and NPClassifier pathway assignments under `zenodo/NPA_analysis/data/`.
+- [NP Atlas analysis](zenodo/NPA_analysis/npatlas_analysis.ipynb), with its inputs, fragmentation scripts and results under `zenodo/NPA_fragmentation/`.
 - [Fragmentation benchmark script](zenodo/benchmarks/fragmentation_benchmark.py), [analysis notebook](zenodo/benchmarks/benchmark_analysis.ipynb) and stored results in `zenodo/benchmarks/results/`.
 - [The reaction template library](geass/resources/reactions.yml).
 
-The analysis notebooks require `scipy`, `statsmodels` and `matplotlib`, included in `environment.yml`. Run notebooks from within the activated environment and consult their initial cells for input and output locations.
+See [the reviewer reproduction guide](zenodo/README.md) for environment setup, analysis steps, and optional full reruns. The analysis notebooks require `scipy`, `statsmodels` and `matplotlib`, included in `environment.yml`.
 
 ## Licence
 

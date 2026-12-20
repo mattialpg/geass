@@ -1,4 +1,5 @@
-NPA_analysis/results/
+NPA_fragmentation/results/
+NPA_analysis/results/npatlas_fragmentation.jsonl
 case_study/results/
 benchmarks/outputs/
 benchmarks/results_10000/
