@@ -1,0 +1,7 @@
+Annotation status,,Fully annotated,Fully annotated,Partially annotated,Partially annotated,Unannotated,Unannotated
+Measure,,Count,Percentage,Count,Percentage,Count,Percentage
+Subset,Annotation scheme,,,,,,
+Fragmented,Direct matching,1004,4.5,10040,45.3,11121,50.2
+Fragmented,Similarity annotation,6902,31.1,14846,67.0,417,1.9
+Unfragmented,Direct matching,529,3.7,0,0.0,13693,96.3
+Unfragmented,Similarity annotation,3522,24.8,0,0.0,10700,75.2

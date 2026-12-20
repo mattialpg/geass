@@ -44,7 +44,6 @@ class FragmentationEngine:
         """Break bonds and produce fragments based on reactions."""
 
         # Label atoms with isotopes for tracking
-        original_isotopes = [atom.GetIsotope() for atom in mol.GetAtoms()]
         for idx, atom in enumerate(mol.GetAtoms()):
             atom.SetIsotope(idx + 1)
             atom.SetProp('_protected', '1')
@@ -140,12 +139,11 @@ class FragmentationEngine:
                     self.atom_frag[iso - 1] = i
 
         for frag_mol in valid_frags:
+            if any(atom.GetAtomicNum() == 0 and not atom.GetIsotope()
+                   for atom in frag_mol.GetAtoms()):
+                frag_mol.SetProp("Tailoring_moiety", "Yes")
             for atom in frag_mol.GetAtoms():
-                iso = atom.GetIsotope()
-                atom.SetIsotope(original_isotopes[iso - 1] if 0 < iso <= len(original_isotopes) else 0)
-
-        for idx, atom in enumerate(mol.GetAtoms()):
-            atom.SetIsotope(original_isotopes[idx])
+                atom.SetIsotope(0)
 
         self.frag_mols = valid_frags
 

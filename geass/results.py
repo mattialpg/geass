@@ -4,24 +4,21 @@ from dataclasses import asdict, dataclass, field
 import json
 from pathlib import Path
 
-import networkx as nx
-
-
 @dataclass
 class Fragment:
-    id: int
+    node_id: int
     smiles: str
     inchikey: str | None
     annotation_status: str
-    reference_id: str | None
+    muid: str | None
     similarity: float | None
     source_atoms: list[int] = field(default_factory=list)
 
 
 @dataclass
 class Connection:
-    source: int
-    target: int
+    source_node: int
+    target_node: int
     reaction: str
     bond_atoms: list[int]
 
@@ -30,23 +27,24 @@ class Connection:
 class FragmentationResult:
     molecule_id: str | None
     input_smiles: str
+    standardized_smiles: str | None
     status: str
     fragments: list[Fragment] = field(default_factory=list)
     connections: list[Connection] = field(default_factory=list)
 
     def to_dict(self):
-        return asdict(self)
+        data = asdict(self)
+        data.pop("standardized_smiles")
+        for fragment in data["fragments"]:
+            fragment.pop("source_atoms")
+        return data
 
     @classmethod
     def from_dict(cls, data):
-        expected_fields = {
-            "molecule_id", "input_smiles", "status", "fragments", "connections",
-        }
-        if set(data) != expected_fields:
-            raise ValueError("Invalid Geass result fields")
         return cls(
             molecule_id=data["molecule_id"],
             input_smiles=data["input_smiles"],
+            standardized_smiles=data.get("standardized_smiles"),
             status=data["status"],
             fragments=[Fragment(**row) for row in data["fragments"]],
             connections=[Connection(**row) for row in data["connections"]],
@@ -66,33 +64,38 @@ class FragmentationResult:
             stream.write(json.dumps(self.to_dict(), ensure_ascii=False) + "\n")
 
     def to_networkx(self):
+        import networkx as nx
+
         graph = nx.MultiGraph()
         graph.graph.update(
             molecule_id=self.molecule_id or "",
             input_smiles=self.input_smiles,
+            standardized_smiles=self.standardized_smiles or "",
             status=self.status,
         )
         for fragment in self.fragments:
             attributes = {
                 "SMILES": fragment.smiles,
                 "Annotation": fragment.annotation_status,
-                "MUID": fragment.reference_id or "",
+                "MUID": fragment.muid or "",
                 "InChIKey": fragment.inchikey or "",
             }
             if fragment.similarity is not None:
                 attributes["Similarity"] = fragment.similarity
-            graph.add_node(fragment.id, **attributes)
+            graph.add_node(fragment.node_id, **attributes)
 
         for connection in self.connections:
             graph.add_edge(
-                connection.source,
-                connection.target,
+                connection.source_node,
+                connection.target_node,
                 reaction=connection.reaction,
                 bond_atoms=list(connection.bond_atoms),
             )
         return graph
 
     def to_graphml(self, path):
+        import networkx as nx
+
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         graph = self.to_networkx()

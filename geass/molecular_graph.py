@@ -1,24 +1,51 @@
+import networkx as nx
 from rdkit import Chem
-from ipycytoscape import CytoscapeWidget
-from ipywidgets import Button, HBox, HTML, Layout, VBox
+
 from .utils import mol2svg
 
 
-def show_molecular_graph(graph):
-    graph = graph.copy()
+def create_molecular_graph(engine, img=True):
+    graph = nx.Graph()
+
+    for node_id, fragment in enumerate(engine.frag_mols):
+        node_data = {
+            'SMILES': fragment.GetProp('ISOSMILES'),
+            'MUID': fragment.GetProp('MUID'),
+            'Similarity': float(fragment.GetProp('Similarity') or 0)
+                if fragment.HasProp('Similarity') else 0.0,
+            'Annotation': fragment.GetProp('Annotation_status')
+                if fragment.HasProp('Annotation_status') else '',
+            'isNP': fragment.GetProp('isNP')
+                if fragment.HasProp('isNP') else '',
+        }
+        if img:
+            node_data['img'] = mol2svg(fragment)
+        graph.add_node(node_id, **node_data)
+
+    for bond, reaction in engine.bonds_to_break.items():
+        if bond[0] in engine.atom_frag and bond[1] in engine.atom_frag:
+            node_a = engine.atom_frag[bond[0]]
+            node_b = engine.atom_frag[bond[1]]
+            graph.add_edge(node_a, node_b, reaction=reaction)
+
+    return graph
+
+
+def show_molecular_graph(engine, graph=None):
+    if graph is None:
+        graph = create_molecular_graph(engine)
     for _, data in graph.nodes(data=True):
         if not data.get('img'):
-            data['img'] = mol2svg(Chem.MolFromSmiles(data['SMILES']))
+            legacy_methyl = data.get("Annotation") == "special" and data.get("MUID") == "C00019"
+            data['img'] = mol2svg(Chem.MolFromSmiles(data['SMILES']), legacy_methyl=legacy_methyl)
+
+    from ipycytoscape import CytoscapeWidget
 
     cyto = CytoscapeWidget()
     cyto.layout.height = '600px'
-    cyto.layout.width = '0px'
-    cyto.layout.flex = '1 1 0%'
-    cyto.layout.min_width = '0'
-    cyto.layout.overflow = 'hidden'
-    cyto.user_zooming_enabled = False
+    cyto.layout.width = '1400px'
     cyto.set_layout(name='cola', nodeSpacing=20, avoidOverlap=True,
-                    padding=20, maxSimulationTime=6000, fit=True)
+                    padding=50, maxSimulationTime=6000)
     cyto.graph.add_graph_from_networkx(graph)
 
     for node in cyto.graph.nodes:
@@ -42,7 +69,7 @@ def show_molecular_graph(graph):
                 'text-margin-y': '8px',
                 'text-halign': 'center',
                 'text-valign': 'bottom',
-                'text-background-color': "#DADFE4",
+                'text-background-color': '#FFFFFF',
                 'text-background-shape': 'roundrectangle',
                 'text-background-opacity': 1,
                 'text-background-padding': 2,
@@ -57,11 +84,11 @@ def show_molecular_graph(graph):
             'css': {'border-color': '#ffc32d'}
         },
         {
-            'selector': "node[Annotation = 'None']",
+            'selector': "node[Annotation = 'none']",
             'css': {'border-color': '#d10808'}
         },
         {
-            'selector': "node[Annotation = 'Special']",
+            'selector': "node[Annotation = 'special']",
             'css': {'border-color': '#009b73'}
         },
         {
@@ -78,7 +105,7 @@ def show_molecular_graph(graph):
                 'font-family': 'helvetica',
                 'font-size': '10px',
                 'text-valign': 'center',
-                'text-background-color': "#DFE4E9",
+                'text-background-color': '#ffffff',
                 'text-background-shape': 'roundrectangle',
                 'text-background-opacity': 1,
                 'text-background-padding': 2,
@@ -89,49 +116,4 @@ def show_molecular_graph(graph):
             'css': {'line-color': '#d10808'}
         }
     ])
-
-    zoom_out = Button(icon="search-minus", tooltip="Zoom out")
-    zoom_in = Button(icon="search-plus", tooltip="Zoom in")
-    for button in (zoom_out, zoom_in):
-        button.add_class("geass-zoom-button")
-        button.layout = Layout(width="36px", height="36px", padding="0")
-        button.style.button_color = "#D3D3D3"
-        button.style.text_color = "#000000"
-        button.style.font_size = "18px"
-
-    zoom_level = 1.0
-
-    def change_zoom(factor):
-        nonlocal zoom_level
-        zoom_level = min(cyto.max_zoom, max(cyto.min_zoom, zoom_level * factor))
-        cyto.set_layout(name="preset", fit=False, zoom=zoom_level)
-        cyto.relayout()
-
-    zoom_out.on_click(lambda _: change_zoom(0.8))
-    zoom_in.on_click(lambda _: change_zoom(1.25))
-    zoom_in.layout.margin = "0 0 6px 0"
-    controls = VBox(
-        [zoom_in, zoom_out],
-        layout=Layout(
-            width="48px", flex="0 0 48px", align_items="center",
-            justify_content="flex-end", padding="0 12px 12px 0",
-        ),
-    )
-    button_css = HTML(
-        "<style>"
-        ".geass-molecular-graph, .geass-molecular-graph * {"
-        "box-sizing: border-box; scrollbar-width: none; -ms-overflow-style: none; }"
-        ".geass-molecular-graph { width: 100%; overflow: hidden !important; }"
-        ".geass-molecular-graph::-webkit-scrollbar, "
-        ".geass-molecular-graph *::-webkit-scrollbar { display: none; }"
-        ".geass-zoom-button { border-radius: 8px !important; }"
-        "</style>",
-        layout=Layout(position="absolute", width="0px", height="0px"),
-    )
-    widget = HBox(
-        [button_css, cyto, controls],
-        layout=Layout(width="100%", height="600px", min_width="0",
-                      align_items="stretch", overflow="hidden"),
-    )
-    widget.add_class("geass-molecular-graph")
-    return widget
+    return cyto

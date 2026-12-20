@@ -52,17 +52,21 @@ class AnnotationEngine:
         df_mrs = pd.read_pickle(package_data_dir / "MRS.pkl.xz")
         fp_path = package_data_dir / "MRS_map4_minhash.npz"
         if not fp_path.exists():
-            print("Building MRS MAP4 MinHash matrix for the first time.", flush=True)
-            mrs_fps = np.empty((len(df_mrs), 1024), dtype=np.uint32)
+            print("Building the MRS MAP4 MinHash matrix once.", flush=True)
+            fp_vectors = []
+            smiles_values = df_mrs["ISOSMILES"]
             for row, smiles in enumerate(tqdm(
-                df_mrs["ISOSMILES"], total=len(df_mrs),
-                desc="Building MRS MAP4 signatures",
+                smiles_values,
+                total=len(smiles_values),
+                desc="Building MAP4 MinHash matrix",
             )):
                 mol = Chem.MolFromSmiles(smiles)
                 if mol is None:
                     raise ValueError(f"Invalid MRS ISOSMILES at row {row}")
-                mrs_fps[row] = calculate_fp(mol)
+                fp_vectors.append(calculate_fp(mol))
 
+            mrs_fps = np.stack(fp_vectors)
+            fp_path.parent.mkdir(parents=True, exist_ok=True)
             temp_path = fp_path.with_name(
                 f".{fp_path.stem}.{os.getpid()}.tmp.npz"
             )
@@ -102,6 +106,7 @@ class AnnotationEngine:
                 "MAP4 MinHash signatures are missing in geass/resources."
             )
 
+        # Computational shortcut; candidates differing by 6+ atoms virtually have sim = 0
         q_atoms = q_mol.GetNumHeavyAtoms()
         mask = np.abs(cls._num_atoms - q_atoms) < 6
         if not np.any(mask):
@@ -118,7 +123,7 @@ class AnnotationEngine:
         cand_idx = np.flatnonzero(mask)
         row_idx = cand_idx[best_idx_in_cand]
 
-        return cls._muid_ids[row_idx], round(best_sim, 2)
+        return cls._muid_ids[row_idx], best_sim
 
     @classmethod
     def annotate_fragment(cls, mol, threshold):
@@ -129,31 +134,31 @@ class AnnotationEngine:
                "InChIKey": inchikey,
                "MUID": "",
                "isNP": "Yes",
-               "Annotation_status": "Direct",
+               "Annotation_status": "direct",
                "Similarity": "1.0"}
 
-        # Hard-coded special fragments
-        special = {
-            'C': 'C00019',
+        donor_by_smiles = {
+            '*C': 'C00019',
             '*C(C)=O': 'C00024',
-            '*OS(=O)(=O)O': 'C00053',
-            '*OP(=O)(O)O': 'C00002',
-            '*OP(=O)(O)OP(=O)(O)O': 'C00002',
-            '*OP(=O)(O)OP(=O)(O)OP(=O)(O)O': 'C00002',
+            '*CC=C(C)C': 'C00235',
+            '*S(=O)(=O)O': 'C00053',
+            '*P(=O)(O)O': 'C00002_1',
+            '*P(=O)(O)OP(=O)(O)O': 'C00002_2',
+            '*P(=O)(O)OP(=O)(O)OP(=O)(O)O': 'C00002_3',
         }
-        if smiles in special:
-            out["MUID"] = special[smiles]
-            out["Annotation_status"] = "Special"
+        if mol.HasProp("Tailoring_moiety") and smiles in donor_by_smiles:
+            out["MUID"] = donor_by_smiles[smiles]
+            out["Annotation_status"] = "special"
             return out
 
         # Check MRS for an exact InChIKey match
-        out["MUID"] = cls.check_MRS(inchikey)
+        out["MUID"] = cls.check_MRS(inchikey) if inchikey else ""
 
         # If still not found, use model to find best match
         if out["MUID"] == '':
             if "*" not in smiles:
                 out["MUID"], sim = cls.find_similar(mol)
-                out["Annotation_status"] = "Similarity"
+                out["Annotation_status"] = "similarity"
                 out["Similarity"] = str(sim)
                 if sim == 1:
                     out["isNP"] = "Yes"
@@ -163,11 +168,11 @@ class AnnotationEngine:
                     out["MUID"] = inchikey
                     out["Similarity"] = "0.0"
                     out["isNP"] = "No"
-                    out["Annotation_status"] = "None"
+                    out["Annotation_status"] = "none"
             else:
                 out["MUID"] = ""
                 out["Similarity"] = "0.0"
                 out["isNP"] = "No"
-                out["Annotation_status"] = "None"
+                out["Annotation_status"] = "none"
 
         return out

@@ -23,6 +23,7 @@ dependencies:
   - scipy
   - statsmodels
   - matplotlib
+  - pillow
   - pip:
       - ipycytoscape
       - -e .

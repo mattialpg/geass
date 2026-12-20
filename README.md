@@ -4,29 +4,43 @@ Geass fragments natural-product molecular structures using curated, biosynthetic
 
 ## Installation
 
-Python 3.10 or later is required. The recommended installation uses [Miniforge](https://github.com/conda-forge/miniforge) and the supplied Conda environment. From the repository root:
+Python 3.10 or later is required.
+
+### Install a release
+
+Create a Conda environment with MAP4 1.1.3 from Bioconda. Then copy the link to the `.whl` file under **Assets** on the [Geass releases page](https://github.com/mattialpg/geass/releases) and use it in place of `WHEEL_URL`.
+
+```bash
+conda create -n geass-release --override-channels -c conda-forge -c bioconda python=3.15 pip map4=1.1.3 pandas networkx pyyaml
+conda activate geass-release
+python -m pip install "WHEEL_URL"
+```
+
+The wheel includes the precomputed MAP4 cache, so MRS annotation is available after installation.
+
+### Install from source
+
+To run the manuscript notebooks or work on Geass itself, clone the repository. Use [Miniforge](https://github.com/conda-forge/miniforge) to create the supplied Conda environment from the repository root.
 
 ```bash
 mamba env create -f environment.yml
 mamba activate geass
 ```
 
-The environment installs Geass in editable mode with `pip install -e .`. The repository now includes the `pyproject.toml` required for that installation. Alternatively, install the package and its optional analysis dependencies in an existing compatible Python environment with `python -m pip install -e ".[analysis]"`.
+The environment installs Geass in editable mode. In an existing environment with MAP4 1.1.3, you can install the package and its optional analysis dependencies with `python -m pip install -e ".[analysis]"`.
 
-The package includes `geass/resources/reactions.yml` and `geass/resources/MRS.pkl.xz`. On the first **annotated** run, Geass builds `geass/resources/MRS_map4_minhash.npz` from the supplied MRS if that cache is absent. The installation must allow writing to this directory for initial cache generation. Subsequent runs reuse the cache. Fragmentation with `annotate=False` does not require the annotation resources to be initialised.
+On the first annotated run from a fresh checkout, Geass builds `geass/resources/MRS_map4_minhash.npz` from the supplied MRS. Geass needs write access to this directory to create the cache and reuses it on subsequent runs. Fragmentation with `annotate=False` does not require the annotation resources to be initialised.
 
 ## Basic usage
 
 ```python
 from geass import Geass
-from rdkit import Chem
 
 smiles = "CC(=O)NCC(=O)O"
 
 # Fragment without MRS annotation.
 engine = Geass(annotate=False)
-molecule = Chem.MolFromSmiles(smiles)
-result = engine.fragment_mol(molecule, molecule_id="example")
+result = engine.fragment(smiles, molecule_id="example")
 
 print(result.status)
 print([fragment.smiles for fragment in result.fragments])
@@ -35,9 +49,12 @@ print([fragment.smiles for fragment in result.fragments])
 graph = result.to_networkx()
 ```
 
-Both fragment `source_atoms` and connection `bond_atoms` refer to zero-based atom indices in the original input molecule, before standardisation.
+To assign MRS identifiers, instantiate `Geass(annotate=True, sim_threshold=0.32)`. The default similarity threshold is `0.35`; the manuscript's NP Atlas analysis explicitly uses `0.32`.
 
-To assign MRS identifiers, instantiate `Geass(annotate=True, sim_threshold=0.32)`. The default similarity threshold is `0.32`, which is also used in the manuscript's NP Atlas analysis.
+Tailoring templates mark the released group's attachment point with a dummy atom
+(`*` in fragment SMILES and `R` in graph drawings). Donor assignments, where
+available, use the `special` annotation status. The graph connection records the
+cleavage reaction.
 
 For interactive molecular graph visualisation in Jupyter, see [the basic usage notebook](examples/basic_usage.ipynb). The interactive viewer requires `ipycytoscape`.
 
@@ -55,17 +72,28 @@ engine.fragment_csv(
 )
 ```
 
-Use `from geass import ResultCollection` to read the resulting file. Batch processing records individual failures with `status="error"`.
+Use `from geass import ResultCollection` to read the resulting file. Batch processing records individual failures with `status="error"` and an error message.
 
 ## Publication materials
 
-The [`paper_data/` directory](paper_data/) contains the analysis code and selected inputs and outputs associated with the manuscript:
+The [`zenodo/` directory](zenodo/) contains the analysis code and selected inputs and outputs associated with the manuscript:
 
-- [NP Atlas analysis](paper_data/NPA_analysis/npatlas_analysis.ipynb), with the filtered input structures and NPClassifier pathway assignments under `paper_data/NPA_analysis/data/`.
-- [Fragmentation benchmark script](paper_data/benchmarks/fragmentation_benchmark.py), [analysis notebook](paper_data/benchmarks/benchmark_analysis.ipynb) and stored results in `paper_data/benchmarks/results/`.
+- [NP Atlas analysis](zenodo/1_npatlas/npatlas_analysis.ipynb), with its scan script and compressed reference records in `zenodo/1_npatlas/` and shared inputs in `zenodo/data/`.
+- [Fragmentation benchmark script](zenodo/2_benchmarks/benchmark_fragmentation.py), [analysis notebook](zenodo/2_benchmarks/benchmark_analysis.ipynb) and benchmark records in `zenodo/2_benchmarks/data/`.
 - [The reaction template library](geass/resources/reactions.yml).
 
-The analysis notebooks require `scipy`, `statsmodels` and `matplotlib`, included in `environment.yml`. Run notebooks from within the activated environment and consult their initial cells for input and output locations.
+See [the reviewer reproduction guide](zenodo/README.md) for environment setup, analysis steps, and optional full reruns. The analysis notebooks require `scipy`, `statsmodels` and `matplotlib`, included in `environment.yml`.
+
+## Build a release
+
+Use the version in `pyproject.toml` for the release tag, such as `v0.1.0` for version `0.1.0`. Build from the repository root with the Geass environment active. Use a cache generated with the MRS and fingerprint code in the release commit. If you need to generate it, run the first command and let it finish before building the wheel.
+
+```bash
+python -c "from geass import Geass; Geass(annotate=True)"
+python scripts/build_release.py
+```
+
+The build script verifies that the cache matches the expected matrix shape and writes a wheel with the cache bundled to `dist/`. Install the wheel in a fresh Python environment outside the checkout and confirm that `Geass(annotate=True)` loads the cache. Attach the tested wheel under **Assets** when publishing the corresponding [GitHub release](https://github.com/mattialpg/geass/releases).
 
 ## Licence
 
