@@ -12,7 +12,7 @@ Use this directory within the Geass repository. The workflows require the Geass 
 | `zenodo/data/` | `npatlas_filtered.csv` contains the structures used by the threshold scan and benchmark. `npatlas_pathway_classes.csv` supplies the NPClassifier assignments for pathway enrichment. |
 | `zenodo/1_npatlas/` | `run_threshold_scan.py` and `npatlas_analysis.ipynb`. The `data/` directory contains the compressed MAP4 scan (`npatlas_threshold_scan.jsonl.gz`) and the records filtered at a cutoff of 0.32 (`npatlas_fragmentation.jsonl`). The `results/` directory contains six analysis CSVs. |
 | `zenodo/2_benchmarks/` | `benchmark_fragmentation.py`, `benchmark_analysis.ipynb` and the bundled Metabolic Disassembler in `metadisassembler/`. The `data/` directory contains `geass.jsonl`, `brics.jsonl` and `metdis.jsonl`. The `results/` directory contains five analysis CSVs. |
-| `zenodo/3_case_study/` | `run_siderophores.py`, the structures and curated module assignments in `data/`, and `fragmentation.jsonl` and `variational_graph.json` in `results/`. |
+| `zenodo/3_case_study/` | `run_siderophores.py` and `run_siderophore_comparisons.py`, the structures and curated module assignments in `data/`, and `fragmentation.jsonl`, `variational_graph.json` and `mcs.smarts` in `results/`. |
 
 ## 1. Set up the environment
 
@@ -119,7 +119,9 @@ The following output files are generated in `2_benchmarks/results/`:
 | `granularity_summary.csv` | Mean and median fragment counts and sizes by method. | Supplementary Table S3 |
 | `common_subset_granularity.csv` | Mean fragment counts and sizes for the 2,069 compounds fragmented by all three methods. | Common subset comparison in the main text |
 
-## 4. Reproduce the Geass siderophore results
+## 4. Reproduce the siderophore calculations
+
+### Geass fragmentation and variational graph
 
 `run_siderophores.py` fragments the four compounds in `3_case_study/data/structures.csv` with Geass and applies a MAP4 similarity cutoff of 0.32. The curated enzyme and module assignments are supplied in `3_case_study/data/module_associations.csv`.
 
@@ -136,5 +138,16 @@ The script creates `3_case_study/results/` and writes two files.
 - `fragmentation.jsonl` contains one Geass fragmentation record per compound and can be read with `ResultCollection`.
 - `variational_graph.json` contains the variational graph for enterobactin, salmochelin S4 and cyclic trichrysobactin.
 
-The manuscript also describes the BRICS and Metabolic Disassembler comparison in Supplementary Fig. S3 and the RDKit maximum common substructure in Fig. 6C.
+### Fragmentation comparison and maximum common substructure
+
+After generating the Geass records, run the comparison script from the `zenodo/` directory.
+
+```bash
+python 3_case_study/run_siderophore_comparisons.py
+```
+
+- `3_case_study/results/fragmentation_comparison.jsonl` contains one record per compound with its Geass, BRICS and Metabolic Disassembler fragment SMILES for Supplementary Fig. S3. Repeated fragments are retained so their multiplicities can be counted. The script allows up to 300 seconds per compound for Metabolic Disassembler and records timeouts and other unsuccessful outcomes.
+- `3_case_study/results/mcs.smarts` contains the maximum common substructure for enterobactin, salmochelin S4 and cyclic trichrysobactin (Fig. 6C), calculated with the default settings of RDKit `FindMCS`.
+
+To generate just the SMARTS file, run the comparison script with `--mcs-only`.
 
