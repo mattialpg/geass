@@ -1,0 +1,13 @@
+subset,annotation_scheme,annotation_status,count,percentage
+Fragmented,Direct matching,Fully annotated,1004,4.529663884502594
+Fragmented,Direct matching,Partially annotated,10040,45.29663884502594
+Fragmented,Direct matching,Unannotated,11121,50.173697270471465
+Fragmented,Similarity annotation,Fully annotated,6902,31.139183397247912
+Fragmented,Similarity annotation,Partially annotated,14846,66.97947214076247
+Fragmented,Similarity annotation,Unannotated,417,1.8813444619896234
+Unfragmented,Direct matching,Fully annotated,529,3.7195893685838843
+Unfragmented,Direct matching,Partially annotated,0,0.0
+Unfragmented,Direct matching,Unannotated,13693,96.28041063141612
+Unfragmented,Similarity annotation,Fully annotated,3522,24.76444944452257
+Unfragmented,Similarity annotation,Partially annotated,0,0.0
+Unfragmented,Similarity annotation,Unannotated,10700,75.23555055547743

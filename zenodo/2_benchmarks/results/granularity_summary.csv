@@ -1,0 +1,4 @@
+method,fragmented_molecules,mean_fragments_per_molecule,median_fragments_per_molecule,mean_atoms_per_fragment,median_atoms_per_fragment
+Geass,6091,4.225086192743392,3.0,11.450633582044146,10.428571428571429
+BRICS,8722,5.588397156615455,4.0,7.747044838183789,7.0
+Metabolic Disassembler,4762,6.098908021839563,6.0,3.9551226702738673,3.7

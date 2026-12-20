@@ -9,9 +9,9 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-INPUT_RELATIVE_PATH = Path("zenodo/NPA_fragmentation/data/npatlas_filtered.csv")
+INPUT_RELATIVE_PATH = Path("zenodo/data/npatlas_filtered.csv")
 OUTPUT_RELATIVE_PATH = Path(
-    "zenodo/NPA_fragmentation/results/npatlas_threshold_scan.jsonl"
+    "zenodo/1_npatlas/generated/npatlas_threshold_scan.jsonl"
 )
 SIM_THRESHOLD = 0.01
 

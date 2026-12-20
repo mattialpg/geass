@@ -27,6 +27,7 @@ analysis = [
     "jupyterlab",
     "ipykernel",
     "ipycytoscape",
+    "pillow",
 ]
 
 [tool.setuptools.packages.find]

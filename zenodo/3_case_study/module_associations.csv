@@ -1,0 +1,9 @@
+molecule_id,reference_id,enzyme_or_module,interpretation
+enterobactin,C00196,EntB,DHB unit
+enterobactin,C00065,EntF,L-serine
+salmochelin_s4,C00196,EntB,DHB unit
+salmochelin_s4,C00065,EntF,L-serine
+salmochelin_s4,C00221,IroB,C-glucosylation
+cyclic_trichrysobactin,C00196,CbsB,DHB unit
+cyclic_trichrysobactin,C00739,CbsF module 1,D-lysine spacer
+cyclic_trichrysobactin,C00065,CbsF module 2,L-serine
