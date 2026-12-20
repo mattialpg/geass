@@ -8,12 +8,12 @@ Python 3.10 or later is required.
 
 ### Install a release
 
-Create a Conda environment with MAP4 1.1.3 from Bioconda. Then copy the link to the `.whl` file under **Assets** on the [Geass releases page](https://github.com/mattialpg/geass/releases) and use it in place of `WHEEL_URL`.
+Create a Conda environment with MAP4 1.1.3 from Bioconda, then install the wheel from the [Geass v0.1.0 release](https://github.com/mattialpg/geass/releases/tag/v0.1.0).
 
 ```bash
 conda create -n geass-release --override-channels -c conda-forge -c bioconda python=3.15 pip map4=1.1.3 pandas networkx pyyaml
 conda activate geass-release
-python -m pip install "WHEEL_URL"
+python -m pip install "https://github.com/mattialpg/geass/releases/download/v0.1.0/geass-0.1.0-py3-none-any.whl"
 ```
 
 The wheel includes the precomputed MAP4 cache, so MRS annotation is available after installation.
