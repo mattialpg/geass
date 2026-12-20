@@ -20,8 +20,6 @@ def create_molecular_graph(engine, img=True):
         }
         if img:
             node_data['img'] = mol2svg(fragment)
-        if fragment.HasProp("Reference_role"):
-            node_data["Reference_role"] = fragment.GetProp("Reference_role")
         graph.add_node(node_id, **node_data)
 
     for bond, reaction in engine.bonds_to_break.items():
@@ -38,7 +36,7 @@ def show_molecular_graph(engine, graph=None):
         graph = create_molecular_graph(engine)
     for _, data in graph.nodes(data=True):
         if not data.get('img'):
-            legacy_methyl = data.get("Annotation") == "Special" and data.get("MUID") == "C00019"
+            legacy_methyl = data.get("Annotation") == "special" and data.get("MUID") == "C00019"
             data['img'] = mol2svg(Chem.MolFromSmiles(data['SMILES']), legacy_methyl=legacy_methyl)
 
     from ipycytoscape import CytoscapeWidget
@@ -86,11 +84,11 @@ def show_molecular_graph(engine, graph=None):
             'css': {'border-color': '#ffc32d'}
         },
         {
-            'selector': "node[Annotation = 'None']",
+            'selector': "node[Annotation = 'none']",
             'css': {'border-color': '#d10808'}
         },
         {
-            'selector': "node[Annotation = 'Special']",
+            'selector': "node[Annotation = 'special']",
             'css': {'border-color': '#009b73'}
         },
         {

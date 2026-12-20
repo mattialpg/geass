@@ -134,7 +134,7 @@ class AnnotationEngine:
                "InChIKey": inchikey,
                "MUID": "",
                "isNP": "Yes",
-               "Annotation_status": "Direct",
+               "Annotation_status": "direct",
                "Similarity": "1.0"}
 
         donor_by_smiles = {
@@ -148,8 +148,7 @@ class AnnotationEngine:
         }
         if mol.HasProp("Tailoring_moiety") and smiles in donor_by_smiles:
             out["MUID"] = donor_by_smiles[smiles]
-            out["Annotation_status"] = "Special"
-            out["Reference_role"] = "donor"
+            out["Annotation_status"] = "special"
             return out
 
         # Check MRS for an exact InChIKey match
@@ -159,7 +158,7 @@ class AnnotationEngine:
         if out["MUID"] == '':
             if "*" not in smiles:
                 out["MUID"], sim = cls.find_similar(mol)
-                out["Annotation_status"] = "Similarity"
+                out["Annotation_status"] = "similarity"
                 out["Similarity"] = str(sim)
                 if sim == 1:
                     out["isNP"] = "Yes"
@@ -169,11 +168,11 @@ class AnnotationEngine:
                     out["MUID"] = inchikey
                     out["Similarity"] = "0.0"
                     out["isNP"] = "No"
-                    out["Annotation_status"] = "None"
+                    out["Annotation_status"] = "none"
             else:
                 out["MUID"] = ""
                 out["Similarity"] = "0.0"
                 out["isNP"] = "No"
-                out["Annotation_status"] = "None"
+                out["Annotation_status"] = "none"
 
         return out

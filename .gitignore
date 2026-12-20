@@ -5,6 +5,7 @@ __pycache__/
 .venv/
 venv/
 .vscode/
+/dist/
 
 # Local workspace and generated resources
 backups/

@@ -59,13 +59,12 @@ def fragment_csv(engine, csv_path, output, smiles_column="smiles", id_column="mo
                         )
                         worker_state.engine = worker_engine
                     return worker_engine.fragment(smiles, molecule_id=molecule_id)
-                except Exception as exc:
+                except Exception:
                     return FragmentationResult(
                         molecule_id=molecule_id,
                         input_smiles=smiles,
                         standardized_smiles=None,
                         status="error",
-                        error=f"{type(exc).__name__}: {exc}",
                     )
 
             with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:

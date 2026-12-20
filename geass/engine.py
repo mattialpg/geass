@@ -1,7 +1,5 @@
 """Biosynthetically informed molecular fragmentation."""
 
-from hashlib import sha256
-from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 from rdkit import Chem
@@ -119,8 +117,8 @@ class Geass:
             smiles = mol.GetProp("ISOSMILES")
             annotation_status = (mol.GetProp("Annotation_status")
                                  if self.annotate else "not_run")
-            reference_id = (mol.GetProp("MUID")
-                            if annotation_status in ("Direct", "Similarity", "Special")
+            muid = (mol.GetProp("MUID")
+                            if annotation_status in ("direct", "similarity", "special")
                             else None)
             similarity = (float(mol.GetProp("Similarity"))
                           if self.annotate and mol.HasProp("Similarity") else None)
@@ -131,9 +129,9 @@ class Geass:
                 source_atoms = list(range(self.mol.GetNumAtoms()))
 
             fragments.append(Fragment(
-                id=idx, smiles=smiles, inchikey=inchikey or None,
+                node_id=idx, smiles=smiles, inchikey=inchikey or None,
                 annotation_status=annotation_status,
-                reference_id=reference_id or None,
+                muid=muid or None,
                 similarity=similarity, source_atoms=source_atoms,
             ))
 
@@ -150,28 +148,16 @@ class Geass:
                 continue
             seen_bonds.add(atom_pair)
             connections.append(Connection(
-                source=source, target=target,
+                source_node=source, target_node=target,
                 reaction=reaction, bond_atoms=list(bond[:2]),
             ))
 
-        try:
-            geass_version = version("geass")
-        except PackageNotFoundError:
-            geass_version = "unknown"
-        reaction_path = Path(__file__).resolve().parent / "resources/reactions.yml"
-        metadata = {
-            "geass_version": geass_version,
-            "annotated": self.annotate,
-            "fingerprint": "map4" if self.annotate else None,
-            "similarity_threshold": self.sim_threshold if self.annotate else None,
-            "reaction_rules_sha256": sha256(reaction_path.read_bytes()).hexdigest(),
-        }
         return FragmentationResult(
             molecule_id=str(molecule_id) if molecule_id is not None else None,
             input_smiles=input_smiles,
             standardized_smiles=self.standardized_smiles,
             status="fragmented" if len(fragments) > 1 or connections else "intact",
-            fragments=fragments, connections=connections, metadata=metadata,
+            fragments=fragments, connections=connections,
         )
 
     def fragment_csv(self, csv_path, output, smiles_column="smiles", id_column="molecule_id"):

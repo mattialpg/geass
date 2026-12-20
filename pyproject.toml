@@ -34,4 +34,4 @@ analysis = [
 include = ["geass*"]
 
 [tool.setuptools.package-data]
-geass = ["resources/*.yml", "resources/*.pkl.xz"]
+geass = ["resources/*.yml", "resources/*.pkl.xz", "resources/MRS_map4_minhash.npz"]

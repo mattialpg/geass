@@ -1,92 +1,140 @@
-﻿# Reproducing the manuscript analyses
+# Reproducing the manuscript results
 
-This guide reproduces the quantitative NP Atlas and fragmentation benchmark results from the supplied records. It also provides the commands for fresh runs and for the computational part of the siderophore case study. Run terminal commands from the `geass/` directory.
+This guide describes how to reproduce the quantitative NP Atlas and fragmentation benchmark results from the supplied records. It also covers regenerating those records and reproducing the Geass fragmentation and variational graph for the siderophore case study.
+
+Use this directory within the Geass repository. The workflows require the Geass package and its resources, and environment setup uses `environment.yml` at the repository root.
 
 ## Archive contents
 
-| Path | Contents |
+| Location | Supplied files |
 | --- | --- |
-| `zenodo/data/` | Shared filtered NP Atlas structures and NPClassifier pathway assignments. |
-| `zenodo/1_npatlas/` | Threshold scan script, analysis notebook and compressed reference scan in `reference/`. |
-| `zenodo/2_benchmarks/` | Benchmark script, analysis notebook, bundled Metabolic Disassembler and the three original JSONL files in `reference/`. |
-| `zenodo/3_case_study/` | Siderophore workflow and supplementary structure input. |
-
-The compressed scan and the original benchmark JSONLs are included in this repository. A complete copy of this tree includes the same input records. Scripts write fresh runs to `generated/`, and notebooks write derived outputs to `results/`. Neither writes into `reference/`.
+| `geass/resources/` | The Metabolic Reference Space (`MRS.pkl.xz`) and its precomputed MAP4 cache (`MRS_map4_minhash.npz`), supplied with Geass. |
+| `zenodo/data/` | `npatlas_filtered.csv` contains the structures used by the threshold scan and benchmark. `npatlas_pathway_classes.csv` supplies the NPClassifier assignments for pathway enrichment. |
+| `zenodo/1_npatlas/` | `run_threshold_scan.py` and `npatlas_analysis.ipynb`. The `data/` directory contains the compressed MAP4 scan (`npatlas_threshold_scan.jsonl.gz`) and the records filtered at a cutoff of 0.32 (`npatlas_fragmentation.jsonl`). The `results/` directory contains six analysis CSVs. |
+| `zenodo/2_benchmarks/` | `benchmark_fragmentation.py`, `benchmark_analysis.ipynb` and the bundled Metabolic Disassembler in `metadisassembler/`. The `data/` directory contains `geass.jsonl`, `brics.jsonl` and `metdis.jsonl`. The `results/` directory contains five analysis CSVs. |
+| `zenodo/3_case_study/` | `run_siderophores.py`, the structures and curated module assignments in `data/`, and `fragmentation.jsonl` and `variational_graph.json` in `results/`. |
 
 ## 1. Set up the environment
+
+From the repository root, create and activate the `geass` environment:
 
 ```bash
 mamba env create -f environment.yml
 mamba activate geass
+cd zenodo
+```
+
+You can substitute `conda` for `mamba`. The environment installs the local Geass package, MAP4 1.1.3, the notebook dependencies and Pillow for Metabolic Disassembler.
+
+Metabolic Disassembler is supplied in `2_benchmarks/metadisassembler/`. The benchmark imports it directly from that directory, so no separate installation is needed.
+
+Unless otherwise specified, all subsequent commands and file paths are relative to the `zenodo/` directory.
+
+## 2. Regenerate the fragmentation records (optional)
+
+The supplied fragmentation records allow all reported analyses to be reproduced without repeating the fragmentation calculations. To use the supplied records, skip this section and proceed directly to Section 3.
+
+> **Warning:** Both scripts overwrite the supplied files in their respective `data/` directories. Regenerating the fragmentation records may take several hours.
+
+### 2.1. NP Atlas fragmentation
+
+[run_threshold_scan.py](1_npatlas/run_threshold_scan.py) runs Geass on the filtered NP Atlas dataset using a MAP4 similarity cutoff of 0.01. It saves both the complete scan results and the fragmentation records obtained by applying a cutoff of 0.32.
+
+```bash
+python 1_npatlas/run_threshold_scan.py
+```
+
+The script generates the following files in `1_npatlas/data/`:
+
+- `npatlas_threshold_scan.jsonl.gz`
+- `npatlas_fragmentation.jsonl`
+
+### 2.2. Fragmentation benchmark
+
+[benchmark_fragmentation.py](2_benchmarks/benchmark_fragmentation.py) runs Geass, BRICS and Metabolic Disassembler on the same random sample of 10,000 NP Atlas compounds, recording the fragments and runtimes for each method.
+
+```bash
+python 2_benchmarks/benchmark_fragmentation.py
+```
+
+The script generates the following files in `2_benchmarks/data/`:
+
+- `geass.jsonl`
+- `brics.jsonl`
+- `metdis.jsonl`
+
+## 3. Reproduce the reported analyses
+
+The following analyses can be performed using either the supplied fragmentation records or those regenerated in Section 2.
+
+Launch JupyterLab from the active `geass` environment:
+
+```bash
 jupyter lab
 ```
 
-You can substitute `conda` for `mamba`. The environment installs the local Geass package, MAP4 1.1.3, the notebook dependencies and Pillow for Metabolic Disassembler. [analysis-versions.txt](analysis-versions.txt) records the package versions observed when checking the notebooks on the supplied data. The original software lockfile and benchmark hardware were not recorded in the supplied materials.
+Open the following notebooks, select the Python kernel from the `geass` environment and run all cells.
 
-Metabolic Disassembler (MetaDi) is supplied in `zenodo/2_benchmarks/metadisassembler/`. The benchmark imports it directly from that folder, so no separate installation is needed.
+> **Note:** Running the notebooks may overwrite the supplied analysis CSVs in their respective `results/` directories.
 
-## 2. Reproduce the results from the supplied records
+### 3.1. NP Atlas analysis
 
-1. Open `zenodo/1_npatlas/npatlas_analysis.ipynb`, select the `geass` kernel and run all cells. The notebook reads `reference/npatlas_threshold_scan.jsonl.gz`, selects a cutoff and saves the derived records and CSVs in `zenodo/1_npatlas/results/`.
-2. Open `zenodo/2_benchmarks/benchmark_analysis.ipynb` and run all cells with the same kernel. The notebook reads `geass.jsonl`, `brics.jsonl` and `metdis.jsonl` from `zenodo/2_benchmarks/reference/`. It checks that each file has 10,000 unique molecule IDs and that the three methods used the same compounds. The CSVs are saved in `zenodo/2_benchmarks/results/`.
+Run [npatlas_analysis.ipynb](1_npatlas/npatlas_analysis.ipynb).
 
-### Expected NP Atlas outputs
+The notebook reads the following input files:
+
+- `1_npatlas/data/npatlas_threshold_scan.jsonl.gz` for the MAP4 score distribution and cutoff sensitivity analysis.
+- `1_npatlas/data/npatlas_fragmentation.jsonl` for fragmentation coverage, annotation completeness and pathway enrichment.
+- `data/npatlas_pathway_classes.csv` for pathway classification.
+
+The following output files are generated in `1_npatlas/results/`:
 
 | Output | Content | Results in the paper |
-| --- | --- | --- |
-| `map4_cumulative.csv` and `map4_summary.csv` | The score distribution and the cutoff selected by rounding the 75th percentile to 0.32. The notebook uses one best score per distinct SMILES annotated by similarity, including intact compounds. The reference scan yields 28,435 such structures. | Supplementary Fig. S1 and cutoff selection |
-| `npatlas_fragmentation.jsonl` | One record per input compound, with similarity assignments below the selected cutoff removed. | Input for Figs. 1 and 2, Supplementary Fig. S2 and Table S1 |
+| :--- | :--- | :--- |
+| `map4_cumulative.csv` and `map4_summary.csv` | MAP4 score distribution and cutoff selection. The supplied scan yields one score per distinct SMILES annotated by similarity, including intact compounds, for a total of 28,435 structures. The 75th percentile is 0.315, which rounds to 0.32. | Supplementary Fig. S1 and cutoff selection |
 | `fragmentation_coverage.csv` | Annotation counts and percentages by fragmentation status and annotation strategy. Geass fragmented 22,165 of 36,387 compounds (60.9%). | Fig. 1 |
-| `cutoff_sensitivity.csv` | Fully annotated graphs among fragmented compounds at cutoffs from 0.30 to 0.34 in steps of 0.01. The percentage decreases from 33.2% to 29.0%. | Cutoff sensitivity in the main text |
+| `cutoff_sensitivity.csv` | Percentage of fully annotated graphs among fragmented compounds at cutoffs from 0.30 to 0.34 in steps of 0.01. The percentage decreases from 33.2% to 29.0%. | Cutoff sensitivity in the main text |
 | `annotation_completeness.csv` | Data for the annotation completeness curves. | Fig. 2 |
-| `pathway_enrichment.csv` | Pathway counts, odds ratios, and raw and adjusted p-values. The notebook validates the pathway IDs before assigning `Other` to compounds with missing pathway labels. | Supplementary Fig. S2 and Table S1 |
+| `pathway_enrichment.csv` | Pathway counts, odds ratios and raw and adjusted p-values. The notebook validates the pathway IDs before assigning `Other` to compounds with missing pathway labels. | Supplementary Fig. S2 and Table S1 |
 
-### Expected benchmark outputs
+### 3.2. Fragmentation benchmark analysis
+
+Run [benchmark_analysis.ipynb](2_benchmarks/benchmark_analysis.ipynb).
+
+The notebook reads the following input files from `2_benchmarks/data/`:
+
+- `geass.jsonl`
+- `brics.jsonl`
+- `metdis.jsonl`
+
+It verifies that all three files contain the same 10,000 unique molecule IDs and compares fragmentation runtime, coverage and granularity.
+
+The following output files are generated in `2_benchmarks/results/`:
 
 | Output | Content | Results in the paper |
-| --- | --- | --- |
-| `runtime_ecdf.csv` | Cumulative distribution of runtimes per molecule. | Fig. 3A |
-| `runtime_summary.csv` | Runtime and coverage summaries. Geass fragmented 6091 compounds, BRICS 8722, and Metabolic Disassembler 4762. | Supplementary Table S2 |
-| `granularity_data.csv` | Fragment count and mean fragment size for each successfully fragmented compound. | Fig. 3B |
+| :--- | :--- | :--- |
+| `runtime_ecdf.csv` | Empirical cumulative distribution of positive runtimes per molecule. | Fig. 3A |
+| `runtime_summary.csv` | Runtime and coverage summaries. Geass yielded at least two fragments for 6,091 compounds, BRICS for 8,722 and Metabolic Disassembler for 4,762. | Supplementary Table S2 |
+| `granularity_data.csv` | Fragment count and mean fragment size for each successfully fragmented compound. Sizes exclude dummy attachment atoms. | Fig. 3B |
 | `granularity_summary.csv` | Mean and median fragment counts and sizes by method. | Supplementary Table S3 |
-| `common_subset_granularity.csv` | Mean fragment counts and sizes on the 2069 compounds fragmented by all three methods. | Common subset comparison in the main text |
+| `common_subset_granularity.csv` | Mean fragment counts and sizes for the 2,069 compounds fragmented by all three methods. | Common subset comparison in the main text |
 
-## 3. Regenerate the fragmentation records
+## 4. Reproduce the Geass siderophore results
 
-To regenerate the MAP4 threshold scan, run Geass on the 36,387 filtered NP Atlas compounds at a permissive cutoff of 0.01.
+`run_siderophores.py` fragments the four compounds in `3_case_study/data/structures.csv` with Geass and applies a MAP4 similarity cutoff of 0.32. The curated enzyme and module assignments are supplied in `3_case_study/data/module_associations.csv`.
 
-```bash
-python zenodo/1_npatlas/run_threshold_scan.py
-```
-
-The scan can take several hours and saves `zenodo/1_npatlas/generated/npatlas_threshold_scan.jsonl`. In the NP Atlas notebook, set `USE_GENERATED = True` to analyse those records. The derived outputs go to `zenodo/1_npatlas/results/regenerated/`.
-
-To regenerate the benchmark, use the same filtered input and sample 10,000 compounds with seed 2026. If `geass/resources/MRS_map4_minhash.npz` is missing, initialise it first.
+Run this command from the `zenodo/` directory with the `geass` environment active.
 
 ```bash
-python -c "from geass import Geass; Geass(annotate=True, sim_threshold=0.32)"
+python 3_case_study/run_siderophores.py
 ```
 
-Run the benchmark script to produce one JSONL per method.
+If JupyterLab is still running, execute the command in a separate terminal with the `geass` environment activated.
 
-```bash
-python zenodo/2_benchmarks/benchmark_fragmentation.py
-```
+The script creates `3_case_study/results/` and writes two files.
 
-The script saves the new files to `zenodo/2_benchmarks/generated/` after all methods finish. Set `USE_GENERATED = True` in the benchmark notebook to analyse them. The derived outputs go to `zenodo/2_benchmarks/results/regenerated/`. The archived runtimes total about 5 minutes for Geass, 6 seconds for BRICS and 22.5 hours for Metabolic Disassembler. Use these totals only as estimates when planning a rerun.
+- `fragmentation.jsonl` contains one Geass fragmentation record per compound and can be read with `ResultCollection`.
+- `variational_graph.json` contains the variational graph for enterobactin, salmochelin S4 and cyclic trichrysobactin.
 
-## 4. Reproduce the siderophore calculations
+The manuscript also describes the BRICS and Metabolic Disassembler comparison in Supplementary Fig. S3 and the RDKit maximum common substructure in Fig. 6C.
 
-```bash
-python zenodo/3_case_study/run_siderophores.py
-```
-
-The script uses the four structures from the earlier manuscript workflow in `structures.csv` and saves the fragmentation comparisons and Geass graph records in `zenodo/3_case_study/results/`. It also saves the variational graph and the RDKit maximum common substructure for enterobactin, salmochelin S4 and cyclic trichrysobactin. The computational outputs support Figs. 4–6 and Supplementary Fig. S3. The enzyme and module assignments in `module_associations.csv` were curated manually from the sources cited in the paper. The case study rerun allows up to 300 seconds per compound for Metabolic Disassembler.
-
-## Data provenance and reproducibility
-
-- **NP Atlas input.** The paper used Natural Products Atlas 3.0, release `2024_09`. The filtered table retains the source NP Atlas identifiers and stores the standardised structures in `ISOSMILES`. The paper describes rejecting invalid valences and compounds with elements outside H, C, N, O, F, P, S, Cl, Br and I, retaining the largest component, applying RDKit cleanup, neutralising charges where possible and removing duplicate structures. The supplied pathway file includes the NPClassifier assignments used in the analysis. The source CSVs retain their original ID column names. The workflows use `molecule_id` internally and in newly generated records.
-- **Metabolic Reference Space.** The supplied `geass/resources/MRS.pkl.xz` contains the reference structures assembled from KEGG release 118.1 and LIPID MAPS (accessed 1 May 2026), as reported in the paper. Geass builds the MAP4 cache when needed. Cache construction precedes benchmark timing.
-- **Metabolic Disassembler.** The benchmark uses the bundled implementation of [Amano et al. (2019)](https://doi.org/10.1186/s12859-019-3183-9) and the bundled building unit library. The source snapshot is the one present in this repository at commit `6bcca54`. Its exact upstream version is unrecorded. The local adapter uses package-relative imports and library paths and disables image and text outputs during the benchmark. A fresh run uses a separate worker process with one 20-second deadline per molecule, records the execution outcome, and assigns a runtime of 20 seconds to timed-out queries.
-- **Recorded timing.** The archived Geass measurements include molecular standardisation, fragmentation and MRS annotation. BRICS and Metabolic Disassembler run without additional annotation. The scripts initialise shared resources before timing. The original Metabolic Disassembler file has 3092 explicit timeout labels and 3125 records at exactly 20 seconds. The notebook reports the labels as supplied, and the runtime curve uses all recorded times. The archive alone does not establish that the original measurements used the new single-deadline implementation. Fresh timings depend on hardware and software versions.
-- **Numerical precision.** The notebooks preserve the numerical precision available in their inputs. Routine CSV exports keep that precision, while presentation summaries may be rounded. The MAP4 cutoff is deliberately rounded to two decimal places before it is applied.

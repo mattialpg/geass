@@ -8,7 +8,7 @@ Run from the repository root:
 Uses 10,000 filtered NP Atlas molecules, seed 2026, Geass annotation
 at MAP4 threshold 0.32, and a 20-second MetDis search limit. Coverage requires
 at least two fragment occurrences, including repeats. A completed benchmark
-writes one JSONL file per method to generated/.
+writes one JSONL file per method to data/.
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ from tqdm.auto import tqdm
 BENCHMARK_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BENCHMARK_DIR.parents[1]
 INPUT_PATH = REPO_ROOT / "zenodo/data/npatlas_filtered.csv"
-OUTPUT_DIR = BENCHMARK_DIR / "generated"
+OUTPUT_DIR = BENCHMARK_DIR / "data"
 MAP4_CACHE_PATH = REPO_ROOT / "geass/resources/MRS_map4_minhash.npz"
 METHODS = ("GEASS", "BRICS", "MetDis")
 SAMPLE_SIZE = 10000
@@ -160,8 +160,9 @@ def main():
                         "fragment_smiles": fragment_smiles,
                         "runtime_s": runtime_s,
                         "ok": len(fragment_smiles) >= 2,
-                        "error": error or None,
                     }
+                    if error:
+                        record["error"] = error
                     results.write(json.dumps(record) + "\n")
                     results.flush()
         for temp_path, output_path in zip(temp_paths, output_paths):
